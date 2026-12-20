@@ -1344,7 +1344,7 @@ body.aguarda-selecao .panels{display:none !important}
   <!-- Vista por tecnologia: navegação primária. Inserir imediatamente antes de <div class="eras" id="eras"></div>. -->
 <section class="card" id="techView" aria-label="Explorar por tecnologia">
   <h2>Explorar por tecnologia</h2>
-  <p class="muted">Um modelo aparece num só grupo. Os televisores com sistema operativo estão em Smart TV, seja qual for o painel.</p>
+  <p class="muted">Primeiro a marca, depois a tecnologia. Um modelo aparece num só grupo; os televisores com sistema operativo estão em Smart TV, seja qual for o painel.</p>
   <p class="muted" id="techTotal"></p>
   <div id="techInicio"></div>
   <div id="techOS" hidden></div>
@@ -11612,9 +11612,9 @@ function subOSTecnologia(os) {
   if (os === "Outros") return "Outros sistemas operativos";
   return "";
 }
-function contagensTecnologia() {
+function contagensTecnologia(marca) {
   const c = { "CRT": 0, "Plasma": 0, "LCD": 0, "LED": 0, "Smart TV": 0, "Por classificar": 0 };
-  modelosTVTecnologia().forEach(function (m) { adaptarClassificacao(m); c[m.tecnologia_grupo] = (c[m.tecnologia_grupo] || 0) + 1; });
+  modelosTVTecnologia().forEach(function (m) { if (marca && m.brandName !== marca) return; adaptarClassificacao(m); c[m.tecnologia_grupo] = (c[m.tecnologia_grupo] || 0) + 1; });
   return c;
 }
 function ordenarModelosTecnologia(lista) {
@@ -11632,17 +11632,29 @@ function mostrarVistaTecnologia(inicio, os, lista) {
   elOS.hidden = !os;
   elLista.hidden = !lista;
 }
+/* Fluxo do proprietário (2026-12-20): 1.º marca, 2.º tecnologia, 3.º modelo. */
+let marcaFluxoTecnologia = "";
+function mudarMarcaTecnologia() {
+  marcaFluxoTecnologia = "";
+  mostrarInicioTecnologia();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 function mostrarInicioTecnologia() {
   estadoTecnologia.vista = "inicio";
   estadoTecnologia.grupo = ""; estadoTecnologia.os = "";
   estadoTecnologia.marca = ""; estadoTecnologia.geracao = ""; estadoTecnologia.pesquisa = "";
   mostrarVistaTecnologia(true, false, false);
-  const contagens = contagensTecnologia();
-  const total = modelosTVTecnologia().length;
-  const fora = MODELS_DB.length - total;
   const totalEl = document.getElementById("techTotal");
+  const inicioEl = document.getElementById("techInicio");
+  if (!marcaFluxoTecnologia) {
+    if (totalEl) totalEl.textContent = "Primeiro escolhe uma marca acima — depois a tecnologia (CRT, Plasma, LCD, LED ou Smart TV).";
+    if (inicioEl) inicioEl.innerHTML = "";
+    return;
+  }
+  const contagens = contagensTecnologia(marcaFluxoTecnologia);
+  const total = modelosTVTecnologia().filter(function (m) { return m.brandName === marcaFluxoTecnologia; }).length;
   if (totalEl) {
-    totalEl.textContent = "Total: " + total + " televisores" + (fora > 0 ? " (" + fora + " boxes não incluídas nesta vista)." : ".");
+    totalEl.textContent = marcaFluxoTecnologia + ": " + total + " televisores. Escolhe a tecnologia:";
   }
   const cartoes = GRUPOS_TECNOLOGIA.map(function (g) {
     return '<button type="button" class="tech-cartao" onclick="irParaGrupoTecnologia(\'' + g.id + '\')">'
@@ -11650,7 +11662,8 @@ function mostrarInicioTecnologia() {
       + '<span class="tech-sub muted">' + escaparHtmlTecnologia(g.sub) + '</span>'
       + '<span class="tech-contagem">' + contagens[g.id] + ' modelos</span></button>';
   }).join("");
-  document.getElementById("techInicio").innerHTML = '<div class="tech-cartoes">' + cartoes + '</div>'
+  if (inicioEl) inicioEl.innerHTML = '<button type="button" class="tech-voltar" onclick="mudarMarcaTecnologia()">← Mudar de marca</button>'
+    + '<div class="tech-cartoes">' + cartoes + '</div>'
     + '<div class="tech-por-classificar"><button type="button" class="tech-cartao neutro" onclick="irParaGrupoTecnologia(\'Por classificar\')">'
     + '<span class="tech-titulo">' + escaparHtmlTecnologia(GRUPO_POR_CLASSIFICAR.titulo) + '</span>'
     + '<span class="tech-sub muted">' + escaparHtmlTecnologia(GRUPO_POR_CLASSIFICAR.sub) + '</span>'
@@ -11665,7 +11678,7 @@ function mostrarCartoesOSTecnologia() {
   estadoTecnologia.grupo = "Smart TV"; estadoTecnologia.os = "";
   estadoTecnologia.marca = ""; estadoTecnologia.geracao = ""; estadoTecnologia.pesquisa = "";
   mostrarVistaTecnologia(false, true, false);
-  const smart = modelosTVTecnologia().filter(function (m) { adaptarClassificacao(m); return m.tecnologia_grupo === "Smart TV"; });
+  const smart = modelosTVTecnologia().filter(function (m) { adaptarClassificacao(m); return m.tecnologia_grupo === "Smart TV" && (!marcaFluxoTecnologia || m.brandName === marcaFluxoTecnologia); });
   const contagens = {};
   GRUPOS_OS.forEach(function (os) { contagens[os] = 0; });
   smart.forEach(function (m) { contagens[m.os_grupo] = (contagens[m.os_grupo] || 0) + 1; });
@@ -11678,7 +11691,7 @@ function mostrarCartoesOSTecnologia() {
   }).join("");
   document.getElementById("techOS").innerHTML = '<button type="button" class="tech-voltar" onclick="mostrarInicioTecnologia()">← Voltar a Explorar por tecnologia</button>'
     + '<h3>Smart TV por sistema operativo</h3>'
-    + '<p class="muted">Total: ' + smart.length + ' modelos Smart TV.</p>'
+    + '<p class="muted">Total: ' + smart.length + ' modelos Smart TV' + (marcaFluxoTecnologia ? ' da marca ' + escaparHtmlTecnologia(marcaFluxoTecnologia) : '') + '.</p>'
     + '<div class="tech-cartoes">' + cartoes + '</div>';
 }
 function mostrarListaTecnologia(grupo, os) {
@@ -11687,6 +11700,7 @@ function mostrarListaTecnologia(grupo, os) {
   estadoTecnologia.marca = ""; estadoTecnologia.geracao = ""; estadoTecnologia.pesquisa = "";
   listaBaseTecnologia = ordenarModelosTecnologia(modelosTVTecnologia().filter(function (m) {
     adaptarClassificacao(m);
+    if (marcaFluxoTecnologia && m.brandName !== marcaFluxoTecnologia) return false;
     if (m.tecnologia_grupo !== grupo) return false;
     if (grupo === "Smart TV" && os) return m.os_grupo === os;
     return true;
@@ -11815,6 +11829,17 @@ function abrirModeloTecnologia(indice) {
   const cartao = document.getElementById("modelCard");
   if (cartao) cartao.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+/* Clicar numa marca de TV abre o passo da tecnologia dessa marca;
+   as marcas de boxes (grupo "box") mantêm o comportamento original. */
+const _selectBrandFluxo = selectBrand;
+selectBrand = function (brandId) {
+  const b = (typeof BRANDS !== "undefined" && BRANDS) ? BRANDS.find(function (x) { return x.id === brandId; }) : null;
+  if (!b || b.group === "box") { _selectBrandFluxo(brandId); return; }
+  marcaFluxoTecnologia = b.modelBrand || b.name;
+  mostrarInicioTecnologia();
+  const v = document.getElementById("techView");
+  if (v) v.scrollIntoView({ behavior: "smooth", block: "start" });
+};
 function iniciarVistaTecnologia() {
   if (!document.getElementById("techView")) return;
   /* Decisão do proprietário (2026-12-20): marcas primeiro (navegação clássica
