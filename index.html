@@ -3290,19 +3290,30 @@ const MODELS_DB = MODELS_RAW.concat(MODELS_EXTRA).map(r => ({
     var so = resolverPorCampos(camposSO, function (t) { return detetarSO(t, true); });
     /* SO referido em qualquer campo (para o conflito do não-Smart). */
     var soEmQualquerCampo = null, fonteSOQualquer = 'nenhuma';
+    var soEmCampoProprio = null;
     for (var i = 0; i < camposSO.length; i++) {
       var d = detetarSO(camposSO[i].texto || '', false);
       if (d.grupos.length > 0) {
-        soEmQualquerCampo = { grupo: d.grupos[0], original: d.porGrupo[d.grupos[0]] || '' };
-        fonteSOQualquer = camposSO[i].fonte;
-        break;
+        if (!soEmQualquerCampo) {
+          soEmQualquerCampo = { grupo: d.grupos[0], original: d.porGrupo[d.grupos[0]] || '' };
+          fonteSOQualquer = camposSO[i].fonte;
+        }
+        if (!soEmCampoProprio && camposSO[i].fonte !== 'geracao') {
+          soEmCampoProprio = { grupo: d.grupos[0], original: d.porGrupo[d.grupos[0]] || '' };
+        }
+        if (soEmQualquerCampo && soEmCampoProprio) break;
       }
     }
     var osReferido = so.grupo
       ? { grupo: so.grupo, original: so.original }
       : soEmQualquerCampo;
+    /* «Não-Smart» entre parênteses a falar de OUTRAS séries (ex.: Infiniton
+       INTV-43GS: «séries BA/CS/N são Não-Smart») não é o modelo a dizer-se
+       não-Smart — essas cláusulas são retiradas antes do teste. */
+    var textoNaoSmart = ((m.notes || '') + ' ' + (m.cmd || ''))
+      .replace(/\([^)]*s[ée]rie[^)]*\)/gi, '');
     var refereNaoSmart = /sem[-\s]?smart|não[-\s]?smart|nao[-\s]?smart/i
-      .test((m.notes || '') + ' ' + (m.cmd || ''));
+      .test(textoNaoSmart);
     var conflito = false, motivoConflito = '', motivo = '';
 
     if (smart) {
@@ -3335,10 +3346,13 @@ const MODELS_DB = MODELS_RAW.concat(MODELS_EXTRA).map(r => ({
         motivo = painel.houveConflito ? 'Tecnologia em conflito entre campos.'
           : 'Tecnologia não referida em nenhum campo.';
       }
-      if (soEmQualquerCampo) {
+      if (soEmCampoProprio) {
+        /* Só é conflito se o SO for referido num campo do próprio modelo.
+           A menção vir só da geração (nome/SO partilhados da geração, ex.:
+           «Orsay») não marca conflito: o SO final do modelo está decidido. */
         conflito = true;
         motivoConflito = 'Modelo não-Smart refere um SO: ' +
-          (osReferido ? osReferido.original : '') + '.';
+          soEmCampoProprio.original + '.';
       }
     }
     m.conflito = conflito;
@@ -10807,10 +10821,10 @@ function renderModelCard() {
   el.className = 'model-strip show';
   const chSpec = tvChassisSpec();
   el.innerHTML = `<span class="mcode">${esc(m.brandName)} ${esc(m.code)}</span>
-    <span class="badge info">Ano: ${esc(m.year)}</span>
+    <span class="badge info">Ano: ${esc(anoTexto(m))}</span>
     <span class="badge info">Sistema: ${esc(m.os)}</span>
     ${!isAnyBox() && m.res ? `<span class="badge info">Resolução máxima: ${esc(m.res)}</span>` : ''}
-    ${!isAnyBox() && sizeOf(m) ? `<span class="badge info">Tamanho: ${tamanhoCmTexto(m)}</span>` : ''}
+    ${!isAnyBox() && tamanhoCmTexto(m) ? `<span class="badge info">Tamanho: ${tamanhoCmTexto(m)}</span>` : ''}
     ${badgeHTML('DVB-C', m.dvbc)}
     ${badgeHTML('App DIGI TV', m.digi)}
     <span class="badge info">Moldura: ${esc(chSpec.pill)} (${esc(chSpec.aspect)})</span>
@@ -11684,18 +11698,59 @@ document.addEventListener("DOMContentLoaded", travarVarianteNoModelo);
     new MutationObserver(travarVarianteNoModelo).observe(v, { childList: true });
   }
 })();
+const TAMANHOS_POR_CODIGO = {
+  /* Tamanhos evidentes no código/nota que o sizeOf() não reconhece
+     (sweep 2026-12-20, incongruência n.º 2). Só estes seis. */
+  "115X955 Max": 115, "BeoVision 10-40": 40, "Xelos A32": 32,
+  "ODL 43950U-TFB": 43, "Infiniton INTV-43GS": 43, "JVC LT-43VA3200": 43
+};
 function tamanhoCmTexto(m) {
   /* Tamanho do ecrã: polegadas, diagonal em cm e altura/largura do painel
-     em cm (↕ altura, ↔ largura), conforme o formato (16:9 ou 4:3). */
-  const pol = (typeof sizeOf === "function") ? sizeOf(m) : null;
+     em cm (↕ altura, ↔ largura), conforme o formato (16:9 ou 4:3).
+     Altura/largura calculadas da diagonal em cm JÁ arredondada, para o
+     badge bater certo com a diagonal que ele próprio mostra (sweep
+     2026-12-20, incongruência n.º 1). */
+  let pol = (typeof sizeOf === "function") ? sizeOf(m) : null;
+  if (!pol && m && TAMANHOS_POR_CODIGO[m.code]) pol = TAMANHOS_POR_CODIGO[m.code];
   if (!pol) return "";
-  const diagCm = pol * 2.54;
+  const diagCm = Math.round(pol * 2.54);
   let asp = "16:9";
   try { asp = tvChassisSpec().aspect || "16:9"; } catch (e) {}
   const kw = asp === "4:3" ? 0.8 : 0.8716;
   const kh = asp === "4:3" ? 0.6 : 0.4903;
-  return pol + "\" (" + Math.round(diagCm) + " cm) · ↕ " + Math.round(diagCm * kh) + " cm ↔ " + Math.round(diagCm * kw) + " cm";
+  return pol + "\" (" + diagCm + " cm) · ↕ " + Math.round(diagCm * kh) + " cm ↔ " + Math.round(diagCm * kw) + " cm";
 }
+function anoTexto(m) {
+  /* Anos não numéricos nos dados («Antigo», «Vários anos») leem-se
+     «não documentado» na ficha (sweep 2026-12-20, incongruência n.º 3). */
+  const y = String((m && m.year) || "").trim();
+  return /^\d{4}/.test(y) ? y : "não documentado";
+}
+function normalizarDadosTecnologia() {
+  /* Correcções de dados aprovadas pelo Carlos (2026-12-20, pós-sweep):
+     - as gerações DIGI Android (r1a/r2a) ganham a flag box, como as
+       restantes boxes (a coaxial catv fica de fora de propósito — ver
+       abaixo; incongruência n.º 5 resolvida onde era seguro);
+     - o campo «App DIGI TV» fica binário: os estados intermédios
+       («Por confirmar», «Incerto», «Não documentada») contam como Não,
+       a mesma regra do DVB-C — sem inventar nenhum Sim (n.º 7). */
+  try {
+    if (typeof GENS !== "undefined" && GENS) {
+      /* Só r1a/r2a: na digi-catv a flag NÃO pode existir — isAnyBox()
+         tem de ficar falso nela (a box coaxial trata-se via plat
+         'digicatv' em isBoxGen; a suite da página também o exige). */
+      ["digi-r1a", "digi-r2a"].forEach(function (id) {
+        if (GENS[id] && !GENS[id].box) GENS[id].box = true;
+      });
+    }
+    if (typeof MODELS_DB !== "undefined" && MODELS_DB) {
+      MODELS_DB.forEach(function (m) {
+        if (m.digi === "Por confirmar" || m.digi === "Incerto" || m.digi === "Não documentada") m.digi = "Não";
+      });
+    }
+  } catch (e) {}
+}
+normalizarDadosTecnologia();
 function notasComAntena(m) {
   /* Pedido do proprietário: nas fichas, ao lado das fichas SCART/HDMI,
      indicar também a ficha de antena (coaxial RF) — universal em TVs.
@@ -11887,9 +11942,58 @@ function limparFiltrosTecnologia() {
 function idMarcaTecnologia(nome) {
   return normalizarTextoTecnologia(nome).replace(/[^a-z0-9]+/g, "");
 }
-function variantePorOmissaoTecnologia(m) {
+function varianteRealDoModelo(m) {
+  /* A variante que applyConcreteModel aplica ao abrir o modelo — a cadeia
+     de regras é a da própria página (extraída a 2026-12-20), para os
+     deep-links gerados trazerem a variante certa em vez da primeira da
+     geração (sweep 2026-12-20, incongruência n.º 4: 188 divergências). */
   const g = (typeof GENS !== "undefined" && GENS) ? GENS[m.genId] : null;
-  return (g && g.variants && g.variants[0]) ? g.variants[0].id : "";
+  if (!g || !g.variants || !g.variants.length) return "";
+  let vid = g.variants[0].id;
+  if (g.id === 'lg-webos-bar') {
+    if (m.digi === 'Não') vid = 'lg-wb-old';
+    else if (/IR/.test(m.cmd) && !/Magic/.test(m.cmd)) vid = 'lg-wb-ir';
+    else vid = 'lg-wb-new';
+  } else if (g.id === 'lg-webos-6') {
+    if (/IR/.test(m.cmd) && !/Magic/.test(m.cmd)) vid = 'lg-w6-ir';
+  } else if (g.id === 'samsung-era1') {
+    vid = (Number(m.year) >= 2013 || /F|H/.test(m.code.slice(4, 6))) ? '1b' : '1a';
+  } else if (g.id === 'samsung-era2') {
+    vid = (m.year === '2015' || /J/.test(m.code.slice(4, 5))) ? '2a' : /Smart Control/.test(m.cmd) ? (m.year === '2016' ? '2d' : '2c') : '2b';
+  } else if (g.id === 'samsung-era3') {
+    vid = /IR clássico/.test(m.cmd) ? '3b' : '3a';
+  } else if (g.id === 'samsung-era4') {
+    vid = m.year === '2021' ? '4a' : m.year === '2022' ? '4b' : '4c';
+  } else if (g.id === 'samsung-era5') {
+    vid = Number(m.year) >= 2025 ? '5b' : '5a';
+  } else if (g.id === 'lg-webos-23') {
+    if (/MR25/.test(m.cmd)) vid = 'lg-w25-ai';
+    else if (/IR/.test(m.cmd) && !/Magic/.test(m.cmd)) vid = 'lg-w23-ir';
+  } else if (g.id === 'philips-android') {
+    vid = /Android TV/.test(m.os) ? 'phi-atv' : 'phi-gtv';
+  } else if (g.id === 'sony-googletv') {
+    vid = m.year === '2021' ? 'son-gj' : 'son-gt';
+  } else if (g.id === 'xiaomi-android') {
+    vid = /0–9|XMRM-19/.test(m.cmd + ' ' + m.notes) ? 'xia-at2' : 'xia-at1';
+  } else if (g.id === 'samsung-crt') {
+    vid = /16:9|WS-?32/.test(m.code + ' ' + m.os) ? 'sam-crt169' : 'sam-crt43';
+  } else if (g.id === 'samsung-lcd2005') {
+    vid = /^PS-?\d{2}[DSPV][56]/i.test(m.code) ? 'sam-pla05' : /^PS|Plasma/i.test(m.code + ' ' + m.cmd) ? 'sam-pla07' : /^LE\d{2}R5\d/i.test(m.code) ? 'sam-lcd05' : 'sam-lcd06';
+  } else if (g.id === 'lg-lcd2005') {
+    vid = /42P[CQ]|Plasma/i.test(m.code + ' ' + m.cmd) ? 'lg-pla07' : 'lg-lcd08';
+  } else if (g.id === 'sony-crt') {
+    vid = /16:9|FX66|FX68/.test(m.code + ' ' + m.os) ? 'son-crt169' : 'son-crt43';
+  } else if (g.id === 'philips-crt') {
+    vid = /16:9|PW/.test(m.code + ' ' + m.os) ? 'phi-crt169' : 'phi-crt43';
+  } else if (g.id === 'loewe-crt') {
+    vid = /ACONDA|XELOS|16:9/.test(m.code + ' ' + m.os) ? 'loewe-crt169' : 'loewe-crt43';
+  } else if (g.id === 'bo-crt') {
+    vid = /MX/.test(m.code) ? 'bo-mx4200' : 'bo-avant';
+  }
+  return vid;
+}
+function variantePorOmissaoTecnologia(m) {
+  return varianteRealDoModelo(m);
 }
 function abrirModeloPorHashTecnologia(m) {
   const params = new URLSearchParams();
@@ -12189,7 +12293,7 @@ async function runSelfTest() {
       ['Qilive Q32H251B', 'qilive-nonsmart', 'Não'],
       ['K32DLG12HS', 'td-aosp', 'Não'],
       ['PRIME32K21GLE', 'td-googletv', 'Sim'],
-      ['NVR-8840-40FHWBT', 'nevir-webos', 'Por confirmar'],
+      ['NVR-8840-40FHWBT', 'nevir-webos', 'Não'],
       ['DIGI R1A', 'digi-r1a', 'Nativa'],
       ['DIGI R2A', 'digi-r2a', 'Nativa'],
     ];
