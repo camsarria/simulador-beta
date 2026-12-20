@@ -3089,6 +3089,55 @@ const MODELS_DB = MODELS_RAW.concat(MODELS_EXTRA).map(r => ({
   res: MODEL_RES[`${r[0]}|${r[1]}`] || null,
   norm: r[1].toUpperCase().replace(/[^A-Z0-9]/g, ''),
 }));
+/* ===== Tecnison — linha JF (adicionada 2026-12-20, a pedido do proprietário) =====
+   Fonte única: fichas oficiais em tecnison.pt, lidas em 2026-12-20.
+   Todas LED Full HD com TDT; nenhuma ficha lista sintonizador de cabo,
+   por isso DVB-C = «Não» em toda a linha (regra binária do proprietário).
+   A marca não publica anos de venda: ano «Vários anos» → a ficha lê
+   «não documentado» (anoTexto). Modelos de 2000 em diante apenas.
+   O sistema das Smart não é identificado pela Tecnison (nada confirma
+   Android TV/webOS): segue a convenção das marcas brancas «OS varia por
+   lote» (plat aosp, como a Denver LDS). */
+(function adicionarTecnison() {
+  BRANDS.push({ id: 'tecnison', name: 'Tecnison', group: 'white', sub: 'OSD/Smart', modelBrand: 'Tecnison' });
+  var gens = [
+    mkWhiteGen('tecnison-jf-nonsmart', 'tecnison', '1. Não-Smart (JF)', 'Ano n/d (vários lotes)', 'OSD clássico não-Smart', 'nonsmart', 'nonsmart_ir', ST_NONSMART, 'JF24272, JF24100, JF2070', STEPS_NONSMART,
+      ['Na ficha oficial da Tecnison só consta <b>TDT</b> — sem sintonizador de cabo (DVB-C): canais Digi só com <b>Box DIGI em HDMI</b>.',
+       'Anos de venda não publicados pela marca — ano não documentado.']),
+    mkWhiteGen('tecnison-jf-smart', 'tecnison', '2. Smart TV (JF)', 'Ano n/d (vários lotes)', 'Smart TV (OS varia por lote)', 'aosp', 'aosp_ir', ST_AOSP, 'JF320SW, JF32278, JF39120', STEPS_AOSP,
+      ['Sistema Smart <b>não identificado</b> pela Tecnison (nada confirma Android TV/webOS) e, salvo o JF320SW, <b>sem Wi-Fi</b> na ficha oficial: não prometer apps ao cliente sem confirmar no aparelho.',
+       'Sem DVB-C na ficha oficial: canais Digi por cabo só com <b>Box DIGI em HDMI</b>.']),
+  ];
+  gens.forEach(function (g) { GENS_LIST.push(g); GENS[g.id] = g; });
+
+  function tec(code, pol, genId, os, notaExtra) {
+    var smart = genId === 'tecnison-jf-smart';
+    return {
+      brandName: 'Tecnison', code: code, year: 'Vários anos', os: os, genId: genId,
+      cmd: 'LED ' + pol + '" 16:9 / Comando IR típico',
+      dvbc: 'Não', digi: 'Não',
+      notes: 'LED ' + pol + '" Full HD ' + (smart ? 'Smart' : 'não-Smart') + ' (ficha oficial Tecnison): só TDT (DVB-T) — sem DVB-C; Box DIGI em HDMI (2× HDMI · 2× USB · PVR Ready).' + (notaExtra || ''),
+      res: '1920x1080',
+      norm: code.toUpperCase().replace(/[^A-Z0-9]/g, ''),
+    };
+  }
+  var OS_NS = 'OSD clássico não-Smart', OS_SM = 'Smart TV (OS varia por lote)';
+  [
+    tec('JF2070', 20, 'tecnison-jf-nonsmart', OS_NS),
+    tec('JF22276', 22, 'tecnison-jf-nonsmart', OS_NS),
+    tec('JF24100', 24, 'tecnison-jf-nonsmart', OS_NS),
+    tec('JF24272', 24, 'tecnison-jf-nonsmart', OS_NS),
+    tec('JF32320', 32, 'tecnison-jf-nonsmart', OS_NS),
+    tec('JF320SW', 32, 'tecnison-jf-smart', OS_SM, ' Wi-Fi e Netflix indicados na ficha.'),
+    tec('JF32278', 32, 'tecnison-jf-smart', OS_SM, ' Netflix indicado na ficha; Wi-Fi não.'),
+    tec('JF39120', 39, 'tecnison-jf-smart', OS_SM, ' Netflix indicado na ficha; Wi-Fi não.'),
+    tec('JF43278', 43, 'tecnison-jf-smart', OS_SM, ' Netflix indicado na ficha; Wi-Fi não.'),
+    tec('JF48120', 48, 'tecnison-jf-smart', OS_SM, ' Netflix indicado na ficha; Wi-Fi não.'),
+    tec('JF49278', 49, 'tecnison-jf-smart', OS_SM, ' Netflix indicado na ficha; Wi-Fi não.'),
+    tec('JF50120', 50, 'tecnison-jf-smart', OS_SM, ' Netflix indicado na ficha; Wi-Fi não.'),
+  ].forEach(function (m) { MODELS_DB.push(m); });
+})();
+
 /* ============================================================================
    CLASSIFICAÇÃO POR TECNOLOGIA E SO — simulador de TV
    Colar imediatamente DEPOIS de:
@@ -3401,7 +3450,7 @@ function parseModelCode(raw) {
   const clean = String(raw || '').trim();
   if (!clean) return { status:'empty' };
   const up = clean.toUpperCase().replace(/\s+/g, ' ');
-  const strippedBrand = up.replace(/^(SAMSUNG|LG|HISENSE|PHILIPS|SONY|TCL|XIAOMI|PANASONIC|TOSHIBA|QILIVE|KUNFT|MITSAI|OK\.?|SILVER|DENVER|ENGEL|NEVIR|TD\s*SYSTEMS|BOX\s*DIGI|DIGI|GRUNDIG|TELEFUNKEN|THOMSON|LOEWE|BANG\s*&?\s*OLUFSEN|B&O|SANYO|JVC|BLUESKY|CROWN|FIRSTLINE)\s+/, '');
+  const strippedBrand = up.replace(/^(SAMSUNG|LG|HISENSE|PHILIPS|SONY|TCL|XIAOMI|PANASONIC|TOSHIBA|QILIVE|KUNFT|MITSAI|OK\.?|SILVER|DENVER|ENGEL|NEVIR|TD\s*SYSTEMS|BOX\s*DIGI|DIGI|GRUNDIG|TELEFUNKEN|THOMSON|LOEWE|BANG\s*&?\s*OLUFSEN|B&O|SANYO|JVC|BLUESKY|CROWN|FIRSTLINE|TECNISON)\s+/, '');
   const norm = strippedBrand.replace(/[^A-Z0-9]/g, '');
   const normFull = up.replace(/[^A-Z0-9]/g, '');
 
@@ -11702,7 +11751,11 @@ const TAMANHOS_POR_CODIGO = {
   /* Tamanhos evidentes no código/nota que o sizeOf() não reconhece
      (sweep 2026-12-20, incongruência n.º 2). Só estes seis. */
   "115X955 Max": 115, "BeoVision 10-40": 40, "Xelos A32": 32,
-  "ODL 43950U-TFB": 43, "Infiniton INTV-43GS": 43, "JVC LT-43VA3200": 43
+  "ODL 43950U-TFB": 43, "Infiniton INTV-43GS": 43, "JVC LT-43VA3200": 43,
+  /* Tecnison JF (2026-12-20): diagonais das fichas oficiais tecnison.pt */
+  "JF2070": 20, "JF22276": 22, "JF24100": 24, "JF24272": 24,
+  "JF320SW": 32, "JF32278": 32, "JF32320": 32, "JF39120": 39,
+  "JF43278": 43, "JF48120": 48, "JF49278": 49, "JF50120": 50
 };
 function tamanhoCmTexto(m) {
   /* Tamanho do ecrã: polegadas, diagonal em cm e altura/largura do painel
@@ -12309,7 +12362,7 @@ async function runSelfTest() {
 
   // 8) Seletor de modelos concretos: filtragem estrita por era/geração em todas as marcas + DVB-C binário (0 Incerto!)
   await guard('Filtragem por era e DVB-C binário na lista de modelos', async () => {
-    check(`Base de modelos concretos tem ${MODELS_DB.length} entradas (2000–2026)`, MODELS_DB.length === 1015, `total=${MODELS_DB.length}`);
+    check(`Base de modelos concretos tem ${MODELS_DB.length} entradas (2000–2026)`, MODELS_DB.length === 1027, `total=${MODELS_DB.length}`);
     const incertos = MODELS_DB.filter(m => m.dvbc !== 'Sim' && m.dvbc !== 'Não' && m.dvbc !== 'Não (IPTV)');
     check('ZERO modelos com DVB-C "Incerto" na base', incertos.length === 0, incertos.map(x => `${x.code}:${x.dvbc}`).join(','));
     let totalOpts = 0, okOpts = 0, crossLeak = 0, emptyGens = 0, badSample = '', hasIncertoOpt = false;
@@ -13898,7 +13951,7 @@ async function runSelfTest() {
     const pct = (100 * tvsWithRes.length / tvModels.length).toFixed(1);
 
     check(`Cobertura resolução máxima do painel: ${tvsWithRes.length}/${tvModels.length} TVs (${pct}%) com fonte verificada (${tvsWithoutRes.length} sem fonte)`,
-      tvModels.length === 975 && tvsWithRes.length === 939 && tvsWithoutRes.length === 36,
+      tvModels.length === 987 && tvsWithRes.length === 951 && tvsWithoutRes.length === 36,
       `com=${tvsWithRes.length} sem=${tvsWithoutRes.length} total=${tvModels.length}`);
     check('Formato de resolução válido em 100% das TVs com campo preenchido',
       badResFmt.length === 0, badResFmt.slice(0, 5).map(m => `${m.code}:${m.res}`).join(', '));
@@ -14411,7 +14464,7 @@ async function runSelfTest() {
     }
     const invalidDvbcAll = MODELS_DB.filter(m => m.dvbc !== 'Sim' && m.dvbc !== 'Não' && m.dvbc !== 'Não (IPTV)');
     check(`Base completa (${MODELS_DB.length} modelos): 0 DVB-C em branco/desconhecido/incerto`,
-      MODELS_DB.length === 1015 && invalidDvbcAll.length === 0,
+      MODELS_DB.length === 1027 && invalidDvbcAll.length === 0,
       `total=${MODELS_DB.length} invalid=${invalidDvbcAll.length}`);
   });
 
