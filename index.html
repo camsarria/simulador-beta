@@ -471,6 +471,9 @@ main.stage{display:flex;gap:26px;padding:14px 18px 18px;align-items:flex-start;j
 .tech-linha-marca { font-weight: 700; }
 .tech-linha-modelo { font-weight: 700; }
 .tech-vazio { margin: 12px 0 0; }
+/* Modelo aberto: sem fila dupla — a lista por tecnologia e a faixa de
+   gerações escondem-se; fica só o simulador com os seus controlos. */
+body.modelo-aberto #techView, body.modelo-aberto #eras { display: none !important; }
 
 .card h2{font-size:14px;margin:0 0 8px;color:#9fc6ff;font-weight:650}
 .card ol,.card ul{margin:0;padding-left:20px}
@@ -11648,6 +11651,7 @@ function mostrarVistaTecnologia(inicio, os, lista) {
   /* Qualquer vista de navegação (cartões/lista) volta ao estado de espera:
      esconde o simulador e a faixa de eras que um modelo aberto tenha deixado. */
   document.body.classList.add("aguarda-selecao");
+  document.body.classList.remove("modelo-aberto");
   const elInicio = document.getElementById("techInicio");
   const elOS = document.getElementById("techOS");
   const elLista = document.getElementById("techLista");
@@ -11896,6 +11900,21 @@ function abrirModeloPorHashTecnologia(m) {
   params.set("model", m.code);
   location.hash = params.toString();
 }
+function ativarVistaModelo() {
+  /* Modelo aberto = vista do simulador apenas: esconde a lista por
+     tecnologia e a faixa de gerações (a "fila dupla" que o Carlos
+     assinalou a 2026-12-20). A classe sai em mostrarVistaTecnologia,
+     por onde passam todas as vistas de navegação e o Início. */
+  document.body.classList.add("modelo-aberto");
+}
+if (typeof applyConcreteModel === "function") {
+  const _applyConcreteOriginal = applyConcreteModel;
+  applyConcreteModel = function (m) {
+    const r = _applyConcreteOriginal(m);
+    ativarVistaModelo();
+    return r;
+  };
+}
 function abrirModeloTecnologia(indice) {
   const m = MODELS_DB[indice];
   if (!m) return;
@@ -11959,6 +11978,9 @@ function iniciarVistaTecnologia() {
   /* Decisão do proprietário (2026-12-20): marcas primeiro (navegação clássica
      visível) e a vista por tecnologia logo a seguir — nada é escondido. */
   mostrarInicioTecnologia();
+  /* Deep-link por hash já com modelo aplicado: entra direto na vista
+     do simulador, sem a fila dupla. */
+  try { if (typeof ACTIVE_MODEL !== "undefined" && ACTIVE_MODEL) ativarVistaModelo(); } catch (e) {}
 }
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", iniciarVistaTecnologia);
