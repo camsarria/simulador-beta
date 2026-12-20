@@ -10807,11 +10807,12 @@ function renderModelCard() {
     <span class="badge info">Ano: ${esc(m.year)}</span>
     <span class="badge info">Sistema: ${esc(m.os)}</span>
     ${!isAnyBox() && m.res ? `<span class="badge info">Resolução máxima: ${esc(m.res)}</span>` : ''}
+    ${!isAnyBox() && sizeOf(m) ? `<span class="badge info">Tamanho: ${sizeOf(m)}" (${Math.round(sizeOf(m) * 2.54)} cm)</span>` : ''}
     ${badgeHTML('DVB-C', m.dvbc)}
     ${badgeHTML('App DIGI TV', m.digi)}
     <span class="badge info">Moldura: ${esc(chSpec.pill)} (${esc(chSpec.aspect)})</span>
     <span class="muted">Comando: <b>${esc(m.cmd)}</b></span>
-    <span style="flex-basis:100%;color:#cfd8e2">${esc(m.notes)}</span>
+    <span style="flex-basis:100%;color:#cfd8e2">${esc(notasComAntena(m))}</span>
     ${noDvbcHTML}
     <div class="model-store st-${sg.status}">
       <span class="badge ${stBadgeCls}">Loja / DIGI TV: ${esc(sg.badgeText)}</span>
@@ -10941,7 +10942,7 @@ function modelsForGen(genId = GEN_OBJ.id) {
 }
 
 function buildHeader() {
-  const mkBtn = b => `<button data-brand="${b.id}" class="${b.id === BRAND.id ? 'on' : ''} ${b.digi ? 'digi-b' : ''}">${esc(b.name)}<small>${esc(b.sub)}</small></button>`;
+  const mkBtn = b => `<button data-brand="${b.id}" class="${b.id === BRAND.id || (window.__marcaFluxoTec && (b.modelBrand || b.name) === window.__marcaFluxoTec) ? 'on' : ''} ${b.digi ? 'digi-b' : ''}">${esc(b.name)}<small>${esc(b.sub)}</small></button>`;
   $('#brandsMain').innerHTML = `<span class="glbl">Marcas:</span>` + BRANDS.filter(b => b.group === 'main').map(mkBtn).join('');
   $('#brandsWhite').innerHTML = `<span class="glbl">Marcas Brancas PT:</span>` + BRANDS.filter(b => b.group === 'white').map(mkBtn).join('');
   $('#brandsClassic').innerHTML = `<span class="glbl">Clássicas 2000+:</span>` + BRANDS.filter(b => b.group === 'classic').map(mkBtn).join('');
@@ -11657,13 +11658,27 @@ function mostrarVistaTecnologia(inicio, os, lista) {
 }
 /* Fluxo do proprietário (2026-12-20): 1.º marca, 2.º tecnologia, 3.º modelo. */
 let marcaFluxoTecnologia = "";
+function definirMarcaFluxo(nome) {
+  marcaFluxoTecnologia = nome || "";
+  window.__marcaFluxoTec = marcaFluxoTecnologia;
+}
+function notasComAntena(m) {
+  /* Pedido do proprietário: nas fichas, ao lado das fichas SCART/HDMI,
+     indicar também a ficha de antena (coaxial RF) — universal em TVs.
+     Só na apresentação; os dados não são alterados. Boxes excluídas. */
+  let n = String((m && m.notes) || "");
+  const gid = (m && m.genId) || "";
+  const eBox = /^digi-/.test(gid) || /^(xbox|appletv|chromecast|gtv-streamer|firetv)/.test(gid);
+  if (!eBox && /(HDMI|SCART)/i.test(n) && !/(antena|coaxial|\bRF\b)/i.test(n)) n += " + Antena (coaxial RF)";
+  return n;
+}
 function marcarMarcaSelecionada(brandId) {
   document.querySelectorAll("#brandsMain [data-brand], #brandsWhite [data-brand], #brandsClassic [data-brand], #brandsBoxes [data-brand]").forEach(function (el) {
     el.classList.toggle("on", el.getAttribute("data-brand") === brandId);
   });
 }
 function mudarMarcaTecnologia() {
-  marcaFluxoTecnologia = "";
+  definirMarcaFluxo("");
   marcarMarcaSelecionada("");
   const vista = document.getElementById("techView");
   if (vista) vista.style.display = "";
@@ -11877,7 +11892,7 @@ selectBrand = function (brandId) {
   const b = (typeof BRANDS !== "undefined" && BRANDS) ? BRANDS.find(function (x) { return x.id === brandId; }) : null;
   const vista = document.getElementById("techView");
   if (!b || b.group === "box") {
-    marcaFluxoTecnologia = "";
+    definirMarcaFluxo("");
     mostrarInicioTecnologia();
     if (vista) vista.style.display = "none";
     _selectBrandFluxo(brandId);
@@ -11885,7 +11900,7 @@ selectBrand = function (brandId) {
     return;
   }
   if (vista) vista.style.display = "";
-  marcaFluxoTecnologia = b.modelBrand || b.name;
+  definirMarcaFluxo(b.modelBrand || b.name);
   marcarMarcaSelecionada(brandId);
   mostrarInicioTecnologia();
   document.body.classList.add("aguarda-selecao");
