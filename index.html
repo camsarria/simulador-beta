@@ -1294,6 +1294,14 @@ header.top h1 small{display:block;font-size:12.5px;font-weight:400;opacity:.75;m
 .panels .card{padding:10px 12px}
 .keylog{max-height:84px;overflow:auto}
 .tech-intro{font-size:13.5px}
+
+/* ===== Arranque sem seleção: aguarda escolha de modelo ===== */
+#aguardaSelecao{display:none}
+body.aguarda-selecao #aguardaSelecao{display:block;margin:14px auto;max-width:640px;text-align:center;padding:26px 18px;border:1px dashed #3a4656;border-radius:10px;color:var(--muted,#9fb0c3);font-size:15px}
+body.aguarda-selecao .ctl,
+body.aguarda-selecao #modelCard,
+body.aguarda-selecao main.stage,
+body.aguarda-selecao .panels{display:none !important}
 </style>
 </head>
 <body>
@@ -1354,6 +1362,7 @@ header.top h1 small{display:block;font-size:12.5px;font-weight:400;opacity:.75;m
 
 <div class="model-strip" id="modelCard"></div>
 
+<div id="aguardaSelecao">Escolhe uma marca, uma tecnologia ou pesquisa um modelo para começar.</div>
 <main class="stage">
   <section class="tvcol">
     <div class="tvrig skin-led-slim" id="tvrig">
@@ -11322,7 +11331,7 @@ function goToSimulatorHome() {
   ACTIVE_MODEL = null;
   SCEN = 'normal';
   KEYLOG.length = 0;
-  selectEra(1, '1a');
+  document.body.classList.add('aguarda-selecao');
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 
@@ -11818,6 +11827,7 @@ if (document.readyState === "loading") {
   iniciarVistaTecnologia();
 }
 
+  document.body.classList.add('aguarda-selecao');
   (function init() {
   const p = new URLSearchParams(location.hash.slice(1));
   const cen = p.get('cen');
@@ -11828,11 +11838,11 @@ if (document.readyState === "loading") {
   if (p.get('model')) { const r = parseModelCode(p.get('model')); if (r.model) applyConcreteModel(r.model); else selectEra(1); }
   else if (p.get('gen') && GENS[p.get('gen')]) selectGen(p.get('gen'), p.get('v'));
   else if (p.get('marca')) { const g0 = defaultGenOf(p.get('marca')); selectGen(g0 ? g0.id : 'samsung-era1', p.get('v')); }
-  else selectEra(+p.get('era') || 1, p.get('v'));
+  else if (p.get('era')) selectEra(+p.get('era'), p.get('v'));
 })();
 
 const _render = render;
-render = function () { _render(); if (S) renderPanels(); };
+render = function () { _render(); if (S) { document.body.classList.remove('aguarda-selecao'); renderPanels(); } };
 window.SIM = {
   press, get S() { return S; }, selectEra, selectBrand, selectGen, applyConcreteModel, parseModelCode, findModels, resolveFind, scoreQuiz, openQuiz, closeQuiz, goToSimulatorHome, openSuggModal, closeSuggModal, FORMSUBMIT_ALIAS, FORMSUBMIT_URL, storePathForGen, storeGuideInfo, hasDVBC, effectiveDvbc, tvChassisSpec, modelsForGen, coverage, sizeOf,
   setScenario(s) { SCEN = s; restart(); }, text:() => $('#tv').innerText, render:() => render(),
