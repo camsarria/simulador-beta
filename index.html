@@ -454,6 +454,7 @@ main.stage{display:flex;gap:26px;padding:14px 18px 18px;align-items:flex-start;j
 .tech-titulo { display: block; font-size: 1.15rem; font-weight: 700; }
 .tech-sub { display: block; margin-top: 4px; }
 .tech-contagem { display: block; margin-top: 10px; font-weight: 700; }
+.tech-anos { display: block; margin-top: 2px; font-size: 12px; }
 .tech-voltar { margin-bottom: 12px; cursor: pointer; background: transparent; border: 1px solid #2a323c; border-radius: 8px; padding: 8px 10px; color: inherit; font: inherit; }
 .tech-voltar:hover { border-color: var(--acc); }
 .tech-filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 12px 0; }
@@ -11619,6 +11620,23 @@ function contagensTecnologia(marca) {
   modelosTVTecnologia().forEach(function (m) { if (marca && m.brandName !== marca) return; adaptarClassificacao(m); c[m.tecnologia_grupo] = (c[m.tecnologia_grupo] || 0) + 1; });
   return c;
 }
+function intervaloAnosTecnologia(lista) {
+  let min = null, max = null;
+  lista.forEach(function (m) {
+    const anos = String(m.year || "").match(/(?:19|20)\d{2}/g) || [];
+    anos.forEach(function (a) {
+      const y = parseInt(a, 10);
+      if (min === null || y < min) min = y;
+      if (max === null || y > max) max = y;
+    });
+  });
+  if (min === null) return "";
+  return min === max ? String(min) : (min + " – " + max);
+}
+function anosSpanTecnologia(lista) {
+  const txt = intervaloAnosTecnologia(lista);
+  return txt ? '<span class="tech-anos muted">' + txt + '</span>' : "";
+}
 function ordenarModelosTecnologia(lista) {
   return lista.slice().sort(function (a, b) {
     return String(a.brandName).localeCompare(String(b.brandName), "pt-PT", { numeric: true })
@@ -11658,18 +11676,23 @@ function mostrarInicioTecnologia() {
   if (totalEl) {
     totalEl.textContent = marcaFluxoTecnologia + ": " + total + " televisores. Escolhe a tecnologia:";
   }
+  const daMarcaTec = modelosTVTecnologia().filter(function (m) { adaptarClassificacao(m); return m.brandName === marcaFluxoTecnologia; });
   const cartoes = GRUPOS_TECNOLOGIA.filter(function (g) { return contagens[g.id] > 0; }).map(function (g) {
     return '<button type="button" class="tech-cartao" onclick="irParaGrupoTecnologia(\'' + g.id + '\')">'
       + '<span class="tech-titulo">' + escaparHtmlTecnologia(g.titulo) + '</span>'
       + '<span class="tech-sub muted">' + escaparHtmlTecnologia(g.sub) + '</span>'
-      + '<span class="tech-contagem">' + contagens[g.id] + ' modelos</span></button>';
+      + '<span class="tech-contagem">' + contagens[g.id] + ' modelos</span>'
+      + anosSpanTecnologia(daMarcaTec.filter(function (m) { return m.tecnologia_grupo === g.id; }))
+      + '</button>';
   }).join("");
   if (inicioEl) inicioEl.innerHTML = '<button type="button" class="tech-voltar" onclick="mudarMarcaTecnologia()">← Mudar de marca</button>'
     + '<div class="tech-cartoes">' + cartoes + '</div>'
     + (contagens["Por classificar"] > 0 ? '<div class="tech-por-classificar"><button type="button" class="tech-cartao neutro" onclick="irParaGrupoTecnologia(\'Por classificar\')">'
     + '<span class="tech-titulo">' + escaparHtmlTecnologia(GRUPO_POR_CLASSIFICAR.titulo) + '</span>'
     + '<span class="tech-sub muted">' + escaparHtmlTecnologia(GRUPO_POR_CLASSIFICAR.sub) + '</span>'
-    + '<span class="tech-contagem">' + contagens["Por classificar"] + ' modelos</span></button></div>' : '');
+    + '<span class="tech-contagem">' + contagens["Por classificar"] + ' modelos</span>'
+    + anosSpanTecnologia(daMarcaTec.filter(function (m) { return m.tecnologia_grupo === "Por classificar"; }))
+    + '</button></div>' : '');
 }
 function irParaGrupoTecnologia(grupo) {
   if (grupo === "Smart TV") { mostrarCartoesOSTecnologia(); return; }
@@ -11689,7 +11712,9 @@ function mostrarCartoesOSTecnologia() {
     return '<button type="button" class="tech-cartao" onclick="mostrarListaTecnologia(\'Smart TV\', \'' + escaparHtmlTecnologia(os) + '\')">'
       + '<span class="tech-titulo">' + escaparHtmlTecnologia(rotuloOSTecnologia(os)) + '</span>'
       + (sub ? '<span class="tech-sub muted">' + escaparHtmlTecnologia(sub) + '</span>' : "")
-      + '<span class="tech-contagem">' + contagens[os] + ' modelos</span></button>';
+      + '<span class="tech-contagem">' + contagens[os] + ' modelos</span>'
+      + anosSpanTecnologia(smart.filter(function (m) { return m.os_grupo === os; }))
+      + '</button>';
   }).join("");
   document.getElementById("techOS").innerHTML = '<button type="button" class="tech-voltar" onclick="mostrarInicioTecnologia()">← Voltar a Explorar por tecnologia</button>'
     + '<h3>Smart TV por sistema operativo</h3>'
