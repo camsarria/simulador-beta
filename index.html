@@ -11808,12 +11808,8 @@ function abrirModeloTecnologia(indice) {
 }
 function iniciarVistaTecnologia() {
   if (!document.getElementById("techView")) return;
-  /* Marca e geração deixam de ser navegação inicial: ficam só como filtros
-     dentro das listas. As boxes (#brandsBoxes) mantêm-se fora desta vista. */
-  ["brandsMain", "brandsWhite", "brandsClassic", "eras"].forEach(function (id) {
-    const el = document.getElementById(id);
-    if (el) el.style.display = "none";
-  });
+  /* Decisão do proprietário (2026-12-20): marcas primeiro (navegação clássica
+     visível) e a vista por tecnologia logo a seguir — nada é escondido. */
   mostrarInicioTecnologia();
 }
 if (document.readyState === "loading") {
