@@ -11878,6 +11878,7 @@ selectBrand = function (brandId) {
   marcaFluxoTecnologia = b.modelBrand || b.name;
   mostrarInicioTecnologia();
   document.body.classList.add("aguarda-selecao");
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
   if (vista) vista.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 /* Sem seleção inicial, o buildHeader() da base nunca corre e as marcas não
