@@ -11662,6 +11662,24 @@ function definirMarcaFluxo(nome) {
   marcaFluxoTecnologia = nome || "";
   window.__marcaFluxoTec = marcaFluxoTecnologia;
 }
+function travarVarianteNoModelo() {
+  /* Decisão do Carlos (2026-12-20): a variante segue SEMPRE o modelo
+     escolhido — o select fica bloqueado para não desencontrar o par
+     variante/modelo. A página já coloca a variante certa ao aplicar
+     um modelo; aqui só se impede a troca manual independente. */
+  const v = document.querySelector("#variant");
+  if (!v) return;
+  v.disabled = true;
+  v.title = "A variante segue o modelo escolhido";
+}
+travarVarianteNoModelo();
+document.addEventListener("DOMContentLoaded", travarVarianteNoModelo);
+(function observarVariante() {
+  const v = document.querySelector("#variant");
+  if (v && typeof MutationObserver === "function") {
+    new MutationObserver(travarVarianteNoModelo).observe(v, { childList: true });
+  }
+})();
 function tamanhoCmTexto(m) {
   /* Tamanho do ecrã: polegadas, diagonal em cm e altura/largura do painel
      em cm (↕ altura, ↔ largura), conforme o formato (16:9 ou 4:3). */
