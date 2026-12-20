@@ -11656,6 +11656,8 @@ function mostrarVistaTecnologia(inicio, os, lista) {
 let marcaFluxoTecnologia = "";
 function mudarMarcaTecnologia() {
   marcaFluxoTecnologia = "";
+  const vista = document.getElementById("techView");
+  if (vista) vista.style.display = "";
   mostrarInicioTecnologia();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -11856,16 +11858,27 @@ function abrirModeloTecnologia(indice) {
   const cartao = document.getElementById("modelCard");
   if (cartao) cartao.scrollIntoView({ behavior: "smooth", block: "start" });
 }
-/* Clicar numa marca de TV abre o passo da tecnologia dessa marca;
-   as marcas de boxes (grupo "box") mantêm o comportamento original. */
+/* Clicar numa marca de TV abre o passo da tecnologia dessa marca e volta ao
+   modo de navegação (simulador escondido até escolher um modelo).
+   As marcas de boxes (grupo "box") abrem o simulador diretamente e escondem
+   a vista de tecnologias, que é só para TVs — sem isto, os cartões da marca
+   anterior ficavam visíveis por baixo da box e o fluxo parecia preso. */
 const _selectBrandFluxo = selectBrand;
 selectBrand = function (brandId) {
   const b = (typeof BRANDS !== "undefined" && BRANDS) ? BRANDS.find(function (x) { return x.id === brandId; }) : null;
-  if (!b || b.group === "box") { _selectBrandFluxo(brandId); return; }
+  const vista = document.getElementById("techView");
+  if (!b || b.group === "box") {
+    marcaFluxoTecnologia = "";
+    mostrarInicioTecnologia();
+    if (vista) vista.style.display = "none";
+    _selectBrandFluxo(brandId);
+    return;
+  }
+  if (vista) vista.style.display = "";
   marcaFluxoTecnologia = b.modelBrand || b.name;
   mostrarInicioTecnologia();
-  const v = document.getElementById("techView");
-  if (v) v.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.body.classList.add("aguarda-selecao");
+  if (vista) vista.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 /* Sem seleção inicial, o buildHeader() da base nunca corre e as marcas não
    eram desenhadas. Desenha só os botões de marca (sem eras/variantes);
