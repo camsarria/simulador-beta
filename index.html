@@ -3442,6 +3442,46 @@ const MODELS_DB = MODELS_RAW.concat(MODELS_EXTRA).map(r => ({
   if (typeof window !== 'undefined') { window.CLASSIFICACAO_TV = CLASSIFICACAO_TV; }
 })();
 
+// patch-classifica42.js — classificacao verificada dos 42 modelos "Por classificar"
+// Decisao de Shodan 2026-12-20, modelo a modelo, a partir dos dados do catalogo
+// (serie/ano/nota de cada modelo). A frota local (8B+4B) deu votos; a decisao
+// final e a fundamentacao estao em classificacao-42-verificada.md (hidden_files).
+// LCD = CCFL (series Samsung LE 2009-2010, Philips PFL5405, Toshiba REGZA RV);
+// LED = retroiluminacao LED sem Smart (toda a producao Vestel/marcas brancas
+// pos-2012, Samsung UE e Monitor-TV, Philips PHS e PFL4606, Toshiba EL/SL/VL, DLED).
+(function () {
+  var MAPA = {
+    // LCD (CCFL) — 15
+    'LE32B450C4W': 'LCD', 'LE19B450C4H': 'LCD', 'LE22B450C4H': 'LCD',
+    'LE32B530P7W': 'LCD', 'LE37B530P7W': 'LCD', 'LE40B530P7W': 'LCD',
+    'LE37B650T2W': 'LCD', 'LE46B650T2W': 'LCD', 'LE55B650T2W': 'LCD',
+    'LE19C450': 'LCD', 'LE22C350D1W': 'LCD', 'LE26C457C6HXXC': 'LCD',
+    '37PFL5405H/12': 'LCD', '37RV753G': 'LCD', '40RV733': 'LCD',
+    // LED (sem Smart) — 27
+    '32PHS5505/12': 'LED', '24PHS5537/12': 'LED', '47PFL4606H/12': 'LED',
+    '32W2863DG': 'LED', 'K10052H32H': 'LED', 'K4117H32H': 'LED',
+    '32S400': 'LED', 'ODL 32650H-TB': 'LED', 'ODL 32750H-TB': 'LED',
+    'LE2491T2': 'LED',
+    'NVR-7710-24RD2-N': 'LED', 'NVR-7711-24RD2-N': 'LED', 'NVR-7710-32RD2-N': 'LED',
+    'NVR-7805BC-32RD2SN': 'LED', 'NVR-7806BC-32RD2SN': 'LED', 'NVR-7802-50FHD-2W-N': 'LED',
+    'Selecline 32S221B': 'LED',
+    'T24B300EW': 'LED', 'LT24D390EW': 'LED', 'LT24E310EW': 'LED',
+    'UE28H4000AW': 'LED', 'UE28J4100AW': 'LED',
+    '26EL933': 'LED', '40SL733': 'LED', '40VL733': 'LED',
+    'LE5055': 'LED', 'Q40H241B': 'LED'
+  };
+  var n = 0;
+  MODELS_DB.forEach(function (m) {
+    var g = MAPA[m.code];
+    if (g && m.tecnologia_grupo === 'Por classificar') {
+      m.tecnologia_grupo = g;
+      m.tecnologia_fonte = 'verificado-2026-12-20';
+      n++;
+    }
+  });
+  window.__CLASSIFICA42__ = n;
+})();
+
 
 /* =================================================================
    Parser de Código de Modelo (precedência exata da pesquisa)
