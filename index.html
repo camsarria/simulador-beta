@@ -11657,8 +11657,14 @@ function mostrarVistaTecnologia(inicio, os, lista) {
 }
 /* Fluxo do proprietário (2026-12-20): 1.º marca, 2.º tecnologia, 3.º modelo. */
 let marcaFluxoTecnologia = "";
+function marcarMarcaSelecionada(brandId) {
+  document.querySelectorAll("#brandsMain [data-brand], #brandsWhite [data-brand], #brandsClassic [data-brand], #brandsBoxes [data-brand]").forEach(function (el) {
+    el.classList.toggle("on", el.getAttribute("data-brand") === brandId);
+  });
+}
 function mudarMarcaTecnologia() {
   marcaFluxoTecnologia = "";
+  marcarMarcaSelecionada("");
   const vista = document.getElementById("techView");
   if (vista) vista.style.display = "";
   mostrarInicioTecnologia();
@@ -11875,10 +11881,12 @@ selectBrand = function (brandId) {
     mostrarInicioTecnologia();
     if (vista) vista.style.display = "none";
     _selectBrandFluxo(brandId);
+    marcarMarcaSelecionada(brandId);
     return;
   }
   if (vista) vista.style.display = "";
   marcaFluxoTecnologia = b.modelBrand || b.name;
+  marcarMarcaSelecionada(brandId);
   mostrarInicioTecnologia();
   document.body.classList.add("aguarda-selecao");
   try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
