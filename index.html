@@ -3138,6 +3138,189 @@ const MODELS_DB = MODELS_RAW.concat(MODELS_EXTRA).map(r => ({
   ].forEach(function (m) { MODELS_DB.push(m); });
 })();
 
+/* ===== Expansão europeia 2026-12-20 — 8 marcas, 80 modelos =====
+   Fontes: pesquisa verificada em 2026-12-20 em páginas oficiais europeias e
+   retalhistas europeus (datasheets sharpconsumer.com, jvctv.eu, strong-eu.com/
+   Alza, tesla.info, cecotec.es, MediaMarkt ES/BE, PcComponentes, Saturn).
+   Cada modelo foi visto numa página real; anos não publicados pela marca =
+   «Vários anos». DVB-C: «Sim» só com sintonizador DVB-T2/C/S2 (ou T/T2/C/S/S2)
+   confirmado na fonte. Cecotec com DVB-C não confirmado nas fichas
+   verificadas = «Não» (regra binária do proprietário) com nota explícita.
+   DIGI TV: «Sim» só em Google TV / Android TV certificado (Play Store);
+   TiVo, VIDAA, webOS, Linux próprio e não-Smart = «Não». */
+(function adicionarMarcasEuropa() {
+  function regBrand(id, name) { BRANDS.push({ id: id, name: name, group: 'white', sub: 'OSD/Smart', modelBrand: name }); }
+  function regGen(g) { GENS_LIST.push(g); GENS[g.id] = g; }
+  function M(brandName, code, pol, year, os, genId, res, resLabel, dvbc, digi, nota) {
+    return {
+      brandName: brandName, code: code, year: year, os: os, genId: genId,
+      cmd: 'LED ' + pol + '" 16:9 / Comando IR típico',
+      dvbc: dvbc, digi: digi,
+      notes: 'LED ' + pol + '" ' + resLabel + ' ' + nota,
+      res: res, norm: code.toUpperCase().replace(/[^A-Z0-9]/g, '')
+    };
+  }
+  var HD = '1366x768', FHD = '1920x1080', UHD = '3840x2160';
+  var FONTE = '(fonte europeia verificada 2026-12-20)';
+  var SEMCABO = 'sintonizador de cabo não confirmado nas fichas verificadas (oficial/retalhista, 2026-12-20) — tratar como Não até confirmação no aparelho; canais Digi por Box HDMI.';
+
+  /* ---------- Sharp ---------- */
+  regBrand('sharp', 'Sharp');
+  regGen(mkWhiteGen('sharp-gtv', 'sharp', '1. Google TV / Android TV', '2021–2026', 'Google TV / Android TV', 'gtv', 'generic_atv', ST_PLAY, '32HF3265E, 50JP7665E, 55JT8765E', STEPS_GTV,
+    ['Modelos europeus Sharp (UME/Sharp Consumer): sintonizador DVB-T/T2/C/S/S2 nas fichas oficiais — sintonia por Cabo Digital.']));
+  regGen(mkWhiteGen('sharp-tivo', 'sharp', '2. TiVo OS', '2023–2026', 'TiVo OS', 'aosp', 'generic_atv', ST_AOSP, '43GK4745E, 43JM5245E, 43JM6245E', STEPS_AOSP,
+    ['TiVo OS: sem Google Play nem app DIGI TV — canais Digi por Box HDMI ou DVB-C.', 'Ecrãs do simulador genéricos (o comando TiVo real é o "peanut").']));
+  [
+    M('Sharp', '32HF3265E', 32, 'Vários anos', 'Google TV', 'sharp-gtv', HD, 'HD Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '32HF2265EW', 32, 'Vários anos', 'Google TV', 'sharp-gtv', HD, 'HD Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '32GF3465E', 32, 'Vários anos', 'Google TV', 'sharp-gtv', FHD, 'Full HD Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '32FH2IA', 32, 'Vários anos', 'Android TV', 'sharp-gtv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '50JP7665E', 50, 'Vários anos', 'Google TV', 'sharp-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '55JT8765E', 55, 'Vários anos', 'Google TV', 'sharp-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '55JT8265E', 55, 'Vários anos', 'Google TV', 'sharp-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '65JP7265E', 65, 'Vários anos', 'Google TV', 'sharp-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '65HR7365E', 65, 'Vários anos', 'Google TV', 'sharp-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '75JP7765E', 75, 'Vários anos', 'Google TV', 'sharp-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Sharp', '43GK4745E', 43, 'Vários anos', 'TiVo OS', 'sharp-tivo', UHD, '4K TiVo', 'Sim', 'Não', FONTE + ': DVB-T/T2/C/S/S2; sem Play Store.'),
+    M('Sharp', '43JM5245E', 43, 'Vários anos', 'TiVo OS', 'sharp-tivo', UHD, '4K TiVo', 'Sim', 'Não', FONTE + ': DVB-T/T2/C/S/S2; sem Play Store.'),
+    M('Sharp', '43JM6245E', 43, 'Vários anos', 'TiVo OS', 'sharp-tivo', UHD, '4K TiVo', 'Sim', 'Não', FONTE + ': DVB-T/T2/C/S/S2; sem Play Store.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- JVC ---------- */
+  regBrand('jvc', 'JVC');
+  regGen(mkWhiteGen('jvc-atv', 'jvc', '1. Android TV', 'Ano n/d (vários lotes)', 'Android TV (Vestel)', 'atv', 'generic_atv', ST_PLAY, 'LT-43VA8000, LT-50VA8000, LT-32VAF3300', STEPS_GTV,
+    ['JVC europeia (Vestel): fichas oficiais jvctv.eu com sintonizador HD DVB-T2/C/S2 — sintonia por Cabo Digital.']));
+  [
+    M('JVC', 'LT-43VAQ3300', 43, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-43VAQ8200', 43, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV (QLED)', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-43VA7300', 43, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-43VA8000', 43, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-50VA8000', 50, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-58VA8000', 58, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-58VA6100', 58, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-65VA6900', 65, 'Vários anos', 'Android TV', 'jvc-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-32VAF3300', 32, 'Vários anos', 'Android TV', 'jvc-atv', FHD, 'Full HD Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.'),
+    M('JVC', 'LT-24VAH3300', 24, 'Vários anos', 'Android TV', 'jvc-atv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ' (jvctv.eu): DVB-T2/C/S2.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- Hitachi ---------- */
+  regBrand('hitachi', 'Hitachi');
+  regGen(mkWhiteGen('hitachi-atv', 'hitachi', '1. Android TV', '2021–2026', 'Android TV (Vestel)', 'atv', 'generic_atv', ST_PLAY, '43HAK5350, 50HAQ7351, 50HK5601', STEPS_GTV,
+    ['Hitachi europeia (Vestel): sintonizador DVB-T2/C/S2 nas fichas de retalhistas europeus — sintonia por Cabo Digital.']));
+  regGen(mkWhiteGen('hitachi-vestel', 'hitachi', '2. Não-Smart / Vestel Linux', '2021–2026', 'Linux Vestel (sem loja de apps)', 'nonsmart', 'nonsmart_ir', ST_VESTEL, '32HE2300, 24HE2101', STEPS_VESTEL,
+    ['Sem Android nem loja de apps: canais Digi por DVB-C ou Box HDMI.']));
+  [
+    M('Hitachi', '43HAK5350', 43, '2021', 'Android TV', 'hitachi-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Hitachi', '55HAK5350', 55, '2021', 'Android TV', 'hitachi-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ': DVB-T2/C/S2.'),
+    M('Hitachi', '50HAQ7351', 50, '2021', 'Android TV', 'hitachi-atv', UHD, '4K Android TV (QLED)', 'Sim', 'Sim', FONTE + ': DVB-T2/C/S2.'),
+    M('Hitachi', '43HAE4350', 43, 'Vários anos', 'Android TV', 'hitachi-atv', FHD, 'Full HD Android TV', 'Sim', 'Sim', FONTE + ': DVB-T2/C/S2.'),
+    M('Hitachi', 'HA32E2250', 32, 'Vários anos', 'Android TV', 'hitachi-atv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ' (Saturn): DVB-T2/C/S2.'),
+    M('Hitachi', '50HK5601', 50, 'Vários anos', 'Android TV', 'hitachi-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Hitachi', '32HE2300', 32, '2021', 'Linux Vestel (sem Smart)', 'hitachi-vestel', HD, 'HD não-Smart', 'Sim', 'Não', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Hitachi', '24HE2101', 24, 'Vários anos', 'Linux Vestel (sem Smart)', 'hitachi-vestel', HD, 'HD não-Smart', 'Sim', 'Não', FONTE + ' (ficha Vestel): DVB-T2/C/S2.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- Blaupunkt ---------- */
+  regBrand('blaupunkt', 'Blaupunkt');
+  regGen(mkWhiteGen('blaupunkt-atv', 'blaupunkt', '1. Android TV (séries BA/BS)', '2020–2026', 'Android TV', 'atv', 'generic_atv', ST_PLAY, 'BA32H4382QEB, BA43F4382QEB, BS43U3012OEB', STEPS_GTV,
+    ['Fichas oficiais europeias (datasheets da marca): sintonizador DVB-T/T2/C/S/S2.']));
+  regGen(mkWhiteGen('blaupunkt-gtv', 'blaupunkt', '2. Google TV (UBG/UGC/QBG)', '2023–2026', 'Google TV', 'gtv', 'generic_atv', ST_PLAY, '43UBG6010S, 50UGC5501S, 85QBG8000S', STEPS_GTV,
+    ['Gama Google TV europeia (Alza): sintonizador DVB-T2/C/S2.']));
+  [
+    M('Blaupunkt', 'BA24H4382QKB', 24, 'Vários anos', 'Android TV 11', 'blaupunkt-atv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Blaupunkt', 'BA32H4382QEB', 32, 'Vários anos', 'Android TV', 'blaupunkt-atv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Blaupunkt', 'BA43F4382QEB', 43, 'Vários anos', 'Android TV 11', 'blaupunkt-atv', FHD, 'Full HD Android TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Blaupunkt', 'BS43U3012OEB', 43, 'Vários anos', 'Android TV 9', 'blaupunkt-atv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ': DVB-T/T2/C/S/S2.'),
+    M('Blaupunkt', '43UBG6010S', 43, '2023', 'Google TV', 'blaupunkt-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Blaupunkt', '50UGC5501S', 50, '2025', 'Google TV', 'blaupunkt-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Blaupunkt', '58UGC5500S', 58, '2025', 'Google TV', 'blaupunkt-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Blaupunkt', '86UGC5500S', 86, '2025', 'Google TV', 'blaupunkt-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Blaupunkt', '85QBG8000S', 85, 'Vários anos', 'Google TV', 'blaupunkt-gtv', UHD, '4K QLED Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- Cecotec ---------- */
+  regBrand('cecotec', 'Cecotec');
+  regGen(mkWhiteGen('cecotec-nonsmart', 'cecotec', '1. Não-Smart (Série 0)', 'Ano n/d (vários lotes)', 'OSD clássico não-Smart', 'nonsmart', 'nonsmart_ir', ST_NONSMART, '0032S', STEPS_NONSMART,
+    ['Série 0 (ref. 02613): ficha MediaMarkt ES com DVB-T/T2/C/S/S2 — sintonia por Cabo Digital.']));
+  regGen(mkWhiteGen('cecotec-vidaa', 'cecotec', '2. VIDAA (Série A5)', 'Ano n/d (vários lotes)', 'VIDAA OS', 'vidaa', 'hisense_vidaa', ST_VIDAA_3P, 'ALH50024, ALH50032, ALF50040', STEPS_VIDAA,
+    ['VIDAA: sem app DIGI TV confirmada — canais Digi por DVB-C ou Box HDMI. Fichas MediaMarkt ES: DVB-T/T2/C/S/S2.']));
+  regGen(mkWhiteGen('cecotec-atv', 'cecotec', '3. Android TV (A2/A3/V2/V3+)', 'Ano n/d (vários lotes)', 'Android TV 11', 'atv', 'generic_atv', ST_PLAY, 'ALU30043, ALU20050, VQU20043S', STEPS_GTV,
+    ['Android TV certificado (Play Store). Atenção: em vários modelos o sintonizador de cabo não vem confirmado nas fichas — ver a nota de cada modelo.']));
+  [
+    M('Cecotec', '0032S', 32, 'Vários anos', 'OSD clássico não-Smart', 'cecotec-nonsmart', HD, 'HD não-Smart (TV Cecotec Série 0, ref. 02613)', 'Sim', 'Não', FONTE + ' (MediaMarkt ES): DVB-T/T2/C/S/S2.'),
+    M('Cecotec', 'ALH50024', 24, 'Vários anos', 'VIDAA OS', 'cecotec-vidaa', HD, 'HD VIDAA (TV Cecotec A5 Series)', 'Sim', 'Não', FONTE + ' (MediaMarkt ES): DVB-T/T2/C/S/S2.'),
+    M('Cecotec', 'ALH50032', 32, 'Vários anos', 'VIDAA OS', 'cecotec-vidaa', HD, 'HD VIDAA (TV Cecotec A5 Series)', 'Sim', 'Não', FONTE + ' (MediaMarkt ES): DVB-T/T2/C/S/S2.'),
+    M('Cecotec', 'ALF50040', 40, 'Vários anos', 'VIDAA OS', 'cecotec-vidaa', FHD, 'Full HD VIDAA (TV Cecotec A5 Series)', 'Sim', 'Não', FONTE + ' (MediaMarkt ES): DVB-T/T2/C/S/S2.'),
+    M('Cecotec', 'ALU30043', 43, 'Vários anos', 'Android TV 11', 'cecotec-atv', UHD, '4K Android TV (TV Cecotec A3 Series)', 'Sim', 'Sim', FONTE + ' (MediaMarkt ES): DVB-T/T2/C/S/S2.'),
+    M('Cecotec', 'ALU30075', 75, 'Vários anos', 'Android TV 11', 'cecotec-atv', UHD, '4K Android TV (TV Cecotec A3 Series)', 'Não', 'Sim', FONTE + ' (MediaMarkt ES); ' + SEMCABO),
+    M('Cecotec', 'VQU20043S', 43, 'Vários anos', 'Android TV 11', 'cecotec-atv', UHD, '4K QLED Android TV (TV Cecotec V2 Series, ref. 03623)', 'Não', 'Sim', FONTE + ' (PcComponentes); ' + SEMCABO),
+    M('Cecotec', 'ALU20050', 50, 'Vários anos', 'Android TV 11', 'cecotec-atv', UHD, '4K Android TV (TV Cecotec A2 Series, ref. 02614)', 'Não', 'Sim', FONTE + ' (cecotec.es); ' + SEMCABO),
+    M('Cecotec', 'VQU20075', 75, 'Vários anos', 'Android TV 11', 'cecotec-atv', UHD, '4K QLED Android TV (TV Cecotec V2 Series, ref. 02629)', 'Não', 'Sim', FONTE + ' (cecotec.es); ' + SEMCABO),
+    M('Cecotec', 'VQU30085+S', 85, 'Vários anos', 'Android TV 11', 'cecotec-atv', UHD, '4K QLED Android TV (TV Cecotec V3+ Series, ref. 03626)', 'Não', 'Sim', FONTE + ' (cecotec.es); ' + SEMCABO)
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- CHiQ ---------- */
+  regBrand('chiq', 'CHiQ');
+  regGen(mkWhiteGen('chiq-gtv', 'chiq', '1. Google TV / Android TV', '2021–2026', 'Google TV / Android TV', 'gtv', 'generic_atv', ST_PLAY, 'U43QM9G, U55QM8V, L32G7L', STEPS_GTV,
+    ['CHiQ (Changhong Europa): fichas MediaMarkt BE/Alza com sintonizador DVB-T2/C/S2 — sintonia por Cabo Digital.']));
+  regGen(mkWhiteGen('chiq-linux', 'chiq', '2. Sistema próprio (Linux)', '2021–2026', 'Sistema próprio Changhong (Linux)', 'aosp', 'generic_atv', ST_AOSP, 'U55H7LX', STEPS_AOSP,
+    ['Sistema próprio sem Play Store: sem app DIGI TV — canais Digi por DVB-C ou Box HDMI. Ecrãs genéricos.']));
+  [
+    M('CHiQ', 'U43QM9G', 43, '2025', 'Google TV', 'chiq-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (MediaMarkt BE): DVB-T2/C/S2.'),
+    M('CHiQ', 'M65QN9G', 65, '2025', 'Google TV', 'chiq-gtv', UHD, '4K Mini-QLED Google TV', 'Sim', 'Sim', FONTE + ' (MediaMarkt BE): DVB-T2/C/S2.'),
+    M('CHiQ', 'U43QM8V', 43, '2023', 'Google TV', 'chiq-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('CHiQ', 'U50QM8V', 50, '2024', 'Google TV', 'chiq-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('CHiQ', 'U55QM8V', 55, '2024', 'Google TV', 'chiq-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('CHiQ', 'U55H7C', 55, '2022', 'Android TV', 'chiq-gtv', UHD, '4K Android TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('CHiQ', 'L32G7L', 32, '2022', 'Android TV', 'chiq-gtv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('CHiQ', 'U55H7LX', 55, '2021', 'Sistema próprio (Linux)', 'chiq-linux', UHD, '4K sistema próprio', 'Sim', 'Não', FONTE + ' (Alza): DVB-T2/C/S2; sem Play Store.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- Tesla (Comtrade) ---------- */
+  regBrand('tesla', 'Tesla');
+  regGen(mkWhiteGen('tesla-gtv', 'tesla', '1. Google TV', 'Ano n/d (vários lotes)', 'Google TV', 'gtv', 'generic_atv', ST_PLAY, 'Q55E655GUS, 55E655BUS, 43E655BFS', STEPS_GTV,
+    ['Tesla = marca da Comtrade (Sérvia), NÃO a dos carros. Fichas oficiais tesla.info: sintonizador DVB-T/T2/C/S/S2.']));
+  regGen(mkWhiteGen('tesla-webos', 'tesla', '2. webOS', 'Ano n/d (vários lotes)', 'webOS (licenciado)', 'webos23', 'lg_mr23', ST_WEBOS_3P, '55E645BUW, 32E645BHW', STEPS_GTV,
+    ['webOS licenciado: loja de apps própria; app DIGI TV não confirmada — canais Digi por DVB-C ou Box HDMI. Ecrãs genéricos tipo webOS Hub.']));
+  regGen(mkWhiteGen('tesla-vidaa', 'tesla', '3. VIDAA', 'Ano n/d (vários lotes)', 'VIDAA OS', 'vidaa', 'hisense_vidaa', ST_VIDAA_3P, '43M335BFS', STEPS_VIDAA,
+    ['VIDAA: sem app DIGI TV confirmada — canais Digi por DVB-C ou Box HDMI.']));
+  [
+    M('Tesla', 'Q85E969GUS', 85, 'Vários anos', 'Google TV', 'tesla-gtv', UHD, '4K QLED Google TV', 'Sim', 'Sim', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', 'O55S949GUS', 55, 'Vários anos', 'Google TV', 'tesla-gtv', UHD, '4K OLED Google TV', 'Sim', 'Sim', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', 'Q55E655GUS', 55, 'Vários anos', 'Google TV', 'tesla-gtv', UHD, '4K QLED Google TV', 'Sim', 'Sim', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', '55E655BUS', 55, 'Vários anos', 'Google TV', 'tesla-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', '50E655BUS', 50, 'Vários anos', 'Google TV', 'tesla-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', '43E655BFS', 43, 'Vários anos', 'Google TV', 'tesla-gtv', FHD, 'Full HD Google TV', 'Sim', 'Sim', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', '55E645BUW', 55, 'Vários anos', 'webOS', 'tesla-webos', UHD, '4K webOS', 'Sim', 'Não', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', '32E645BHW', 32, 'Vários anos', 'webOS', 'tesla-webos', HD, 'HD webOS', 'Sim', 'Não', FONTE + ' (tesla.info): DVB-T/T2/C/S/S2.'),
+    M('Tesla', '43M335BFS', 43, 'Vários anos', 'VIDAA OS', 'tesla-vidaa', FHD, 'Full HD VIDAA', 'Sim', 'Não', FONTE + ' (retalhista HU): DVB-T/T2/C/S/S2.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+
+  /* ---------- Strong ---------- */
+  regBrand('strong', 'Strong');
+  regGen(mkWhiteGen('strong-gtv', 'strong', '1. Google TV', '2024–2026', 'Google TV', 'gtv', 'generic_atv', ST_PLAY, 'SRT32HG6733C, SRT50UG7773C, SRT65UG8773C', STEPS_GTV,
+    ['Strong (strong-eu.com/Alza): sintonizador triplo DVB-T2/C/S2 — sintonia por Cabo Digital.']));
+  regGen(mkWhiteGen('strong-atv', 'strong', '2. Android TV (série 5553)', 'Ano n/d (vários lotes)', 'Android TV', 'atv', 'generic_atv', ST_PLAY, 'SRT32HD5553, SRT40FD5553', STEPS_GTV,
+    ['Série 5553 Android TV: sintonizador DVB-T2/C/S2 (Alza).']));
+  regGen(mkWhiteGen('strong-nonsmart', 'strong', '3. Não-Smart', 'Ano n/d (vários lotes)', 'OSD clássico não-Smart', 'nonsmart', 'nonsmart_ir', ST_NONSMART, 'SRT32HF2003C', STEPS_NONSMART,
+    ['Não-Smart com sintonizador DVB-T2/C/S2: canais Digi por Cabo Digital ou Box HDMI.']));
+  [
+    M('Strong', 'SRT24HG4723C', 24, 'Vários anos', 'Google TV', 'strong-gtv', HD, 'HD Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT32HG4723C', 32, 'Vários anos', 'Google TV', 'strong-gtv', HD, 'HD Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT32HG6733C', 32, '2024', 'Google TV', 'strong-gtv', HD, 'HD Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT40FG6733C', 40, 'Vários anos', 'Google TV', 'strong-gtv', FHD, 'Full HD Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT43UH7773', 43, 'Vários anos', 'Google TV', 'strong-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT50UG7773C', 50, '2025', 'Google TV', 'strong-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT55UG7773C', 55, '2025', 'Google TV', 'strong-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT50UG8773C', 50, '2025', 'Google TV', 'strong-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (fonte oficial Strong): DVB-T2/C/S2.'),
+    M('Strong', 'SRT55UG8773C', 55, '2025', 'Google TV', 'strong-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT65UG8773C', 65, '2025', 'Google TV', 'strong-gtv', UHD, '4K Google TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT32HD5553', 32, 'Vários anos', 'Android TV', 'strong-atv', HD, 'HD Android TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT40FD5553', 40, 'Vários anos', 'Android TV', 'strong-atv', FHD, 'Full HD Android TV', 'Sim', 'Sim', FONTE + ' (Alza): DVB-T2/C/S2.'),
+    M('Strong', 'SRT32HF2003C', 32, 'Vários anos', 'OSD clássico não-Smart', 'strong-nonsmart', HD, 'HD não-Smart', 'Sim', 'Não', FONTE + ': DVB-T2/C/S2.')
+  ].forEach(function (m) { MODELS_DB.push(m); });
+})();
+
 /* ============================================================================
    CLASSIFICAÇÃO POR TECNOLOGIA E SO — simulador de TV
    Colar imediatamente DEPOIS de:
@@ -12402,7 +12585,7 @@ async function runSelfTest() {
 
   // 8) Seletor de modelos concretos: filtragem estrita por era/geração em todas as marcas + DVB-C binário (0 Incerto!)
   await guard('Filtragem por era e DVB-C binário na lista de modelos', async () => {
-    check(`Base de modelos concretos tem ${MODELS_DB.length} entradas (2000–2026)`, MODELS_DB.length === 1027, `total=${MODELS_DB.length}`);
+    check(`Base de modelos concretos tem ${MODELS_DB.length} entradas (2000–2026)`, MODELS_DB.length === 1107, `total=${MODELS_DB.length}`);
     const incertos = MODELS_DB.filter(m => m.dvbc !== 'Sim' && m.dvbc !== 'Não' && m.dvbc !== 'Não (IPTV)');
     check('ZERO modelos com DVB-C "Incerto" na base', incertos.length === 0, incertos.map(x => `${x.code}:${x.dvbc}`).join(','));
     let totalOpts = 0, okOpts = 0, crossLeak = 0, emptyGens = 0, badSample = '', hasIncertoOpt = false;
@@ -13991,7 +14174,7 @@ async function runSelfTest() {
     const pct = (100 * tvsWithRes.length / tvModels.length).toFixed(1);
 
     check(`Cobertura resolução máxima do painel: ${tvsWithRes.length}/${tvModels.length} TVs (${pct}%) com fonte verificada (${tvsWithoutRes.length} sem fonte)`,
-      tvModels.length === 987 && tvsWithRes.length === 951 && tvsWithoutRes.length === 36,
+      tvModels.length === 1067 && tvsWithRes.length === 1031 && tvsWithoutRes.length === 36,
       `com=${tvsWithRes.length} sem=${tvsWithoutRes.length} total=${tvModels.length}`);
     check('Formato de resolução válido em 100% das TVs com campo preenchido',
       badResFmt.length === 0, badResFmt.slice(0, 5).map(m => `${m.code}:${m.res}`).join(', '));
@@ -14504,7 +14687,7 @@ async function runSelfTest() {
     }
     const invalidDvbcAll = MODELS_DB.filter(m => m.dvbc !== 'Sim' && m.dvbc !== 'Não' && m.dvbc !== 'Não (IPTV)');
     check(`Base completa (${MODELS_DB.length} modelos): 0 DVB-C em branco/desconhecido/incerto`,
-      MODELS_DB.length === 1027 && invalidDvbcAll.length === 0,
+      MODELS_DB.length === 1107 && invalidDvbcAll.length === 0,
       `total=${MODELS_DB.length} invalid=${invalidDvbcAll.length}`);
   });
 
