@@ -10807,7 +10807,7 @@ function renderModelCard() {
     <span class="badge info">Ano: ${esc(m.year)}</span>
     <span class="badge info">Sistema: ${esc(m.os)}</span>
     ${!isAnyBox() && m.res ? `<span class="badge info">Resolução máxima: ${esc(m.res)}</span>` : ''}
-    ${!isAnyBox() && sizeOf(m) ? `<span class="badge info">Tamanho: ${sizeOf(m)}" (${Math.round(sizeOf(m) * 2.54)} cm)</span>` : ''}
+    ${!isAnyBox() && sizeOf(m) ? `<span class="badge info">Tamanho: ${tamanhoCmTexto(m)}</span>` : ''}
     ${badgeHTML('DVB-C', m.dvbc)}
     ${badgeHTML('App DIGI TV', m.digi)}
     <span class="badge info">Moldura: ${esc(chSpec.pill)} (${esc(chSpec.aspect)})</span>
@@ -11661,6 +11661,18 @@ let marcaFluxoTecnologia = "";
 function definirMarcaFluxo(nome) {
   marcaFluxoTecnologia = nome || "";
   window.__marcaFluxoTec = marcaFluxoTecnologia;
+}
+function tamanhoCmTexto(m) {
+  /* Tamanho do ecrã: polegadas, diagonal em cm e altura/largura do painel
+     em cm (↕ altura, ↔ largura), conforme o formato (16:9 ou 4:3). */
+  const pol = (typeof sizeOf === "function") ? sizeOf(m) : null;
+  if (!pol) return "";
+  const diagCm = pol * 2.54;
+  let asp = "16:9";
+  try { asp = tvChassisSpec().aspect || "16:9"; } catch (e) {}
+  const kw = asp === "4:3" ? 0.8 : 0.8716;
+  const kh = asp === "4:3" ? 0.6 : 0.4903;
+  return pol + "\" (" + Math.round(diagCm) + " cm) · ↕ " + Math.round(diagCm * kh) + " cm ↔ " + Math.round(diagCm * kw) + " cm";
 }
 function notasComAntena(m) {
   /* Pedido do proprietário: nas fichas, ao lado das fichas SCART/HDMI,
