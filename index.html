@@ -11539,7 +11539,12 @@ function escaparHtmlTecnologia(valor) {
   return String(valor ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function eCaixaTecnologia(m) {
-  return /^digi-/i.test(m.genId || "") || normalizarTextoTecnologia(m.brandName) === "digibox";
+  /* Boxes fora da vista de tecnologias (alinhado com o classificador):
+     DIGI (digi-*), Xbox, Apple TV, Chromecast e sticks/streamers. */
+  return /^digi-/i.test(m.genId || "") ||
+    /^(xbox-|appletv-|chromecast-)/i.test(m.genId || "") ||
+    ["gtv-streamer", "firetv-old", "firetv-stick"].indexOf(m.genId) !== -1 ||
+    normalizarTextoTecnologia(m.brandName) === "digibox";
 }
 function modelosTVTecnologia() {
   if (!cacheModelosTV) cacheModelosTV = MODELS_DB.filter(function (m) { return !eCaixaTecnologia(m); });
