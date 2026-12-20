@@ -1346,7 +1346,7 @@ body.aguarda-selecao .panels{display:none !important}
   <!-- Vista por tecnologia: navegação primária. Inserir imediatamente antes de <div class="eras" id="eras"></div>. -->
 <section class="card" id="techView" aria-label="Explorar por tecnologia">
   <h2>Explorar por tecnologia</h2>
-  <p class="muted">Primeiro a marca, depois a tecnologia. Um modelo aparece num só grupo; os televisores com sistema operativo estão em Smart TV, seja qual for o painel.</p>
+  <p class="muted">Primeiro a marca, depois a tecnologia. Um modelo aparece num só grupo; os televisores com sistema operativo estão em LED-Smart TV, seja qual for o painel.</p>
   <p class="muted" id="techTotal"></p>
   <div id="techInicio"></div>
   <div id="techOS" hidden></div>
@@ -11537,7 +11537,7 @@ const GRUPOS_TECNOLOGIA = [
   { id: "Plasma", titulo: "Plasma", sub: "Televisores de plasma" },
   { id: "LCD", titulo: "LCD", sub: "sem retroiluminação LED" },
   { id: "LED", titulo: "LED", sub: "com retroiluminação LED" },
-  { id: "Smart TV", titulo: "Smart TV", sub: "com sistema operativo e aplicações" }
+  { id: "Smart TV", titulo: "LED-Smart TV", sub: "com sistema operativo e aplicações" }
 ];
 const GRUPO_POR_CLASSIFICAR = { id: "Por classificar", titulo: "Por classificar", sub: "Tecnologia por identificar" };
 const GRUPOS_OS = ["Tizen", "Android TV / Google TV", "WebOS", "VIDAA", "Fire TV", "Orsay", "Saphi", "Roku TV", "Outros", "Por classificar"];
@@ -11611,7 +11611,7 @@ function rotuloOSTecnologia(os) {
   return os === "Por classificar" ? "SO por identificar" : os;
 }
 function subOSTecnologia(os) {
-  if (os === "Por classificar") return "Smart TV sem sistema operativo documentado";
+  if (os === "Por classificar") return "LED-Smart TV sem sistema operativo documentado";
   if (os === "Outros") return "Outros sistemas operativos";
   return "";
 }
@@ -11667,7 +11667,7 @@ function mostrarInicioTecnologia() {
   const totalEl = document.getElementById("techTotal");
   const inicioEl = document.getElementById("techInicio");
   if (!marcaFluxoTecnologia) {
-    if (totalEl) totalEl.textContent = "Primeiro escolhe uma marca acima — depois a tecnologia (CRT, Plasma, LCD, LED ou Smart TV).";
+    if (totalEl) totalEl.textContent = "Primeiro escolhe uma marca acima — depois a tecnologia (CRT, Plasma, LCD, LED ou LED-Smart TV).";
     if (inicioEl) inicioEl.innerHTML = "";
     return;
   }
@@ -11717,8 +11717,8 @@ function mostrarCartoesOSTecnologia() {
       + '</button>';
   }).join("");
   document.getElementById("techOS").innerHTML = '<button type="button" class="tech-voltar" onclick="mostrarInicioTecnologia()">← Voltar a Explorar por tecnologia</button>'
-    + '<h3>Smart TV por sistema operativo</h3>'
-    + '<p class="muted">Total: ' + smart.length + ' modelos Smart TV' + (marcaFluxoTecnologia ? ' da marca ' + escaparHtmlTecnologia(marcaFluxoTecnologia) : '') + '.</p>'
+    + '<h3>LED-Smart TV por sistema operativo</h3>'
+    + '<p class="muted">Total: ' + smart.length + ' modelos LED-Smart TV' + (marcaFluxoTecnologia ? ' da marca ' + escaparHtmlTecnologia(marcaFluxoTecnologia) : '') + '.</p>'
     + '<div class="tech-cartoes">' + cartoes + '</div>';
 }
 function mostrarListaTecnologia(grupo, os) {
@@ -11733,7 +11733,7 @@ function mostrarListaTecnologia(grupo, os) {
     return true;
   }));
   mostrarVistaTecnologia(false, false, true);
-  const titulo = grupo === "Smart TV" && os ? rotuloOSTecnologia(os) : grupo;
+  const titulo = grupo === "Smart TV" && os ? rotuloOSTecnologia(os) : (grupo === "Smart TV" ? "LED-Smart TV" : grupo);
   const voltar = grupo === "Smart TV" ? "mostrarCartoesOSTecnologia()" : "mostrarInicioTecnologia()";
   const marcas = Array.from(new Set(listaBaseTecnologia.map(function (m) { return m.brandName; }))).sort(function (a, b) { return String(a).localeCompare(String(b), "pt-PT"); });
   const opcoesMarca = marcas.map(function (marca) { return '<option value="' + escaparHtmlTecnologia(marca) + '">' + escaparHtmlTecnologia(marca) + '</option>'; }).join("");
@@ -11797,7 +11797,7 @@ function aplicarFiltrosTecnologia() {
       + '<span class="tech-linha-modelo">' + escaparHtmlTecnologia(m.code) + '</span>'
       + '<span class="muted">Geração: ' + escaparHtmlTecnologia(rotuloGeracao(m)) + '</span>'
       + (eListaOS ? '<span class="muted">Painel: ' + escaparHtmlTecnologia(painelDoModelo(m)) + '</span>' : '')
-      + (smart ? '<span class="badge yes">Smart TV</span>' : '')
+      + (smart ? '<span class="badge yes">LED-Smart TV</span>' : '')
       + '</button></li>';
   }).join("");
 }
