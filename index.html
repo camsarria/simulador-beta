@@ -11332,6 +11332,8 @@ function goToSimulatorHome() {
   SCEN = 'normal';
   KEYLOG.length = 0;
   document.body.classList.add('aguarda-selecao');
+  if (typeof mudarMarcaTecnologia === 'function') mudarMarcaTecnologia();
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 
@@ -11568,11 +11570,10 @@ function painelDoModelo(m) {
   return "Por classificar";
 }
 function eSmartTecnologia(m) {
-  if (m.tecnologia_grupo === "Smart TV") return true;
-  if (m.os_grupo && m.os_grupo !== "Por classificar") return true;
-  const os = normalizarTextoTecnologia(m.os);
-  return /(tizen|android|google tv|webos|vidaa|fire tv|fire os|orsay|saphi|roku|smart hub|netcast|smart tv)/.test(os)
-    || /smart/.test(normalizarTextoTecnologia(m.cmd));
+  /* Fonte única de verdade: o módulo de classificação. (A heurística antiga
+     marcava "Smart TV" em modelos não-Smart: o os_grupo "Não aplicável" e
+     rótulos como "Smart Hub" faziam disparar a etiqueta errada.) */
+  return m.tecnologia_grupo === "Smart TV";
 }
 function osDoModelo(m) {
   if (m.os_grupo) return m.os_grupo;
@@ -11656,7 +11657,7 @@ function mostrarInicioTecnologia() {
   if (totalEl) {
     totalEl.textContent = marcaFluxoTecnologia + ": " + total + " televisores. Escolhe a tecnologia:";
   }
-  const cartoes = GRUPOS_TECNOLOGIA.map(function (g) {
+  const cartoes = GRUPOS_TECNOLOGIA.filter(function (g) { return contagens[g.id] > 0; }).map(function (g) {
     return '<button type="button" class="tech-cartao" onclick="irParaGrupoTecnologia(\'' + g.id + '\')">'
       + '<span class="tech-titulo">' + escaparHtmlTecnologia(g.titulo) + '</span>'
       + '<span class="tech-sub muted">' + escaparHtmlTecnologia(g.sub) + '</span>'
@@ -11664,10 +11665,10 @@ function mostrarInicioTecnologia() {
   }).join("");
   if (inicioEl) inicioEl.innerHTML = '<button type="button" class="tech-voltar" onclick="mudarMarcaTecnologia()">← Mudar de marca</button>'
     + '<div class="tech-cartoes">' + cartoes + '</div>'
-    + '<div class="tech-por-classificar"><button type="button" class="tech-cartao neutro" onclick="irParaGrupoTecnologia(\'Por classificar\')">'
+    + (contagens["Por classificar"] > 0 ? '<div class="tech-por-classificar"><button type="button" class="tech-cartao neutro" onclick="irParaGrupoTecnologia(\'Por classificar\')">'
     + '<span class="tech-titulo">' + escaparHtmlTecnologia(GRUPO_POR_CLASSIFICAR.titulo) + '</span>'
     + '<span class="tech-sub muted">' + escaparHtmlTecnologia(GRUPO_POR_CLASSIFICAR.sub) + '</span>'
-    + '<span class="tech-contagem">' + contagens["Por classificar"] + ' modelos</span></button></div>';
+    + '<span class="tech-contagem">' + contagens["Por classificar"] + ' modelos</span></button></div>' : '');
 }
 function irParaGrupoTecnologia(grupo) {
   if (grupo === "Smart TV") { mostrarCartoesOSTecnologia(); return; }
@@ -11682,7 +11683,7 @@ function mostrarCartoesOSTecnologia() {
   const contagens = {};
   GRUPOS_OS.forEach(function (os) { contagens[os] = 0; });
   smart.forEach(function (m) { contagens[m.os_grupo] = (contagens[m.os_grupo] || 0) + 1; });
-  const cartoes = GRUPOS_OS.map(function (os) {
+  const cartoes = GRUPOS_OS.filter(function (os) { return contagens[os] > 0; }).map(function (os) {
     const sub = subOSTecnologia(os);
     return '<button type="button" class="tech-cartao" onclick="mostrarListaTecnologia(\'Smart TV\', \'' + escaparHtmlTecnologia(os) + '\')">'
       + '<span class="tech-titulo">' + escaparHtmlTecnologia(rotuloOSTecnologia(os)) + '</span>'
