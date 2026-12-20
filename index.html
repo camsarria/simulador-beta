@@ -11840,8 +11840,25 @@ selectBrand = function (brandId) {
   const v = document.getElementById("techView");
   if (v) v.scrollIntoView({ behavior: "smooth", block: "start" });
 };
+/* Sem seleção inicial, o buildHeader() da base nunca corre e as marcas não
+   eram desenhadas. Desenha só os botões de marca (sem eras/variantes);
+   quando um modelo é escolhido, o buildHeader() normal volta a correr. */
+function desenharMarcasInicio() {
+  const mk = function (b) {
+    return '<button data-brand="' + b.id + '">' + escaparHtmlTecnologia(b.name) + '<small>' + escaparHtmlTecnologia(b.sub || "") + '</small></button>';
+  };
+  const set = function (id, rotulo, grupo) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '<span class="glbl">' + rotulo + '</span>' + BRANDS.filter(function (b) { return b.group === grupo; }).map(mk).join("");
+  };
+  set("brandsMain", "Marcas:", "main");
+  set("brandsWhite", "Marcas Brancas PT:", "white");
+  set("brandsClassic", "Clássicas 2000+:", "classic");
+  set("brandsBoxes", "Boxes (HDMI):", "box");
+}
 function iniciarVistaTecnologia() {
   if (!document.getElementById("techView")) return;
+  desenharMarcasInicio();
   /* Decisão do proprietário (2026-12-20): marcas primeiro (navegação clássica
      visível) e a vista por tecnologia logo a seguir — nada é escondido. */
   mostrarInicioTecnologia();
