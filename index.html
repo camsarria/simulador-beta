@@ -11644,6 +11644,9 @@ function ordenarModelosTecnologia(lista) {
   });
 }
 function mostrarVistaTecnologia(inicio, os, lista) {
+  /* Qualquer vista de navegação (cartões/lista) volta ao estado de espera:
+     esconde o simulador e a faixa de eras que um modelo aberto tenha deixado. */
+  document.body.classList.add("aguarda-selecao");
   const elInicio = document.getElementById("techInicio");
   const elOS = document.getElementById("techOS");
   const elLista = document.getElementById("techLista");
