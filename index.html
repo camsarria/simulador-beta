@@ -1310,7 +1310,67 @@ body.aguarda-selecao #modelCard,
 body.aguarda-selecao main.stage,
 body.aguarda-selecao #eras,
 body.aguarda-selecao .panels{display:none !important}
+
+/* ===== Tema claro (automático 07:00-19:00 ou manual; escuro = base) ===== */
+.ms-notes{flex-basis:100%;color:#cfd8e2}
+html[data-tema="claro"] body{background:#ffffff;color:#101921}
+html[data-tema="claro"] header.top{background:#ffffff}
+html[data-tema="claro"] .tvcol{background:#ffffff}
+html[data-tema="claro"] .card{background:#f4f6f9;border-color:#c9d4e0}
+html[data-tema="claro"] .tech-cartao{background:#f4f6f9;border-color:#c9d4e0;color:#101921}
+html[data-tema="claro"] .model-strip{background:#f4f6f9;border-color:#c9d4e0}
+html[data-tema="claro"] .ms-notes{color:#3d4a57}
+html[data-tema="claro"] .parser-bar input{background:#ffffff;color:#101921;border-color:#c9d4e0}
+html[data-tema="claro"] .sugg-field input[type="text"],html[data-tema="claro"] .sugg-field select,html[data-tema="claro"] .sugg-field textarea{background:#ffffff;color:#101921;border-color:#c9d4e0}
+html[data-tema="claro"] select,html[data-tema="claro"] .ctl select{background:#ffffff;color:#101921;border-color:#c9d4e0}
+html[data-tema="claro"] .btn.sec,html[data-tema="claro"] .parser-msg button.sec,html[data-tema="claro"] .sugg-actions .btn.sec,html[data-tema="claro"] .sugg-list-foot button,html[data-tema="claro"] .quiz-foot .btn.sec,html[data-tema="claro"] .ms-btn.sec{background:#e9eef3;border-color:#c9d4e0;color:#101921}
+html[data-tema="claro"] .ctl .btn{background:#e9eef3;border-color:#c9d4e0;color:#101921}
+html[data-tema="claro"] .ctl label{color:#3d4a57}
+html[data-tema="claro"] .muted{color:#5a6b7c}
+html[data-tema="claro"] header.top h1 small{color:#5a6b7c}
+html[data-tema="claro"] .brands button,html[data-tema="claro"] .eras button{background:#ffffff;border-color:#c9d4e0;color:#101921}
+html[data-tema="claro"] .brands button small,html[data-tema="claro"] .eras button span{color:#5a6b7c}
+html[data-tema="claro"] .brands button:hover,html[data-tema="claro"] .eras button:hover{background:#eef3f8}
+html[data-tema="claro"] .badge.info{background:#e3ecfd;border-color:#9db9f5;color:#002bff}
+html[data-tema="claro"] .quiz-opt,html[data-tema="claro"] .quiz-chip{background:#ffffff;border-color:#c9d4e0;color:#101921}
+html[data-tema="claro"] .quiz-opt:hover,html[data-tema="claro"] .quiz-chip:hover{background:#eef3f8;border-color:#00afea}
+html[data-tema="claro"] .quiz-res-card,html[data-tema="claro"] .sugg-item{background:#f4f6f9;border-color:#c9d4e0}
+html[data-tema="claro"] .quiz-warn{background:#fff6db;border-color:#d9a400;color:#6b5200}
+html[data-tema="claro"] .quiz-prob-bar{background:#dbe4ee}
+html[data-tema="claro"] .find-dd{background:#ffffff;border-color:#c9d4e0}
+html[data-tema="claro"] .find-item:hover,html[data-tema="claro"] .find-item.act{background:#eef3f8}
+html[data-tema="claro"] .keylog span{background:#eef3f8;border-color:#c9d4e0}
+html[data-tema="claro"] .remote-caption{color:#5a6b7c}
+html[data-tema="claro"] .tech-linha{border-color:#c9d4e0}
+html[data-tema="claro"] a{color:#002bff}
 </style>
+<script>
+(function(){
+  function modoGuardado(){ try { return localStorage.getItem('simTemaModo') || 'auto'; } catch(e){ return 'auto'; } }
+  function temaEfectivo(modo){
+    if (modo === 'claro' || modo === 'escuro') return modo;
+    var h = new Date().getHours();
+    return (h >= 7 && h < 19) ? 'claro' : 'escuro';
+  }
+  function aplicarTema(){
+    var modo = modoGuardado();
+    document.documentElement.setAttribute('data-tema', temaEfectivo(modo));
+    var b = document.getElementById('temaBtn');
+    if (b) b.textContent = modo === 'auto' ? '\uD83C\uDF17 Tema: Autom\u00e1tico' : (modo === 'claro' ? '\u2600\uFE0F Tema: Claro' : '\uD83C\uDF19 Tema: Escuro');
+  }
+  aplicarTema();
+  document.addEventListener('DOMContentLoaded', function(){
+    aplicarTema();
+    var b = document.getElementById('temaBtn');
+    if (b) b.addEventListener('click', function(){
+      var ordem = ['auto','claro','escuro'];
+      var prox = ordem[(ordem.indexOf(modoGuardado()) + 1) % ordem.length];
+      try { localStorage.setItem('simTemaModo', prox); } catch(e){}
+      aplicarTema();
+    });
+  });
+})();
+</script>
 </head>
 <body>
 <div class="beta-bar">BETA — pré-visualização para aprovação · não é o site oficial</div>
@@ -1340,6 +1400,7 @@ body.aguarda-selecao .panels{display:none !important}
       <button class="btn" id="modelFindBtn" type="button">Encontrar modelo</button>
       <button class="btn sec" id="modelClearBtn" type="button" title="Limpar pesquisa">Limpar</button>
       <button class="btn quiz-btn" id="quizOpenBtn" type="button" title="Assistente por perguntas quando o cliente não sabe o código">🧭 Identificar TV (Quiz)</button>
+      <button class="btn sec" id="temaBtn" type="button" title="Tema claro/escuro: automático pela hora (claro 07:00–19:00) ou manual">🌗 Tema: Automático</button>
     </div>
   </div>
   <div class="parser-msg" id="parserMsg"></div>
@@ -11134,7 +11195,7 @@ function renderModelCard() {
     ${badgeHTML('App DIGI TV', m.digi)}
     <span class="badge info">Moldura: ${esc(chSpec.pill)} (${esc(chSpec.aspect)})</span>
     <span class="muted">Comando: <b>${esc(m.cmd)}</b></span>
-    <span style="flex-basis:100%;color:#cfd8e2">${esc(notasComAntena(m))}</span>
+    <span class="ms-notes">${esc(notasComAntena(m))}</span>
     ${noDvbcHTML}
     <div class="model-store st-${sg.status}">
       <span class="badge ${stBadgeCls}">Loja / DIGI TV: ${esc(sg.badgeText)}</span>
