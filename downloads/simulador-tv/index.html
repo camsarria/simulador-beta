@@ -11,19 +11,19 @@
    Layout geral
    ============================================================ */
 *{box-sizing:border-box}
-html,body{margin:0;background:#15181d;color:#dfe5ec;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html,body{margin:0;background:#101921;color:#dfe5ec;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 button{font-family:inherit}
-header.top{display:flex;flex-direction:column;gap:8px;padding:10px 16px;background:#0f1216;border-bottom:1px solid #262c34}
+header.top{display:flex;flex-direction:column;gap:8px;padding:10px 16px;background:#101921;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#002BFF 0%,#00AFEA 55%,#FFE500 100%) 1}
 .top-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;justify-content:space-between}
 header.top h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
 header.top h1 small{display:block;font-weight:400;color:#8b97a5;font-size:12px}
 .parser-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .find-wrap{position:relative;flex:0 1 auto}
-.parser-bar input{background:#181e26;color:#eef3f8;border:1px solid #354150;border-radius:6px;padding:6px 10px;font-size:13px;width:320px;max-width:100%}
-.parser-bar input:focus{outline:none;border-color:#4d8fe0}
-.parser-bar .btn{background:#1f4f8a;border:1px solid #4d8fe0;color:#fff;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:13px;font-weight:600}
+.parser-bar input{background:#141e28;color:#eef3f8;border:1px solid #354150;border-radius:6px;padding:6px 10px;font-size:13px;width:320px;max-width:100%}
+.parser-bar input:focus{outline:none;border-color:#00AFEA}
+.parser-bar .btn{background:#002BFF;border:1px solid #002BFF;color:#fff;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:13px;font-weight:600}
 .parser-bar .btn:hover{background:#2861a8}
-.parser-bar .btn.sec{background:#242b34;border-color:#3a4552;color:#cfd8e2;font-weight:500}
+.parser-bar .btn.sec{background:#16222c;border-color:#2b3f52;color:#cfd8e2;font-weight:500}
 .parser-bar .btn.sec:hover{background:#2e3744}
 .parser-bar .btn.quiz-btn{background:#203247;border-color:#5b9cf0;color:#e6f1ff}
 .parser-bar .btn.quiz-btn:hover{background:#2a425e}
@@ -31,10 +31,10 @@ header.top h1 small{display:block;font-weight:400;color:#8b97a5;font-size:12px}
 .find-dd.open{display:block}
 .find-dd-note{padding:7px 11px;font-size:12px;color:#f6dc9c;background:#261f11;border-bottom:1px solid #594418}
 .find-item{display:flex;flex-direction:column;gap:3px;padding:8px 11px;border-bottom:1px solid #222b36;cursor:pointer;border-left:3px solid transparent}
-.find-item:hover,.find-item.act{background:#1d2b3c;border-left-color:#4d8fe0}
+.find-item:hover,.find-item.act{background:#1d2b3c;border-left-color:#00AFEA}
 .find-item-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}
 .find-item-top b{color:#fff}
-.find-item-meta{color:#9db0c4;font-size:11.5px}
+.find-item-meta{color:#00AFEA;font-size:11.5px}
 .find-item-badges{margin-left:auto;display:inline-flex;gap:4px;flex-wrap:wrap}
 .find-item-sub{font-size:11.5px;color:#8fa1b5}
 .find-dd-empty{padding:11px 12px;font-size:12.5px;color:#f5c5ca;background:#241518}
@@ -46,18 +46,18 @@ header.top h1 small{display:block;font-weight:400;color:#8b97a5;font-size:12px}
 .parser-msg.ok{background:#14281d;border-color:#2c6e49;color:#d6f5e3}
 .parser-msg.warn{background:#2b2312;border-color:#785b1e;color:#f6dc9c}
 .parser-msg.err{background:#2c1618;border-color:#7c2d34;color:#f8c7cc}
-.parser-msg button{background:#1f4f8a;border:1px solid #4d8fe0;color:#fff;border-radius:5px;padding:3px 9px;cursor:pointer;font-size:12px}
-.parser-msg button.sec{background:#242b34;border-color:#445263;color:#dce4ec}
+.parser-msg button{background:#002BFF;border:1px solid #002BFF;color:#fff;border-radius:5px;padding:3px 9px;cursor:pointer;font-size:12px}
+.parser-msg button.sec{background:#16222c;border-color:#445263;color:#dce4ec}
 .parser-msg .p-sugg{flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px;margin-top:3px;align-items:center}
 /* Barra global fixa (Início + Sugestões) visível em todas as vistas */
 .gnav{position:sticky;top:0;z-index:950;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 16px;background:#0a0d12;border-bottom:1px solid #232b36;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .gnav-grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .gnav-btn{display:inline-flex;align-items:center;gap:6px;background:#1a2432;border:1px solid #354963;color:#e8f0fa;border-radius:7px;padding:5px 12px;cursor:pointer;font-size:13px;font-weight:600;line-height:1.2;transition:background .12s,border-color .12s}
 .gnav-btn:hover{background:#233349;border-color:#5b9cf0;color:#fff}
-.gnav-btn.home-btn{background:#193556;border-color:#4d8fe0;color:#fff}
+.gnav-btn.home-btn{background:#193556;border-color:#00AFEA;color:#fff}
 .gnav-btn.home-btn:hover{background:#234975;border-color:#74b0ff}
 .gnav-btn svg{width:15px;height:15px;flex:0 0 auto}
-.gnav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#1f4f8a;color:#fff;font-size:11px;font-weight:700}
+.gnav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#002BFF;color:#fff;font-size:11px;font-weight:700}
 .gnav-badge:empty{display:none}
 /* Modal Sugestões */
 .sugg-backdrop{position:fixed;inset:0;background:rgba(7,10,15,.82);z-index:980;display:none;align-items:center;justify-content:center;padding:16px}
@@ -65,7 +65,7 @@ header.top h1 small{display:block;font-weight:400;color:#8b97a5;font-size:12px}
 .sugg-box{width:min(620px,100%);max-height:92vh;overflow-y:auto;background:#141a22;border:1px solid #35475e;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.8);display:flex;flex-direction:column}
 .sugg-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#0f141b;border-bottom:1px solid #263140;position:sticky;top:0;z-index:5}
 .sugg-head h2{margin:0;font-size:16px;color:#fff;display:flex;align-items:center;gap:7px}
-.sugg-head h2 svg{width:17px;height:17px;color:#68a7f5}
+.sugg-head h2 svg{width:17px;height:17px;color:#00AFEA}
 .sugg-close{margin-left:auto;background:#222c38;border:1px solid #3b4b5e;color:#dce5ef;border-radius:6px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:12.5px;font-weight:700;touch-action:manipulation}
 .sugg-close:hover{background:#d93025;border-color:#fff;color:#fff}
 .sugg-tabs{display:flex;gap:6px;padding:10px 16px 0;background:#111720;border-bottom:1px solid #263140}
@@ -79,9 +79,9 @@ header.top h1 small{display:block;font-weight:400;color:#8b97a5;font-size:12px}
 .sugg-field label{font-size:12.5px;font-weight:600;color:#cfdbe8}
 .sugg-field label span.req{color:#ff8080;margin-left:2px}
 .sugg-field label span.opt{color:#8fa1b5;font-weight:400;font-size:11.5px;margin-left:4px}
-.sugg-field input[type="text"],.sugg-field select,.sugg-field textarea{background:#181e26;color:#eef3f8;border:1px solid #354150;border-radius:7px;padding:8px 10px;font-size:13.5px;font-family:inherit;width:100%}
+.sugg-field input[type="text"],.sugg-field select,.sugg-field textarea{background:#141e28;color:#eef3f8;border:1px solid #354150;border-radius:7px;padding:8px 10px;font-size:13.5px;font-family:inherit;width:100%}
 .sugg-field textarea{resize:vertical;min-height:96px;line-height:1.45}
-.sugg-field input:focus,.sugg-field select:focus,.sugg-field textarea:focus{outline:none;border-color:#4d8fe0}
+.sugg-field input:focus,.sugg-field select:focus,.sugg-field textarea:focus{outline:none;border-color:#00AFEA}
 .sugg-field textarea[aria-invalid="true"]{border-color:#d9534f;box-shadow:0 0 0 1px rgba(217,83,79,.45)}
 .sugg-honey{display:none!important}
 .sugg-status{display:none;padding:9px 12px;border-radius:7px;font-size:13px;line-height:1.45}
@@ -90,10 +90,10 @@ header.top h1 small{display:block;font-weight:400;color:#8b97a5;font-size:12px}
 .sugg-status.err{background:#2c1618;border:1px solid #7c2d34;color:#f8c7cc}
 .sugg-status.info{background:#182433;border:1px solid #355070;color:#cfe2f7}
 .sugg-actions{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:4px}
-.sugg-actions .btn{background:#1f4f8a;border:1px solid #4d8fe0;color:#fff;border-radius:6px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:600}
+.sugg-actions .btn{background:#002BFF;border:1px solid #002BFF;color:#fff;border-radius:6px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:600}
 .sugg-actions .btn:hover{background:#2861a8}
 .sugg-actions .btn:disabled{opacity:.6;cursor:wait}
-.sugg-actions .btn.sec{background:#242b34;border-color:#3a4552;color:#cfd8e2;font-weight:500}
+.sugg-actions .btn.sec{background:#16222c;border-color:#2b3f52;color:#cfd8e2;font-weight:500}
 .sugg-actions .btn.sec:hover{background:#313b47}
 .sugg-list{display:flex;flex-direction:column;gap:10px}
 .sugg-item{background:#18202a;border:1px solid #2c394a;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
@@ -104,7 +104,7 @@ header.top h1 small{display:block;font-weight:400;color:#8b97a5;font-size:12px}
 .sugg-item-txt{font-size:13px;color:#e8eff7;white-space:pre-wrap;word-break:break-word;line-height:1.45}
 .sugg-empty{padding:20px 14px;text-align:center;color:#96a7b9;font-size:13px;background:#10151c;border:1px dashed #2a3647;border-radius:8px}
 .sugg-list-foot{display:flex;justify-content:flex-end;margin-top:4px}
-.sugg-list-foot button{background:#242b34;border:1px solid #3a4552;color:#cfd8e2;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px}
+.sugg-list-foot button{background:#16222c;border:1px solid #2b3f52;color:#cfd8e2;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px}
 .sugg-list-foot button:hover{background:#342024;border-color:#7c2d34;color:#f8c7cc}
 /* Quiz Identificar TV */
 .quiz-backdrop{position:fixed;inset:0;background:rgba(7,10,15,.8);z-index:900;display:none;align-items:center;justify-content:center;padding:58px 16px 16px}
@@ -118,35 +118,35 @@ header.top h1 small{display:block;font-weight:400;color:#8b97a5;font-size:12px}
 .quiz-head-acts button:hover{background:#2d3a4b}
 .quiz-head-acts button[data-qact="close"]:hover{background:#d93025;border-color:#fff;color:#fff}
 .quiz-prog{height:4px;background:#1f2732;width:100%}
-.quiz-prog i{display:block;height:100%;background:#4d8fe0;transition:width .2s}
+.quiz-prog i{display:block;height:100%;background:#00AFEA;transition:width .2s}
 .quiz-body{padding:16px 20px 14px;display:flex;flex-direction:column;gap:12px}
 .quiz-body h3{margin:0;font-size:17px;color:#f2f6fb}
 .quiz-hint{margin:0;font-size:12.5px;color:#96a7b9}
 .quiz-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .quiz-opt{text-align:left;background:#1a222d;border:1px solid #2f3d4f;color:#e3ebf3;border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:background .12s,border-color .12s}
-.quiz-opt:hover{background:#222d3b;border-color:#4d8fe0}
-.quiz-opt.sel{background:#1b3859;border-color:#68a7f5;box-shadow:0 0 0 1px #68a7f5}
+.quiz-opt:hover{background:#222d3b;border-color:#00AFEA}
+.quiz-opt.sel{background:#1b3859;border-color:#00AFEA;box-shadow:0 0 0 1px #00AFEA}
 .quiz-opt b{font-size:13.5px;color:#fff}
 .quiz-opt small{font-size:11.5px;color:#9db0c4;line-height:1.3}
 .quiz-subgrp{border-top:1px solid #242e3b;padding-top:10px;display:flex;flex-direction:column;gap:7px}
 .quiz-subgrp .qslbl{font-size:12px;font-weight:700;color:#9db0c4;text-transform:uppercase;letter-spacing:.4px}
 .quiz-chips{display:flex;flex-wrap:wrap;gap:6px}
 .quiz-chip{background:#1a222d;border:1px solid #324052;color:#d6e0ea;border-radius:16px;padding:5px 11px;cursor:pointer;font-size:12.5px}
-.quiz-chip:hover{background:#232f3e;border-color:#4d8fe0}
-.quiz-chip.sel{background:#1f4f8a;border-color:#68a7f5;color:#fff;font-weight:600}
+.quiz-chip:hover{background:#232f3e;border-color:#00AFEA}
+.quiz-chip.sel{background:#002BFF;border-color:#00AFEA;color:#fff;font-weight:600}
 .quiz-size-viz{display:flex;align-items:flex-end;gap:10px;padding:10px 12px;background:#10151c;border:1px solid #242f3e;border-radius:8px;overflow-x:auto}
 .quiz-size-viz .sv-item{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 auto}
-.quiz-size-viz .sv-box{border:2px solid #4d8fe0;border-radius:3px;background:rgba(77,143,224,.12);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#cfe4ff}
+.quiz-size-viz .sv-box{border:2px solid #00AFEA;border-radius:3px;background:rgba(77,143,224,.12);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#cfe4ff}
 .quiz-size-viz span{font-size:10.5px;color:#8fa1b5}
 .quiz-brand-grp{display:flex;flex-direction:column;gap:6px}
 .quiz-brand-grp .qblbl{font-size:11px;font-weight:700;text-transform:uppercase;color:#8394a7;letter-spacing:.5px}
 .quiz-brands{display:flex;flex-wrap:wrap;gap:6px}
 .quiz-brands button{background:#1a222d;border:1px solid #313f50;color:#dce5ef;border-radius:14px;padding:5px 11px;cursor:pointer;font-size:12.5px;font-weight:600}
-.quiz-brands button:hover,.quiz-brands button.sel{background:#1f4f8a;border-color:#68a7f5;color:#fff}
+.quiz-brands button:hover,.quiz-brands button.sel{background:#002BFF;border-color:#00AFEA;color:#fff}
 .quiz-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 16px;background:#0f141b;border-top:1px solid #263140;position:sticky;bottom:0;z-index:5}
-.quiz-foot .btn{background:#1f4f8a;border:1px solid #4d8fe0;color:#fff;border-radius:6px;padding:6px 13px;cursor:pointer;font-size:13px;font-weight:600}
+.quiz-foot .btn{background:#002BFF;border:1px solid #002BFF;color:#fff;border-radius:6px;padding:6px 13px;cursor:pointer;font-size:13px;font-weight:600}
 .quiz-foot .btn:hover{background:#2861a8}
-.quiz-foot .btn.sec{background:#242b34;border-color:#3a4552;color:#cfd8e2;font-weight:500}
+.quiz-foot .btn.sec{background:#16222c;border-color:#2b3f52;color:#cfd8e2;font-weight:500}
 .quiz-foot .btn.sec:hover{background:#313b47}
 .quiz-foot .spacer{margin-left:auto}
 .quiz-warn{padding:9px 12px;border-radius:8px;background:#2b2110;border:1px solid #8a6a22;color:#ffe4a0;font-size:12.5px;line-height:1.45}
@@ -159,19 +159,19 @@ header.top h1 small{display:block;font-weight:400;color:#8b97a5;font-size:12px}
 .quiz-res-top b{font-size:14px;color:#fff}
 .quiz-prob{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:12px;font-weight:700;color:#9fc6ff}
 .quiz-prob-bar{width:64px;height:6px;border-radius:3px;background:#253040;overflow:hidden}
-.quiz-prob-bar i{display:block;height:100%;background:#4d8fe0}
+.quiz-prob-bar i{display:block;height:100%;background:#00AFEA}
 .quiz-res-why{font-size:11.5px;color:#9ab0c7}
 .quiz-res-path{font-size:12px;color:#d6e3f0;background:#11171f;border:1px solid #253244;border-radius:6px;padding:6px 9px;line-height:1.4}
 .quiz-res-models{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .quiz-res-models button{background:#213247;border:1px solid #446d9e;color:#e7f2ff;border-radius:5px;padding:4px 8px;cursor:pointer;font-size:11.5px;font-weight:600}
 .quiz-res-models button:hover{background:#2b4463}
-.quiz-res-models button.gen-open{background:#1f4f8a;border-color:#5fa0f0}
+.quiz-res-models button.gen-open{background:#002BFF;border-color:#00AFEA}
 .brand-groups{display:flex;flex-direction:column;gap:5px}
 .brands{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .brands .glbl{font-size:11px;color:#7e8b9a;text-transform:uppercase;letter-spacing:.5px;margin-right:3px;font-weight:700}
-.brands button{background:#1a2027;color:#cfd8e2;border:1px solid #2e3742;border-radius:14px;padding:4px 10px;cursor:pointer;font-size:12.5px;font-weight:600;transition:background .1s,border-color .1s}
+.brands button{background:#1a2027;color:#cfd8e2;border:1px solid #2b3f52;border-radius:14px;padding:4px 10px;cursor:pointer;font-size:12.5px;font-weight:600;transition:background .1s,border-color .1s}
 .brands button:hover{background:#232b35}
-.brands button.on{background:#1f4f8a;border-color:#4d8fe0;color:#fff}
+.brands button.on{background:#002BFF;border-color:#00AFEA;color:#fff}
 .brands button.digi-b{border-color:#2c5ba8;color:#9fc6ff}
 .brands button.digi-b.on{background:#0066cc;border-color:#ffd200;color:#fff}
 .brands.boxes{border-top:1px dashed rgba(120,150,190,.35);padding-top:4px;margin-top:2px}
@@ -210,26 +210,26 @@ header.top h1 small{display:block;font-weight:400;color:#8b97a5;font-size:12px}
 .brands button small{font-weight:400;color:#8b97a5;margin-left:3px;font-size:10.5px}
 .brands button.on small{color:#d6e7ff}
 .eras{display:flex;gap:6px;flex-wrap:wrap}
-.eras button{background:#1d232b;color:#cfd8e2;border:1px solid #2e3742;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:12.5px;line-height:1.15;text-align:left}
+.eras button{background:#16222c;color:#cfd8e2;border:1px solid #2b3f52;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:12.5px;line-height:1.15;text-align:left}
 .eras button:hover{background:#242c36}
 .eras button b{display:block;font-size:12.5px}
 .eras button span{font-size:11px;color:#8b97a5}
-.eras button.on{background:#1f4f8a;border-color:#4d8fe0;color:#fff}
+.eras button.on{background:#002BFF;border-color:#00AFEA;color:#fff}
 .eras button.on span{color:#cfe3ff}
 .ctl{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;font-size:13px}
 .ctl label{color:#9aa6b4;font-size:12.5px}
-.ctl select{background:#1d232b;color:#e3e9ef;border:1px solid #2e3742;border-radius:6px;padding:5px 6px;font-size:12.5px;max-width:300px}
+.ctl select{background:#16222c;color:#e3e9ef;border:1px solid #2b3f52;border-radius:6px;padding:5px 6px;font-size:12.5px;max-width:300px}
 #modelSelect{max-width:min(380px,100%)}
-.ctl .btn{background:#2a323c;border:1px solid #3a4552;color:#e3e9ef;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12.5px}
+.ctl .btn{background:#26384a;border:1px solid #2b3f52;color:#e3e9ef;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12.5px}
 .ctl .btn:hover{background:#34404d}
-.model-strip{display:none;margin:0 16px;margin-top:10px;padding:9px 13px;background:#181e26;border:1px solid #2e3b4e;border-radius:8px;font-size:12.5px;line-height:1.4;gap:8px 14px;flex-wrap:wrap;align-items:center}
+.model-strip{display:none;margin:0 16px;margin-top:10px;padding:9px 13px;background:#141e28;border:1px solid #26405c;border-radius:8px;font-size:12.5px;line-height:1.4;gap:8px 14px;flex-wrap:wrap;align-items:center}
 .model-strip.show{display:flex}
 .model-strip .mcode{font-size:14px;font-weight:700;color:#fff}
 .model-store{flex-basis:100%;margin-top:2px;padding:7px 10px;border-radius:6px;background:#12171e;border:1px solid #2a3647;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .model-store.st-sim,.model-store.st-nativa{border-color:#265b3c;background:#101f18}
 .model-store.st-nao{border-color:#6d2a32;background:#201316}
 .model-store.st-incerto{border-color:#6e551d;background:#1f1a10}
-.model-store code{background:#0b0f14;border:1px solid #2e3742;border-radius:4px;padding:0 4px;font-size:12px;color:#ffd479}
+.model-store code{background:#0b0f14;border:1px solid #2b3f52;border-radius:4px;padding:0 4px;font-size:12px;color:#ffd479}
 .model-store .ms-alt{flex-basis:100%;color:#f7c6c9;font-size:12px}
 .model-store.st-incerto .ms-alt{color:#ffe08a}
 .model-nodvbc{flex-basis:100%;margin-top:2px;padding:7px 10px;border-radius:6px;background:#2b1215;border:1px solid #9b2c36;color:#ffd2d6;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
@@ -237,9 +237,9 @@ header.top h1 small{display:block;font-weight:400;color:#8b97a5;font-size:12px}
 .guide-nodvbc{padding:8px 10px;border-radius:6px;background:#2b1215;border:1px solid #9b2c36;color:#ffd2d6;margin:0 0 .6em;font-size:13px}
 .guide-nodvbc b{color:#fff}
 .ms-acts{display:inline-flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-.ms-btn{background:#1f4f8a;border:1px solid #4d8fe0;color:#fff;border-radius:5px;padding:3px 9px;cursor:pointer;font-size:12px;font-weight:600}
+.ms-btn{background:#002BFF;border:1px solid #002BFF;color:#fff;border-radius:5px;padding:3px 9px;cursor:pointer;font-size:12px;font-weight:600}
 .ms-btn:hover{background:#2861a8}
-.ms-btn.sec{background:#242b34;border-color:#3a4552;color:#dfe5ec;font-weight:500}
+.ms-btn.sec{background:#16222c;border-color:#2b3f52;color:#dfe5ec;font-weight:500}
 .ms-btn.sec:hover{background:#313b47}
 .store-alt{margin:.6em 0 0;padding:7px 9px;border-radius:6px;background:#2a1619;border:1px solid #6d2a32;color:#ffd2d6;font-size:12.5px}
 .store-alt.warn{background:#292111;border-color:#6e551d;color:#ffe6a3}
@@ -266,7 +266,7 @@ main.stage{display:flex;gap:26px;padding:14px 18px 18px;align-items:flex-start;j
 .tv-chin.loewe-eye .tv-ir{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3f454e,#0c0e12 72%);border:1.5px solid #9aa3ae;box-shadow:inset 0 1px 3px rgba(0,0,0,.85)}
 .tv-hwbtns{position:absolute;right:10px;display:inline-flex;align-items:center;gap:3px;font-size:9px;color:#86919e;letter-spacing:.2px;user-select:none}
 .tv-hwbtns .hw-btn{display:inline-flex;align-items:center;justify-content:center;padding:1px 5px;border-radius:3px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-family:inherit;font-size:8.5px;line-height:1.3;color:#c3cdd8;cursor:pointer;transition:background .12s,transform .08s,border-color .12s}
-.tv-hwbtns .hw-btn:hover{background:rgba(77,143,224,.32);border-color:#68a7f5;color:#fff}
+.tv-hwbtns .hw-btn:hover{background:rgba(77,143,224,.32);border-color:#00AFEA;color:#fff}
 .tv-hwbtns .hw-btn:active{transform:scale(.93)}
 .tv-hwbtns .hw-btn.hw-pwr{color:#ff9b9b}
 .tv-hwbtns .hw-btn.hw-pwr:hover{background:rgba(229,57,53,.35);border-color:#ff7b7b;color:#fff}
@@ -440,14 +440,14 @@ main.stage{display:flex;gap:26px;padding:14px 18px 18px;align-items:flex-start;j
 .remote-ficticio-badge[hidden]{display:none}
 .remote-caption{font-size:12px;color:#8b97a5;text-align:center;max-width:240px}
 .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:0 18px 24px;max-width:1500px;margin:0 auto}
-.card{background:#1a1f26;border:1px solid #2a323c;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.45}
+.card{background:#141e28;border:1px solid #26384a;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.45}
 /* Vista por tecnologia: cartões, listas, filtros e etiquetas. Segue o tema escuro e as classes .card, .badge e .muted existentes. */
 #techView h2 { margin: 0 0 6px; }
 #techView .tech-nota { margin: 0 0 6px; }
 #techTotal { margin: 0 0 14px; }
 .tech-cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .tech-por-classificar { margin-top: 12px; }
-.tech-cartao { display: block; width: 100%; text-align: left; cursor: pointer; background: #1a1f26; border: 1px solid #2a323c; border-radius: 10px; padding: 14px; color: inherit; font: inherit; }
+.tech-cartao { display: block; width: 100%; text-align: left; cursor: pointer; background: #141e28; border: 1px solid #26384a; border-radius: 10px; padding: 14px; color: inherit; font: inherit; }
 .tech-cartao:hover { border-color: var(--acc); }
 .tech-cartao:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .tech-cartao.neutro { background: #34383e; border-color: #4a5058; }
@@ -456,17 +456,17 @@ main.stage{display:flex;gap:26px;padding:14px 18px 18px;align-items:flex-start;j
 .tech-sub { display: block; margin-top: 4px; }
 .tech-contagem { display: block; margin-top: 10px; font-weight: 700; }
 .tech-anos { display: block; margin-top: 2px; font-size: 12px; }
-.tech-voltar { margin-bottom: 12px; cursor: pointer; background: transparent; border: 1px solid #2a323c; border-radius: 8px; padding: 8px 10px; color: inherit; font: inherit; }
+.tech-voltar { margin-bottom: 12px; cursor: pointer; background: transparent; border: 1px solid #26384a; border-radius: 8px; padding: 8px 10px; color: inherit; font: inherit; }
 .tech-voltar:hover { border-color: var(--acc); }
 .tech-filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 12px 0; }
 .tech-filtros label { display: grid; gap: 4px; font-size: 0.9rem; }
-.tech-filtros input, .tech-filtros select { background: var(--fbg, #12161b); color: var(--ffg, inherit); border: 1px solid #2a323c; border-radius: 8px; padding: 8px 10px; font: inherit; }
+.tech-filtros input, .tech-filtros select { background: var(--fbg, #12161b); color: var(--ffg, inherit); border: 1px solid #26384a; border-radius: 8px; padding: 8px 10px; font: inherit; }
 .tech-filtros select:disabled { opacity: 0.45; }
 .tech-etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-.tech-etiqueta { cursor: pointer; background: #232a32; border: 1px solid #2a323c; border-radius: 999px; padding: 5px 10px; color: inherit; font: inherit; }
+.tech-etiqueta { cursor: pointer; background: #232a32; border: 1px solid #26384a; border-radius: 999px; padding: 5px 10px; color: inherit; font: inherit; }
 .tech-etiqueta:hover { border-color: var(--acc); }
 .tech-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.tech-linha { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; width: 100%; text-align: left; cursor: pointer; background: #1a1f26; border: 1px solid #2a323c; border-radius: 10px; padding: 10px 12px; color: inherit; font: inherit; }
+.tech-linha { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; width: 100%; text-align: left; cursor: pointer; background: #141e28; border: 1px solid #26384a; border-radius: 10px; padding: 10px 12px; color: inherit; font: inherit; }
 .tech-linha:hover { border-color: var(--acc); }
 .tech-linha:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .tech-linha-marca { font-weight: 700; }
@@ -479,15 +479,15 @@ body.modelo-aberto #techView, body.modelo-aberto #eras { display: none !importan
 .card h2{font-size:14px;margin:0 0 8px;color:#9fc6ff;font-weight:650}
 .card ol,.card ul{margin:0;padding-left:20px}
 .card li{margin:2px 0}
-.card code,.kbd{background:#0f1318;border:1px solid #2e3742;border-radius:4px;padding:0 4px;font-size:12.5px;color:#ffd479}
+.card code,.kbd{background:#0f1318;border:1px solid #2b3f52;border-radius:4px;padding:0 4px;font-size:12.5px;color:#ffd479}
 .keylog{display:flex;flex-wrap:wrap;gap:5px;min-height:28px}
-.keylog span{background:#0f1318;border:1px solid #2e3742;border-radius:12px;padding:2px 9px;font-size:12px}
-.keylog span:last-child{border-color:#4d8fe0;color:#fff}
+.keylog span{background:#0f1318;border:1px solid #2b3f52;border-radius:12px;padding:2px 9px;font-size:12px}
+.keylog span:last-child{border-color:#00AFEA;color:#fff}
 .muted{color:#8b97a5}
 .tip{color:#f0c674}
 @media (max-width:900px){main.stage{flex-direction:column;align-items:center}.tvcol{width:100%}}
 /* Terreno (telemovel): ecra da TV fixo no topo enquanto se usa o comando; comando e alvos de toque maiores */
-@media (max-width:900px){.tvcol{position:sticky;top:0;z-index:60;background:#15181d;padding:8px 0 10px;box-shadow:0 14px 20px -14px rgba(0,0,0,.85)}.remote{width:min(252px,88vw)}#remote .rb{min-height:31px}.rrow{gap:7px}}
+@media (max-width:900px){.tvcol{position:sticky;top:0;z-index:60;background:#101921;padding:8px 0 10px;box-shadow:0 14px 20px -14px rgba(0,0,0,.85)}.remote{width:min(252px,88vw)}#remote .rb{min-height:31px}.rrow{gap:7px}}
 
 /* ============================================================
    Comandos (CSS) — base comum + variantes todas as marcas
@@ -499,7 +499,7 @@ body.modelo-aberto #techView, body.modelo-aberto #eras { display: none !importan
 .rb{appearance:none;border:0;cursor:pointer;color:#eef1f4;background:#2c2f35;border-radius:8px;min-width:34px;height:25px;font-size:11.5px;font-weight:600;box-shadow:0 2px 0 #08090a,inset 0 1px 0 rgba(255,255,255,.12);display:inline-flex;align-items:center;justify-content:center;padding:0 5px;touch-action:none;transition:transform .05s,filter .1s;white-space:nowrap}
 .rb:hover{filter:brightness(1.25)}
 .rb.down,.rb:active{transform:translateY(1px) scale(.96);box-shadow:0 1px 0 #08090a;filter:brightness(1.5)}
-.rb.hl{filter:brightness(1.8);outline:2px solid #4d8fe0}
+.rb.hl{filter:brightness(1.8);outline:2px solid #00AFEA}
 .rb svg{width:14px;height:14px}
 .rb.pwr{background:#b3261e;border-radius:50%;width:28px;min-width:28px;height:28px;padding:0}
 .rb.pwr.grn{background:#2e7d32}
@@ -1292,7 +1292,7 @@ body.modelo-aberto #techView, body.modelo-aberto #eras { display: none !importan
 #tv .banner,#tv .vol,#tv .mutei,#tv .digits,#tv .toast{pointer-events:none}
 
 /* ===== Simplificação do layout + faixa BETA (publicação 19, pré-visualização) ===== */
-.beta-bar{background:#b8860b;color:#111;text-align:center;font-weight:700;font-size:13px;padding:6px 10px;letter-spacing:.02em}
+.beta-bar{background:#FFE500;color:#111;text-align:center;font-weight:700;font-size:13px;padding:6px 10px;letter-spacing:.02em}
 header.top{padding:10px 14px}
 header.top h1{font-size:21px}
 header.top h1 small{display:block;font-size:12.5px;font-weight:400;opacity:.75;margin-top:2px}
@@ -3423,6 +3423,19 @@ const MODELS_DB = MODELS_RAW.concat(MODELS_EXTRA).map(r => ({
       p.termos.forEach(function (t) { esp = esp.split(' pre ' + t + ' ').join(' '); });
     });
     esp = esp.split(' pre android ').join(' ');
+    /* Menções negadas («não Google TV», «sem Android TV», «não é Saphi») NÃO
+       identificam o SO do modelo — são retiradas antes do casamento, tal como
+       já se fazia com «pré-». Sem isto, notas como «OS proprietário (não
+       Google TV)» classificavam o modelo como Android TV / Google TV. */
+    PADROES_SO.forEach(function (p) {
+      p.termos.forEach(function (t) {
+        esp = esp.split(' nao ' + t + ' ').join(' ');
+        esp = esp.split(' nao e ' + t + ' ').join(' ');
+        esp = esp.split(' sem ' + t + ' ').join(' ');
+      });
+    });
+    esp = esp.split(' nao android ').join(' ');
+    esp = esp.split(' sem android ').join(' ');
     var rejeitados = {};
     if (aplicarRejeicao !== false) {
       /* "Em vez de X": o SO a seguir a "em vez de/do/da" é rejeitado no campo. */
@@ -4211,7 +4224,7 @@ const QUIZ_AGES = [
   { id:'2016-2019', label:'7 a 10 anos (2016–2019)', sub:'LED fina, início das Smart atuais', range:[2016, 2019] },
   { id:'2010-2015', label:'11 a 16 anos (2010–2015)', sub:'LCD/Plasma ou primeiros LED', range:[2010, 2015] },
   { id:'2005-2009', label:'17 a 21 anos (2005–2009)', sub:'Primeiras TVs planas, caixa grossa', range:[2005, 2009] },
-  { id:'2000-2005', label:'Mais de 20 anos (2000–2005)', sub:'TV de caixa / tubo atrás (CRT)', range:[2000, 2005] },
+  { id:'2000-2005', label:'Mais de 21 anos (2000–2004)', sub:'TV de caixa / tubo atrás (CRT)', range:[2000, 2004] },
   { id:'unknown', label:'Não sei / Não me lembro', sub:'Avaliar pelas outras pistas', range:null },
 ];
 const QUIZ_SIZES = [
@@ -4442,7 +4455,18 @@ function scoreQuiz(ans, limit = 6) {
   }
 
   rows.sort((x, y) => y.score - x.score || (genStart(y.gen) % 9999) - (genStart(x.gen) % 9999));
-  const picked = rows.slice(0, limit);
+  let candidatosQuiz = rows;
+  if (ageDef && ageDef.range) {
+    const [qLo, qHi] = ageDef.range;
+    const compativeis = rows.filter(r => {
+      const ys = yearsOf(r.gen.years);
+      if (!ys.length) return true;
+      const gLo = Math.min(...ys), gHi = Math.max(...ys);
+      return !(gHi < qLo - 2 || gLo > qHi + 2);
+    });
+    if (compativeis.length) candidatosQuiz = compativeis;
+  }
+  const picked = candidatosQuiz.slice(0, limit);
   const topScore = picked.length ? picked[0].score : 0;
   const cluesCount = (a.age && a.age !== 'unknown' ? 1 : 0) + (a.size && a.size !== 'unknown' ? 1 : 0) + (a.body && a.body !== 'unknown' ? 1 : 0) + (rems.length ? 1 : 0) + (a.smart && a.smart !== 'unknown' ? 1 : 0) + (a.brand && a.brand !== 'unknown' ? 1 : 0);
   const maxBase = Math.min(93, 52 + cluesCount * 7);
@@ -4536,7 +4560,7 @@ function renderQuiz() {
       <div class="quiz-res-list">${results.length ? results.map((r, i) => `
         <div class="quiz-res-card">
           <div class="quiz-res-top">
-            <b>${i === 0 ? 'A TV provavelmente pode ser uma ' : ''}${esc(r.brand)} — ${esc(r.gen.name.replace(/^\d+[a-z]?\.\s*/, ''))}</b>
+            <b>${i === 0 ? 'Provavelmente: ' : ''}${esc(r.brand)} — ${esc(r.gen.name.replace(/^\d+[a-z]?\.\s*/, ''))}</b>
             <span class="find-item-meta">${esc(r.gen.years)} · ${esc(r.gen.os)}</span>
             <span class="quiz-prob"><span>~${r.prob}%</span><span class="quiz-prob-bar"><i style="width:${r.prob}%"></i></span></span>
           </div>
@@ -4846,10 +4870,10 @@ function chOk(ch) {
   if (ch.type === 'tvplus') return S.net.connected;
   return ch.type === 'cabo' ? S.conn === 'cabo' : S.conn === 'antena';
 }
-function progFor(ch, off = 0) {
+function progFor(ch, off = 0, salt = 0) {
   const d = new Date(), mins = d.getHours() * 60 + d.getMinutes();
   const slot = Math.floor(mins / 30) + off;
-  const title = PROGS[(hash(ch.name) + slot * 7 + 1000) % PROGS.length];
+  const title = PROGS[(hash(ch.name) + slot * 7 + 1000 + salt * 11) % PROGS.length];
   const s = ((slot * 30) % 1440 + 1440) % 1440, en = (s + 30) % 1440, f = m => pad2(Math.floor(m / 60) % 24) + ':' + pad2(m % 60);
   return { title, start:f(s), end:f(en), pct:off ? 0 : Math.round((mins % 30) / 30 * 100) };
 }
@@ -8275,7 +8299,7 @@ function phomeSpec(v) {
   // Google TV (Sony, TCL, Xiaomi, Philips, Hisense, Panasonic, Marcas Brancas)
   const tab = v.tab == null ? 1 : v.tab;
   return {
-    title:`${BRAND.name} · Google TV`,
+    title:`${BRAND.name} · ${(typeof ACTIVE_MODEL !== 'undefined' && ACTIVE_MODEL && ACTIVE_MODEL.genId === (typeof GEN_OBJ !== 'undefined' && GEN_OBJ ? GEN_OBJ.id : null) && parseInt(ACTIVE_MODEL.year, 10) < 2023 && /Android TV/.test(ACTIVE_MODEL.os || '') && !/Google TV/.test(ACTIVE_MODEL.os || '')) ? 'Android TV' : 'Google TV'}`,
     tabs:['Pesquisar','Para Si','Filmes','Apps','Biblioteca','⚙️'],
     rows: tab === 3
       ? [{ t:'As suas apps & Google Play', items:[{ label:'Google Play Store', ic:'apps', cls:'blueapp', fn:openStore }, { label:'Pesquisar apps (DIGI TV)', ic:'search', fn:() => openStore('DIGI') }, ...appT] }]
@@ -8505,7 +8529,10 @@ V.guide = {
     const l = chList(), w = windowed(l, v.idx, 8);
     const d = new Date(), slot = Math.floor((d.getHours() * 60 + d.getMinutes()) / 30) * 30;
     const head = `<div class="chrow" style="opacity:.7"><span></span><span></span><span>Agora (${pad2(Math.floor(slot / 60))}:${pad2(slot % 60)})</span><span>A seguir</span></div>`;
-    const rows = l.length ? w.items.map((c, j) => `<div class="chrow it ${j + w.s === v.idx ? 'foc' : ''}" data-tvclick="gd:${j + w.s}"><b>${c.num}</b><span>${esc(c.name)}</span><span class="now">${progFor(c).title}</span><span class="nx">${progFor(c, 1).title}</span></div>`).join('') : '<div class="txt">Sem informação do guia: não há canais memorizados.</div>';
+    const usadosEpg = new Set();
+    const agoraDe = (c) => { let salt = 0, p = progFor(c); while (usadosEpg.has(p.title) && salt < PROGS.length) { salt++; p = progFor(c, 0, salt); } usadosEpg.add(p.title); return p; };
+    if (S.cur && w.items.includes(S.cur)) agoraDe(S.cur);
+    const rows = l.length ? w.items.map((c, j) => { const agora = agoraDe(c); return `<div class="chrow it ${j + w.s === v.idx ? 'foc' : ''}" data-tvclick="gd:${j + w.s}"><b>${c.num}</b><span>${esc(c.name)}</span><span class="now">${agora.title}</span><span class="nx">${progFor(c, 1).title}</span></div>`; }).join('') : '<div class="txt">Sem informação do guia: não há canais memorizados.</div>';
     return `<div class="ov win" style="inset:5% 4%;padding:.8em 1.2em">${cbtn(si, 'Fechar guia TV')}<div class="ptitle">Guia TV <span style="float:right;font-weight:400">${clock()}</span></div><div class="list">${head}${rows}</div><div class="hint">OK ver canal · Voltar sair</div></div>`;
   },
   key(v, k) {
@@ -11095,7 +11122,10 @@ function renderModelCard() {
     : '';
   el.className = 'model-strip show';
   const chSpec = tvChassisSpec();
-  el.innerHTML = `<span class="mcode">${esc(m.brandName)} ${esc(m.code)}</span>
+  const ultPalavraMarca = (m.brandName.split(' ').pop() || '').toUpperCase();
+  const codigoVisivel = ultPalavraMarca && m.code.toUpperCase().startsWith(ultPalavraMarca + ' ')
+    ? m.code.slice(ultPalavraMarca.length + 1) : m.code;
+  el.innerHTML = `<span class="mcode">${esc(m.brandName)} ${esc(codigoVisivel)}</span>
     <span class="badge info">Ano: ${esc(anoTexto(m))}</span>
     <span class="badge info">Sistema: ${esc(m.os)}</span>
     ${!isAnyBox() && m.res ? `<span class="badge info">Resolução máxima: ${esc(m.res)}</span>` : ''}
@@ -11860,6 +11890,10 @@ function painelDoModelo(m) {
   const texto = normalizarTextoTecnologia([m.cmd, m.notes, m.os, m.code].join(" "));
   if (texto.includes("plasma")) return "Plasma";
   if (texto.includes("crt") || texto.includes("tubo") || texto.includes("4:3 classico")) return "CRT";
+  if (texto.includes("qd-oled") || texto.includes("qd oled")) return "QD-OLED";
+  if (texto.includes("oled")) return "OLED";
+  if (texto.includes("qled")) return "QLED";
+  if (texto.includes("mini-led") || texto.includes("mini led") || texto.includes("miniled")) return "Mini LED";
   if (texto.includes("led")) return "LED";
   if (texto.includes("lcd")) return "LCD";
   return "Por classificar";
