@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Simulador de TVs e boxes para apoio técnico DIGI em Portugal: comandos, menus, sintonização DVB-C e app DIGI TV, modelo a modelo.">
 <title>Simulador de TVs Portugal — Treino e Apoio Técnico (DIGI)</title>
 <style>
 /* ============================================================
@@ -485,6 +486,8 @@ body.modelo-aberto #techView, body.modelo-aberto #eras { display: none !importan
 .muted{color:#8b97a5}
 .tip{color:#f0c674}
 @media (max-width:900px){main.stage{flex-direction:column;align-items:center}.tvcol{width:100%}}
+/* Terreno (telemovel): ecra da TV fixo no topo enquanto se usa o comando; comando e alvos de toque maiores */
+@media (max-width:900px){.tvcol{position:sticky;top:0;z-index:60;background:#15181d;padding:8px 0 10px;box-shadow:0 14px 20px -14px rgba(0,0,0,.85)}.remote{width:min(252px,88vw)}#remote .rb{min-height:31px}.rrow{gap:7px}}
 
 /* ============================================================
    Comandos (CSS) — base comum + variantes todas as marcas
@@ -1673,8 +1676,8 @@ const STEPS_CRT = [
   'Mudar de canal e usar o Guia no comando do <b>descodificador DVB-C</b> ou da <b>Box DIGI</b> (deixar a TV sempre em EXT1/AV1).',
 ];
 const STEPS_EARLYFLAT_NODVBC = [
-  '<b>NÃO sintonizar Cabo DIGI por coaxial na TV:</b> este modelo 2004–2009 não possui sintonizador DVB-C (apenas analógico / DVB-T MPEG-2).',
-  'Ligar uma <b>Box DIGI R1A/R2A</b> ou um <b>descodificador DVB-C externo</b> à entrada <code>HDMI 1</code> (ou <code>EXT1 SCART</code> nos modelos 2004–2005 sem HDMI).',
+  '<b>NÃO sintonizar Cabo DIGI por coaxial na TV:</b> este modelo não possui sintonizador DVB-C.',
+  'Ligar uma <b>Box DIGI R1A/R2A</b> ou um <b>descodificador DVB-C externo</b> à entrada <code>HDMI 1</code> (ou <code>EXT1 SCART</code> nos modelos sem HDMI).',
   'Premir <code>INPUT / SOURCE / AV</code> no comando da TV e selecionar <b>HDMI 1</b> (ou <b>EXT1 / SCART</b>).',
   'Controlar os canais pelo comando da Box DIGI / descodificador externo.',
 ];
@@ -6759,7 +6762,7 @@ function platformSettingsTree() {
       ]},
       { id:'src', label:'ENTRADAS (AV / HDMI)', ic:'source', items:[
         act('Selecionar Entrada', openSource),
-        info('HDMI', hasHDMI() ? 'Presente (HDMI 1–2 / HDCP) — recomendado para Box DIGI' : 'Ausente neste modelo 2004–05 — usar SCART / Componente'),
+        info('HDMI', hasHDMI() ? 'Presente (HDMI 1–2 / HDCP) — recomendado para Box DIGI' : 'Ausente neste modelo — usar SCART / Componente'),
       ]},
       { id:'opt', label:'OPÇÕES', ic:'general', items:[
         opt('Idioma', 'lang', ['Português']), opt('Temporizador', 'sleep', SLEEP_OPTS),
@@ -11138,7 +11141,7 @@ function renderPanels() {
   } else if (!okCab) {
     const steps = hasHDMI() ? STEPS_EARLYFLAT_NODVBC : STEPS_CRT;
     $('#guideCard').innerHTML = `<h2>Sem DVB-C — Como ligar DIGI (${esc(BRAND.name)} · ${esc(GEN_OBJ.name)})</h2>
-      <div class="guide-nodvbc">✖ <b>${esc(noDvbcSolution())}</b><br>As instruções de sintonização por coaxial/Cabo estão ocultas para este modelo.</div>
+      <div class="guide-nodvbc">✖ <b>Sem DVB-C</b> — a solução está na ficha do modelo, acima. As instruções de sintonização por coaxial/Cabo estão ocultas para este modelo.</div>
       <ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>`;
   } else {
     const steps = isSamsung() ? (SAMSUNG_STEPS[VAR.id] || SAMSUNG_STEPS[String(S.era)] || SAMSUNG_STEPS['5']) : (GEN_OBJ.steps || STEPS_NONSMART);
@@ -11831,7 +11834,7 @@ const GRUPOS_TECNOLOGIA = [
 ];
 const GRUPO_POR_CLASSIFICAR = { id: "Por classificar", titulo: "Por classificar", sub: "Tecnologia por identificar" };
 const GRUPOS_OS = ["Tizen", "Android TV / Google TV", "WebOS", "VIDAA", "Fire TV", "Orsay", "Saphi", "Roku TV", "Outros", "Por classificar"];
-const estadoTecnologia = { vista: "inicio", grupo: "", os: "", marca: "", geracao: "", pesquisa: "" };
+const estadoTecnologia = { vista: "inicio", grupo: "", os: "", marca: "", geracao: "", tamanho: "", pesquisa: "" };
 let cacheModelosTV = null;
 let listaBaseTecnologia = [];
 
@@ -12115,7 +12118,8 @@ function mostrarCartoesOSTecnologia() {
 function mostrarListaTecnologia(grupo, os) {
   estadoTecnologia.vista = "lista";
   estadoTecnologia.grupo = grupo; estadoTecnologia.os = os || "";
-  estadoTecnologia.marca = ""; estadoTecnologia.geracao = ""; estadoTecnologia.pesquisa = "";
+  estadoTecnologia.marca = ""; estadoTecnologia.geracao = ""; estadoTecnologia.tamanho = ""; estadoTecnologia.pesquisa = "";
+  if (marcaFluxoTecnologia) estadoTecnologia.marca = marcaFluxoTecnologia;
   listaBaseTecnologia = ordenarModelosTecnologia(modelosTVTecnologia().filter(function (m) {
     adaptarClassificacao(m);
     if (marcaFluxoTecnologia && m.brandName !== marcaFluxoTecnologia) return false;
@@ -12135,10 +12139,11 @@ function mostrarListaTecnologia(grupo, os) {
     + '<label>Pesquisar<input type="search" id="techPesquisa" placeholder="Pesquisar por marca ou modelo…" value="" oninput="aoPesquisarTecnologia(this.value)"></label>'
     + '<label>Marca<select id="techMarca" onchange="aoMudarMarcaTecnologia(this.value)"><option value="">Todas as marcas</option>' + opcoesMarca + '</select></label>'
     + '<label>Geração<select id="techGeracao" disabled onchange="aoMudarGeracaoTecnologia(this.value)"><option value="">Escolha primeiro uma marca</option></select></label>'
+    + '<label>Tamanho<select id="techTamanho" onchange="aoMudarTamanhoTecnologia(this.value)"><option value="">Todos os tamanhos</option><option value="ate32">Até 32"</option><option value="39a43">39" a 43"</option><option value="48a50">48" a 50"</option><option value="55">55"</option><option value="58a65">58" a 65"</option><option value="70mais">70" ou mais</option></select></label>'
     + '</div>'
     + '<div class="tech-etiquetas" id="techEtiquetas"></div>'
     + '<ul class="tech-lista" id="techResultados"></ul>';
-  aplicarFiltrosTecnologia();
+  const _smT = document.getElementById("techMarca"); if (_smT) _smT.value = estadoTecnologia.marca || ""; atualizarGeracoesTecnologia(); aplicarFiltrosTecnologia();
 }
 function atualizarGeracoesTecnologia() {
   const sel = document.getElementById("techGeracao");
@@ -12160,6 +12165,7 @@ function aplicarFiltrosTecnologia() {
   const filtrados = listaBaseTecnologia.filter(function (m) {
     if (estadoTecnologia.marca && m.brandName !== estadoTecnologia.marca) return false;
     if (estadoTecnologia.geracao && m.genId !== estadoTecnologia.geracao) return false;
+    if (estadoTecnologia.tamanho && !tamanhoOkTecnologia(tamanhoDoCodigoTecnologia(m.code))) return false;
     if (pesquisa && !normalizarTextoTecnologia(m.brandName + " " + m.code + " " + rotuloGeracao(m)).includes(pesquisa)) return false;
     return true;
   });
@@ -12200,6 +12206,28 @@ function aoMudarMarcaTecnologia(valor) {
   aplicarFiltrosTecnologia();
 }
 function aoMudarGeracaoTecnologia(valor) { estadoTecnologia.geracao = valor; aplicarFiltrosTecnologia(); }
+function aoMudarTamanhoTecnologia(valor) { estadoTecnologia.tamanho = valor; aplicarFiltrosTecnologia(); }
+function tamanhoDoCodigoTecnologia(code) {
+  const norm = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  let m = norm.match(/^[A-Z]{3}\d{3}(\d{2})/);
+  if (m) { const v = parseInt(m[1], 10); if (v >= 10 && v <= 98) return v; }
+  m = norm.match(/^0{1,2}(\d{2})/);
+  if (m) { const v = parseInt(m[1], 10); if (v >= 10 && v <= 98) return v; }
+  m = norm.match(/^[A-Z]{0,4}(\d{2})/);
+  if (m) { const v = parseInt(m[1], 10); if (v >= 10 && v <= 98) return v; }
+  return 0;
+}
+function tamanhoOkTecnologia(pol) {
+  const t = estadoTecnologia.tamanho; if (!t) return true;
+  const sz = parseFloat(pol) || 0; if (!sz) return false;
+  if (t === "ate32") return sz <= 32;
+  if (t === "39a43") return sz >= 39 && sz <= 43;
+  if (t === "48a50") return sz >= 48 && sz <= 50;
+  if (t === "55") return sz === 55;
+  if (t === "58a65") return sz >= 58 && sz <= 65;
+  if (t === "70mais") return sz >= 70;
+  return true;
+}
 function limparMarcaTecnologia() {
   estadoTecnologia.marca = ""; estadoTecnologia.geracao = "";
   const selMarca = document.getElementById("techMarca"); if (selMarca) selMarca.value = "";
@@ -12211,7 +12239,8 @@ function limparGeracaoTecnologia() {
   aplicarFiltrosTecnologia();
 }
 function limparFiltrosTecnologia() {
-  estadoTecnologia.marca = ""; estadoTecnologia.geracao = "";
+  estadoTecnologia.marca = ""; estadoTecnologia.geracao = ""; estadoTecnologia.tamanho = "";
+  const selTamT = document.getElementById("techTamanho"); if (selTamT) selTamT.value = "";
   const selMarca = document.getElementById("techMarca"); if (selMarca) selMarca.value = "";
   atualizarGeracoesTecnologia(); aplicarFiltrosTecnologia();
 }
