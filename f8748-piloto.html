@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZTE F8748 — modelo 3D interativo (piloto)</title>
+<style>
+  :root {
+    --digi-azul: #002BFF; --digi-navy: #101921; --digi-ciano: #00AFEA; --digi-amarelo: #FFE500;
+    --bg: #f3f5f9; --bg-3d: #e7ebf2; --card: #ffffff; --txt: #101921; --txt2: #4a5566;
+    --borda: #d5dbe5; --acento: #002BFF; --acento-txt: #ffffff; --aviso-bg: #fff7b3; --aviso-txt: #101921;
+    --info-bg: #e3f5fc; --sombra: 0 2px 10px rgba(16,25,33,.08);
+  }
+  :root[data-tema="escuro"] {
+    --bg: #0b1117; --bg-3d: #101921; --card: #16212c; --txt: #e9eef5; --txt2: #a4b0c0;
+    --borda: #26364a; --acento: #00AFEA; --acento-txt: #101921; --aviso-bg: #3a3500; --aviso-txt: #FFE500;
+    --info-bg: #0d2b3a; --sombra: 0 2px 10px rgba(0,0,0,.4);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--txt);
+         display: flex; flex-direction: column; font-size: 15px; line-height: 1.45; }
+  header { background: var(--digi-navy); color: #fff; display: flex; align-items: center; gap: 14px; padding: 10px 16px; flex-wrap: wrap; }
+  header .marca { font-weight: 900; letter-spacing: .04em; font-size: 22px; color: #fff; background: var(--digi-azul); padding: 2px 10px; border-radius: 6px; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header h1 small { display: block; font-weight: 400; color: #a9c6ff; font-size: 12px; }
+  header .esp { flex: 1; }
+  button { font: inherit; cursor: pointer; }
+  .btn { border: 1px solid var(--borda); background: var(--card); color: var(--txt); padding: 6px 12px; border-radius: 8px; }
+  .btn:hover { border-color: var(--acento); }
+  .btn.ativo { background: var(--acento); color: var(--acento-txt); border-color: var(--acento); }
+  header .btn { background: transparent; color: #fff; border-color: #3a4a5e; }
+  header .btn:hover { border-color: var(--digi-amarelo); }
+  main { flex: 1; display: flex; min-height: 0; }
+  #palco { position: relative; flex: 1; min-width: 0; background: var(--bg-3d); }
+  #palco canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #vistas { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
+  #opcoes { position: absolute; bottom: 10px; left: 10px; display: flex; gap: 12px; flex-wrap: wrap; z-index: 2;
+            background: color-mix(in srgb, var(--card) 88%, transparent); padding: 6px 10px; border-radius: 8px; font-size: 13px; box-shadow: var(--sombra); }
+  #opcoes label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  #legenda { position: absolute; top: 10px; right: 10px; z-index: 2; font-size: 12px; background: color-mix(in srgb, var(--card) 88%, transparent);
+             padding: 6px 10px; border-radius: 8px; box-shadow: var(--sombra); }
+  #legenda span.p { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  #dica { position: absolute; pointer-events: none; z-index: 3; background: var(--digi-navy); color: #fff; padding: 3px 8px; border-radius: 6px;
+          font-size: 12px; display: none; white-space: nowrap; }
+  #carregar { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--txt2); font-size: 14px; text-align: center; padding: 20px; }
+  aside { width: 410px; max-width: 46vw; background: var(--card); border-left: 1px solid var(--borda); display: flex; flex-direction: column; min-height: 0; }
+  .separadores { display: flex; border-bottom: 1px solid var(--borda); }
+  .separadores button { flex: 1; border: 0; background: none; color: var(--txt2); padding: 10px 6px; border-bottom: 3px solid transparent; font-weight: 600; }
+  .separadores button.ativo { color: var(--acento); border-bottom-color: var(--acento); }
+  .conteudo { flex: 1; overflow: auto; padding: 14px 16px 28px; }
+  .conteudo[hidden] { display: none; }
+  h2 { font-size: 19px; margin: 0 0 6px; }
+  h3 { font-size: 14px; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: .04em; color: var(--txt2); }
+  .meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 14px; margin: 8px 0; }
+  .meta dt { color: var(--txt2); }
+  .meta dd { margin: 0; }
+  .selo { display: inline-block; background: var(--digi-amarelo); color: var(--digi-navy); font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 5px; margin: 4px 0; }
+  .selo.ok { background: var(--digi-ciano); color: var(--digi-navy); }
+  .caixa { border-radius: 8px; padding: 9px 11px; margin: 8px 0; font-size: 14px; border-left: 4px solid; }
+  .caixa.aviso { background: var(--aviso-bg); color: var(--aviso-txt); border-color: var(--digi-amarelo); }
+  .caixa.info { background: var(--info-bg); border-color: var(--digi-ciano); }
+  .caixa.campo { background: var(--info-bg); border-color: var(--digi-azul); }
+  .caixa b:first-child { display: block; margin-bottom: 2px; }
+  .fonte { font-size: 12px; color: var(--txt2); border-top: 1px dashed var(--borda); margin-top: 12px; padding-top: 8px; }
+  .lista-el { list-style: none; margin: 0; padding: 0; }
+  .lista-el li button { width: 100%; text-align: left; border: 1px solid transparent; background: none; color: var(--txt); padding: 6px 8px; border-radius: 6px; display: flex; align-items: center; gap: 8px; }
+  .lista-el li button:hover, .lista-el li button.ativo { border-color: var(--acento); }
+  .lista-el .p { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .lista-el small { color: var(--txt2); margin-left: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border: 1px solid var(--borda); padding: 5px 6px; text-align: left; vertical-align: top; }
+  th { background: color-mix(in srgb, var(--acento) 12%, var(--card)); }
+  details { border: 1px solid var(--borda); border-radius: 8px; padding: 8px 10px; margin: 12px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  .vazio { color: var(--txt2); }
+  ul.pontos { margin: 4px 0; padding-left: 20px; }
+  ul.pontos li { margin: 2px 0; }
+  code { background: color-mix(in srgb, var(--txt) 8%, transparent); padding: 0 4px; border-radius: 4px; }
+  footer { font-size: 11px; color: var(--txt2); padding: 4px 16px; border-top: 1px solid var(--borda); background: var(--card); }
+  @media (max-width: 820px) {
+    html, body { height: auto; }
+    main { display: block; }
+    #palco { height: 58vh; }
+    aside { width: 100%; max-width: none; border-left: 0; border-top: 1px solid var(--borda); }
+    .conteudo { overflow: visible; }
+    .separadores { position: sticky; top: 0; background: var(--card); z-index: 4; }
+    header h1 { font-size: 15px; }
+    #legenda { display: none; }
+    header h1 small { display: none; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<header>
+  <span class="marca">DIGI</span>
+  <h1>ONT+Router ZTE F8748 10Gb — modelo 3D interativo <small>Piloto · dados só das fontes verificadas (guia Digi, especificação ZTE, formação Digi, achado de campo)</small></h1>
+  <span class="esp"></span>
+  <button class="btn" id="btn-tema" type="button" aria-label="Alternar tema claro/escuro">◐ Tema</button>
+</header>
+<main>
+  <section id="palco" aria-label="Modelo 3D do F8748">
+    <div id="carregar">A carregar o modelo 3D…<br><small>(precisa de ligação à Internet para o Three.js via CDN)</small></div>
+    <div id="vistas" role="group" aria-label="Vistas rápidas">
+      <button class="btn ativo" data-vista="tres-quartos" type="button">3/4</button>
+      <button class="btn" data-vista="frente" type="button">Frente</button>
+      <button class="btn" data-vista="tras" type="button">Trás</button>
+      <button class="btn" data-vista="base" type="button">Base</button>
+    </div>
+    <div id="legenda">
+      <div><span class="p" style="background:#00AFEA"></span>posição confirmada nas fontes</div>
+      <div><span class="p" style="background:#FFE500"></span>posição confirmada · estados / interpretação a confirmar</div>
+      <div><span class="p" style="background:linear-gradient(135deg,#00AFEA 50%,#FFE500 50%)"></span>posição confirmada · lado (Reset) a confirmar</div>
+      <div id="legenda-ilu" hidden><span class="p" style="background:repeating-linear-gradient(45deg,#FFE500 0 3px,#101921 3px 6px)"></span>posição ilustrativa</div>
+      <div style="margin-top:3px;color:var(--txt2)">Arrastar: rodar · roda: zoom · botão direito: deslocar</div>
+    </div>
+    <div id="opcoes">
+      <label><input type="checkbox" id="chk-hotspots" checked> Mostrar marcadores</label>
+      <label><input type="checkbox" id="chk-leds" checked> LEDs como no guia p.4</label>
+    </div>
+    <div id="dica"></div>
+  </section>
+  <aside>
+    <nav class="separadores" role="tablist">
+      <button class="ativo" data-sep="detalhe" type="button" role="tab">Detalhe</button>
+      <button data-sep="elementos" type="button" role="tab">Elementos</button>
+      <button data-sep="ficha" type="button" role="tab">Ficha</button>
+    </nav>
+    <div class="conteudo" id="sep-detalhe">
+      <h2>Clica num elemento</h2>
+      <p class="vazio">Clica numa porta, botão, LED, na entrada de fibra ou na etiqueta (no modelo ou no separador <b>Elementos</b>) para ver o nome, a função, a face e a fonte.</p>
+      <p class="vazio">Usa <b>Frente / Trás / Base</b> para saltar de face. A base é uma face funcional: lá estão a entrada de fibra, o furo de Reset e a etiqueta SSID/senha.</p>
+      <div class="caixa campo"><b>Achado de campo — rede em baixo?</b>No F8748 o modo Eco pode deitar a rede toda abaixo. Numa rede em baixo, verificar cedo o LED/botão Eco (frente).</div>
+    </div>
+    <div class="conteudo" id="sep-elementos" hidden></div>
+    <div class="conteudo" id="sep-ficha" hidden></div>
+  </aside>
+</main>
+<footer>Proporções, dimensões e distâncias do modelo são ilustrativas (nenhuma fonte as indica). Ordem e faces dos elementos: guia Digi (jan. 2026) e fotos do manual de formação Digi (p. 12 e 17).</footer>
+
+<script type="application/json" id="f8748-dados">{
+  "modelo": "ZTE ZXHN F8748",
+  "descricao": "ONT XGS-PON Wi-Fi 7 BE7200, dual-band 4x4, 160 MHz @5GHz (spec ZTE), designada 'ONT+Router ZTE F8748 10Gb' na formação Digi. Torre vertical branca com grelhas de ventilação no topo e na base; na frente, logótipo DIGI no topo, por baixo um círculo com ponto central e rótulo 'eco', e por baixo uma coluna vertical de 3 LEDs com ícone cada um; no painel traseiro rebaixado (centrado, cantos arredondados) estão os botões e portas empilhados de cima para baixo; na base há etiqueta ZTE ao centro e, junto à aresta traseira, um compartimento rebaixado com a entrada de fibra e o furo de Reset. [fontes-f8748.md (spec ZTE, formação); posicoes-f8748.md (G1, G2, G3, G5, F12, F17)]",
+  "portas": [
+    {
+      "id": "10ge",
+      "nome": "10GE",
+      "tipo": "10G Ethernet RJ-45, porta de cor preta, mais larga e isolada das GE",
+      "face": "traseira",
+      "funcao": "LAN 10 Gb — na formação é a 'porta LAN 4, PRETA, marcada 10 GE'; o cliente precisa de placa de rede 10 Gb e cabo RJ45 mínimo CAT6. Rótulo impresso no equipamento: '10GE'.",
+      "fonte": "posicoes-f8748.md (G2 rótulo '10GE' + F12); fontes-f8748.md (spec ZTE '1x 10GE'; formação 'LAN 4')",
+      "confirmado": true
+    },
+    {
+      "id": "ge1",
+      "nome": "GE1",
+      "tipo": "Gigabit Ethernet RJ-45 (GE), porta cinzenta",
+      "face": "traseira",
+      "funcao": "Ethernet — o guia Digi indica ligar o cabo Ethernet a uma das entradas GE1, GE2 ou GE3.",
+      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 3.3 Conexão via Ethernet); fontes-f8748.md (spec ZTE '3x GE RJ-45')",
+      "confirmado": true
+    },
+    {
+      "id": "ge2",
+      "nome": "GE2",
+      "tipo": "Gigabit Ethernet RJ-45 (GE), porta cinzenta",
+      "face": "traseira",
+      "funcao": "Ethernet — o guia Digi indica ligar o cabo Ethernet a uma das entradas GE1, GE2 ou GE3.",
+      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 3.3); fontes-f8748.md (spec ZTE)",
+      "confirmado": true
+    },
+    {
+      "id": "ge3",
+      "nome": "GE3",
+      "tipo": "Gigabit Ethernet RJ-45 (GE), porta cinzenta",
+      "face": "traseira",
+      "funcao": "Ethernet — o guia Digi indica ligar o cabo Ethernet a uma das entradas GE1, GE2 ou GE3.",
+      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 3.3); fontes-f8748.md (spec ZTE)",
+      "confirmado": true
+    },
+    {
+      "id": "phone1",
+      "nome": "Phone1",
+      "tipo": "FXS RJ-11 (porta de telefone fixo)",
+      "face": "traseira",
+      "funcao": "Telefone fixo (serviço de voz) — o guia Digi manda ligar o telefone à entrada Phone1; se contratado serviço de voz, o indicador Phone acende-se.",
+      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 1.2 e Passo 2); fontes-f8748.md (spec ZTE '1x FXS RJ-11')",
+      "confirmado": true
+    },
+    {
+      "id": "phone2",
+      "nome": "Phone2",
+      "tipo": "RJ-11 (porta de telefone; a spec ZTE só declara 1x FXS RJ-11)",
+      "face": "traseira",
+      "funcao": "não documentada nas fontes; o guia Digi só indica o uso de Phone1",
+      "fonte": "posicoes-f8748.md (G2 + F12, rótulo 'Phone2'); fontes-f8748.md (spec ZTE '1x FXS RJ-11' — discrepância)",
+      "confirmado": true
+    },
+    {
+      "id": "usb",
+      "nome": "USB",
+      "tipo": "USB 2.0 (spec ZTE); conector de cor azul no desenho do guia e na foto da formação",
+      "face": "traseira",
+      "funcao": "não documentada nas fontes fornecidas (apenas existência e posição)",
+      "fonte": "posicoes-f8748.md (G2 rótulo 'USB' + F12); fontes-f8748.md (spec ZTE '1x USB 2.0')",
+      "confirmado": true
+    },
+    {
+      "id": "power",
+      "nome": "Power",
+      "tipo": "entrada de alimentação (tomada quadrada preta do adaptador de corrente)",
+      "face": "traseira",
+      "funcao": "Entrada do adaptador de corrente — ligar o adaptador à tomada elétrica e à entrada Power do router WIFI.",
+      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 1.1); fontes-f8748.md",
+      "confirmado": true
+    },
+    {
+      "id": "fibra",
+      "nome": "Entrada de fibra óptica (PON)",
+      "tipo": "entrada óptica (conector verde inserido pela base); rótulo 'PON' impresso na aresta inferior da face traseira",
+      "face": "base",
+      "funcao": "Entrada do cabo de fibra óptica; a outra ponta vai à tomada óptica da casa. Aviso do guia: não olhar diretamente para o cabo de fibra (risco de radiação óptica).",
+      "fonte": "posicoes-f8748.md (G3 seta 'Entrada de fibra' + F17 + F12 'PON'); guia-digi-f8748.txt (Passo 1.3); fontes-f8748.md",
+      "confirmado": true
+    }
+  ],
+  "botoes": [
+    {
+      "id": "onoff",
+      "nome": "On/Off",
+      "face": "traseira",
+      "funcao": "Ligar o router WIFI — o guia Digi manda ligar o router pressionando o botão On/Off no painel traseiro e aguardar alguns minutos até os indicadores coincidirem com a imagem do guia. Botão redondo vermelho, último elemento do painel traseiro (base do painel).",
+      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 2.4); fontes-f8748.md (spec ZTE 'Power On/Off')",
+      "confirmado": true
+    },
+    {
+      "id": "wps",
+      "nome": "WPS",
+      "face": "traseira",
+      "funcao": "Emparelhamento Wi-Fi: pressionar durante 1 segundo o botão WPS na parte de trás do router, depois activar o WPS no dispositivo; há 120 segundos para ligar.",
+      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 3.2); fontes-f8748.md",
+      "confirmado": true
+    },
+    {
+      "id": "wifi",
+      "nome": "Wi-Fi",
+      "face": "traseira",
+      "funcao": "Botão Wi-Fi (listado na spec ZTE entre os botões do equipamento); posição: topo do painel traseiro, par de botões lado a lado com o Wi-Fi à esquerda do WPS (vista de trás). Função exacta não descrita em texto nas fontes.",
+      "fonte": "posicoes-f8748.md (G2 rótulo 'Wi-Fi' + F12); fontes-f8748.md (spec ZTE 'Botões: Wi-Fi, WPS, Reset, Power On/Off, Eco')",
+      "confirmado": true
+    },
+    {
+      "id": "reset",
+      "nome": "Reset",
+      "face": "base",
+      "funcao": "Restaurar as definições de fábrica (furo no compartimento rebaixado da base, junto à aresta traseira, no mesmo compartimento da entrada de fibra).",
+      "fonte": "posicoes-f8748.md (G5 seta 'Reset' + G3 + F17); guia-digi-f8748.txt ('Restaurar as definições de fábrica'); fontes-f8748.md",
+      "confirmado": true
+    },
+    {
+      "id": "eco",
+      "nome": "Eco",
+      "face": "frente",
+      "funcao": "não documentada em texto nas fontes; o círculo com ponto central e rótulo 'eco' na frente (abaixo do logótipo DIGI, acima da coluna de LEDs, centrado) é interpretado como botão Eco com LED Eco no centro — interpretação a partir das imagens, nenhuma fonte o afirma em texto.",
+      "fonte": "posicoes-f8748.md (G1 + F12 + G4); fontes-f8748.md (spec ZTE lista botão 'Eco'; achado de campo Carlos)",
+      "confirmado": false
+    }
+  ],
+  "leds": [
+    {
+      "id": "led-eco",
+      "nome": "Eco",
+      "face": "frente",
+      "estados": [],
+      "fonte": "posicoes-f8748.md (G1 + G4 + F12); leds-f8748-transcricao.md (âmbito: tabela da p. 19 é genérica de ONT — POWER/LOS/PON)",
+      "confirmado": false
+    },
+    {
+      "id": "led-internet",
+      "nome": "Internet",
+      "face": "frente",
+      "estados": [],
+      "fonte": "posicoes-f8748.md (G1 + G4 + F12); leds-f8748-transcricao.md (âmbito); fontes-f8748.md (spec ZTE 'LEDs: Internet, Wi-Fi, Phone, Eco')",
+      "confirmado": false
+    },
+    {
+      "id": "led-phone",
+      "nome": "Phone",
+      "face": "frente",
+      "estados": [],
+      "fonte": "posicoes-f8748.md (G1 + G4 + F12); leds-f8748-transcricao.md (âmbito); guia-digi-f8748.txt (Passo 2)",
+      "confirmado": false
+    },
+    {
+      "id": "led-wifi",
+      "nome": "Wi-Fi",
+      "face": "frente",
+      "estados": [],
+      "fonte": "posicoes-f8748.md (G1 + G4 + F12); leds-f8748-transcricao.md (âmbito)",
+      "confirmado": false
+    }
+  ],
+  "reset": {
+    "localizacao": "Parte inferior (base) do router: furo pequeno no compartimento rebaixado junto à aresta traseira, no mesmo compartimento da entrada de fibra óptica. No desenho do guia (G5) aparece no lado esquerdo do compartimento (vista da base com a aresta traseira em baixo) — lado esq./dir. apenas por esse desenho, usar com cuidado.",
+    "procedimento_guia_digi": "Pressionar o botão Reset, localizado na parte inferior do router, por pelo menos 10 segundos. Após 30 segundos, o equipamento voltará às definições de fábrica.",
+    "procedimento_formacao": "Resumo da formação Digi (genérico de ONT): com a ONT ligada, inserir palito/clip no botão RESET e pressionar 5 a 10 segundos. Para o F8748, o guia Digi é a referência oficial deste equipamento (parte inferior, >=10 s).",
+    "espera_apos_reset": "Guia Digi: após 30 segundos o equipamento volta às definições de fábrica. Formação (após reinício/reset da ONT): aguardar ~3 a 5 minutos (PON) / ~3 minutos (LOS) antes de concluir ou escalar."
+  },
+  "acesso_webui": {
+    "url": "http://192.168.1.1",
+    "utilizador": "user",
+    "senha": "user"
+  },
+  "notas": [
+    "Estados dos LEDs do F8748 (Internet, Wi-Fi, Phone, Eco) NÃO CONFIRMADOS: estados=[] e confirmado=false. A tabela da p. 19 do manual de formação (leds-f8748-transcricao.md) é GENÉRICA de ONT e cobre apenas POWER, LOS e PON; o F8748 não tem LEDs POWER/LOS/PON visíveis (na base existe o rótulo 'PON' junto à entrada de fibra, mas é rótulo da porta, não LED). Não associar esses estados ao F8748.",
+    "Único dado visual permitido sobre indicadores (registo, não tabela de estados): o guia Digi p. 4 (G4) mostra os 4 indicadores — eco, Internet, Phone, Wi-Fi — a verde como estado esperado depois de ligar ('aguarda alguns minutos até que os indicadores coincidam com a imagem'), e o texto diz que, se contratado serviço de voz, o indicador Phone também se acenderá. Uma imagem estática não distingue fixo de intermitente. Na capa (G1) os 4 pontos também aparecem verdes; na foto real da formação (F12) Internet e Phone estão verdes e o ponto do eco e o LED Wi-Fi aparecem escuros/apagados.",
+    "LED Internet: confirmado=false — o nome 'Internet' foi atribuído por eliminação (spec ZTE lista LEDs Internet/Wi-Fi/Phone/Eco) mais o ícone de globo com setas; não há rótulo de texto no equipamento. Posição (1.º LED da coluna, logo abaixo do 'eco') confirmada por G1/G4/F12.",
+    "LED Eco e botão Eco: confirmado=false — que o círculo 'eco' da frente seja simultaneamente botão e LED (ponto central) é interpretação a partir das imagens; nenhuma fonte o afirma em texto. Posição confirmada (centro da frente, abaixo do logótipo DIGI, acima da coluna de LEDs).",
+    "LED Phone e LED Wi-Fi: posição e identificação confirmadas pelos ícones (auscultador; ondas Wi-Fi) em G1/G4/F12, mas os estados (cores/intermitências → significado) continuam não confirmados.",
+    "Phone2: existe fisicamente no painel traseiro (desenho do guia G2 e foto da formação F12, rótulo 'Phone2'), embora a spec ZTE diga '1x FXS RJ-11' e o guia Digi só mande usar Phone1. Incluído com confirmado=true para existência/posição; função não documentada nas fontes. Discrepância não resolvida.",
+    "10GE vs 'LAN 4': a formação chama-lhe 'porta LAN 4, preta, marcada 10 GE'; no equipamento o rótulo impresso é '10GE' (G2, F12) e fica ACIMA de GE1–GE3, não depois delas.",
+    "Ordem no painel traseiro (cima → baixo, confirmada por F12 e pela ordem esquerda→direita do desenho G2, que é o mesmo painel rodado 90°): Wi-Fi, WPS, Phone1, Phone2, 10GE (preta), GE1, GE2, GE3, USB, Power, On/Off (vermelho). Wi-Fi e WPS formam um par de botões lado a lado no topo, com Wi-Fi à esquerda do WPS (vista de trás).",
+    "Frente (de cima para baixo): logótipo DIGI, círculo Eco, coluna de LEDs Internet, Phone, Wi-Fi. Base: entrada de fibra (compartimento rebaixado junto à aresta traseira, com o furo de Reset no mesmo compartimento) e etiqueta SSID/senha ao centro da base.",
+    "Etiqueta da base (F17): campos WIFI(2.4G), WIFI(5G), 'Clave', QR 2.4G e 5G, 'Wi-Fi 7 CERTIFIED'; os valores reais não foram transcritos de propósito.",
+    "USB: a spec ZTE diz USB 2.0; o conector aparece azul no desenho e na foto. Só se regista a cor — não se deduz versão a partir dela.",
+    "Reset: o lado esquerdo/direito dentro do compartimento só é conhecido pelo desenho G5 (vista da base com a aresta traseira em baixo, espelhada em relação à vista de cima) — usar com cuidado.",
+    "Dimensões, proporções exatas e distâncias dos elementos não são dadas por nenhuma fonte — apenas o aspecto visual e a ordem relativa.",
+    "Botões Wi-Fi e Eco: fontes-f8748.md indicava 'face não confirmada'; as imagens confirmam Wi-Fi = painel traseiro (topo) e Eco = frente.",
+    "Achado de campo (Carlos): no F8748 o modo Eco (botão/LED Eco) pode deitar a rede toda abaixo; numa rede em baixo, verificar cedo o LED/botão Eco.",
+    "Embalagem (guia Digi): Router WIFI, Adaptador, Cabo Ethernet.",
+    "Apoio ao cliente Digi (guia): telefone 923 30 90 30 (gratuito na rede DIGI), e-mail apoio.cliente@digi.pt, chat www.digi.pt/apoio-ao-cliente.",
+    "Configuração personalizada: os routers Digi vêm otimizados para ligar sem configurações adicionais; no portal web http://192.168.1.1 (user/user) deve alterar a senha na primeira conexão."
+  ]
+}</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ---------------------------------------------------------------------------
+// Dados: f8748.json (embutido sem alterações) + notas de apresentação
+// ---------------------------------------------------------------------------
+const DADOS = JSON.parse(document.getElementById('f8748-dados').textContent);
+
+// Texto visível em pt-PT: o f8748.json fica embutido sem alterações; só na apresentação "spec ZTE" → "especificação ZTE".
+const ptTxt = (s) => String(s ?? '').replace(/\bspec ZTE\b/g, 'especificação ZTE');
+const esc = (s) => ptTxt(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const FACE_TXT = { traseira: 'Trás (painel traseiro rebaixado)', frente: 'Frente', base: 'Base (parte inferior)' };
+
+// Posição relativa (de posicoes-f8748.md) e notas extra por elemento
+const EXTRA = {
+  'wifi':   { cat: 'Botão', pos: 'Topo do painel traseiro; par de botões lado a lado, Wi-Fi à esquerda do WPS (vista de trás).' },
+  'wps':    { cat: 'Botão', pos: 'Topo do painel traseiro, à direita do Wi-Fi (vista de trás).' },
+  'phone1': { cat: 'Porta', pos: '1.ª porta abaixo dos botões Wi-Fi/WPS.' },
+  'phone2': { cat: 'Porta', pos: '2.ª porta, logo abaixo de Phone1.' },
+  '10ge':   { cat: 'Porta', pos: '3.ª porta, abaixo de Phone2; preta, mais larga, isolada das GE (acima de GE1).' },
+  'ge1':    { cat: 'Porta', pos: 'Abaixo da 10GE, 1.ª do bloco de 3 portas cinzentas.' },
+  'ge2':    { cat: 'Porta', pos: 'Meio do bloco GE.' },
+  'ge3':    { cat: 'Porta', pos: 'Última do bloco GE.' },
+  'usb':    { cat: 'Porta', pos: 'Abaixo das GE, após um espaço vazio; conector azul.' },
+  'power':  { cat: 'Porta', pos: 'Abaixo do USB; tomada quadrada preta do adaptador.' },
+  'onoff':  { cat: 'Botão', pos: 'Último elemento, em baixo no painel traseiro; botão redondo vermelho.' },
+  'fibra':  { cat: 'Porta', pos: 'Base: compartimento rebaixado junto à aresta traseira, ao centro dessa aresta; conector verde. Rótulo "PON" na aresta inferior da face traseira.' },
+  'reset':  { cat: 'Botão', pos: 'Base: furo pequeno no mesmo compartimento da fibra, junto à aresta traseira.' },
+  'eco':    { cat: 'Botão', pos: 'Frente, centrado: círculo com ponto central e rótulo "eco", abaixo do logótipo DIGI e acima da coluna de LEDs.' },
+  'led-eco':      { cat: 'LED', pos: 'Frente: ponto no centro do círculo "eco".' },
+  'led-internet': { cat: 'LED', pos: 'Frente: 1.º LED da coluna (logo abaixo do "eco"); ícone de globo com setas.' },
+  'led-phone':    { cat: 'LED', pos: 'Frente: 2.º LED da coluna; ícone de auscultador.' },
+  'led-wifi':     { cat: 'LED', pos: 'Frente: 3.º LED (último, em baixo); ícone de ondas Wi-Fi.' },
+  'etiqueta':     { cat: 'Etiqueta', pos: 'Base: ao centro, entre o compartimento (aresta traseira) e a aresta frontal.' },
+};
+
+// O que está por confirmar, elemento a elemento.
+// Todas as POSIÇÕES estão confirmadas em posicoes-f8748.md (G1/G2/G3/G4/G5/F12/F17).
+// O confirmado=false do f8748.json refere-se a estados dos LEDs / interpretação, NÃO à posição.
+const POS_ILUSTRATIVA = new Set([]);  // ids cuja POSIÇÃO não está confirmada nas fontes (hoje: nenhum)
+const A_CONFIRMAR = {
+  'eco':          { selo: 'Interpretação: botão + LED — a confirmar', curto: 'interpretação a confirmar' },
+  'led-eco':      { selo: 'Estados não confirmados nas fontes · identificação por interpretação', curto: 'estados a confirmar' },
+  'led-internet': { selo: 'Estados não confirmados nas fontes · nome por eliminação', curto: 'estados a confirmar' },
+  'led-phone':    { selo: 'Estados não confirmados nas fontes', curto: 'estados a confirmar' },
+  'led-wifi':     { selo: 'Estados não confirmados nas fontes', curto: 'estados a confirmar' },
+  'reset':        { selo: 'Lado esq./dir. do furo a confirmar', curto: 'lado a confirmar', parcial: true },
+};
+// 'ilu' = posição ilustrativa · 'acf' = posição confirmada, estados/interpretação a confirmar
+// 'parcial' = posição confirmada, só um sub-detalhe (lado) a confirmar · 'ok' = nada pendente
+function estadoConf(id) {
+  if (POS_ILUSTRATIVA.has(id)) return 'ilu';
+  const a = A_CONFIRMAR[id];
+  if (a) return a.parcial ? 'parcial' : 'acf';
+  return ELEMENTOS[id] && ELEMENTOS[id].confirmado === false ? 'acf' : 'ok';
+}
+function sufixoConf(id) {
+  const e = estadoConf(id), a = A_CONFIRMAR[id];
+  if (e === 'ilu') return ' · posição ilustrativa';
+  if (e === 'ok') return '';
+  return ' · ' + (a ? a.curto : 'a confirmar');
+}
+const COR_LISTA = { ok: '#00AFEA', acf: '#FFE500', parcial: 'linear-gradient(135deg,#00AFEA 50%,#FFE500 50%)', ilu: 'repeating-linear-gradient(45deg,#FFE500 0 3px,#101921 3px 6px)' };
+
+// Explicação do que falta confirmar (mostrada por baixo dos selos)
+const MOTIVO_FALSE = {
+  'eco': 'A posição do círculo "eco" vem das imagens (G1, F12, G4). O que não está confirmado é que esse círculo seja o botão Eco (com o LED Eco ao centro) — é interpretação: nenhuma fonte o diz em texto.',
+  'led-eco': 'Posição confirmada pelas imagens (ponto no centro do círculo "eco"); a identificação como LED Eco é interpretação e os estados não estão nas fontes.',
+  'led-internet': 'Posição confirmada pelas imagens (G1, G4, F12). O nome "Internet" foi atribuído por eliminação (especificação ZTE) + ícone de globo — sem rótulo de texto no equipamento. Estados não confirmados.',
+  'led-phone': 'Posição e identificação confirmadas pelo ícone de auscultador (G1, G4, F12); no f8748.json está confirmado=false porque os estados não estão nas fontes.',
+  'led-wifi': 'Posição e identificação confirmadas pelo ícone Wi-Fi (G1, G4, F12); no f8748.json está confirmado=false porque os estados não estão nas fontes.',
+};
+
+const NOTA_LED_GUIA = `<div class="caixa aviso"><b>Estados não confirmados nas fontes</b>Nenhuma fonte dá a tabela de estados (cores/intermitências → significado) deste LED do F8748. <code>estados = []</code> no f8748.json.</div>
+<div class="caixa info"><b>Nota visual do guia Digi (p. 4)</b>Depois de ligar o router, "aguarda alguns minutos até que os indicadores coincidam com a imagem": a imagem mostra os 4 indicadores (eco, Internet, Phone, Wi-Fi) a <b>verde</b> — é o estado esperado após ligar. Se tiver serviço de voz contratado, o indicador <b>Phone</b> também se acende. Uma imagem estática não distingue fixo de intermitente.</div>
+<p style="font-size:13px;color:var(--txt2)">Foto real da formação (p. 12): Internet e Phone verdes; o ponto do eco e o LED Wi-Fi aparecem apagados. A tabela POWER/LOS/PON da formação (p. 19) é genérica de ONT e <b>não</b> se aplica a estes LEDs — o F8748 nem tem LEDs POWER/LOS/PON.</p>`;
+
+const NOTA_ECO_CAMPO = `<div class="caixa campo"><b>Achado de campo (Carlos)</b>No F8748, o modo Eco (botão/LED Eco) pode deitar a rede toda abaixo. Numa rede em baixo, verificar <b>cedo</b> o LED/botão Eco.</div>`;
+const NOTA_ECO_INTERP = `<div class="caixa aviso"><b>Interpretação: botão + LED</b>O círculo "eco" da frente é interpretado como <b>botão Eco</b> com o <b>LED Eco</b> no ponto central. A especificação ZTE lista um botão Eco e um LED Eco; nenhuma fonte diz em texto que são este círculo.</div>`;
+
+function notasExtra(id) {
+  const r = DADOS.reset;
+  switch (id) {
+    case '10ge': return `<div class="caixa info"><b>Serviço 10 Gb</b>Porta preta marcada "10 GE" (na formação: "porta LAN 4"). Para tirar partido dos 10 Gb o cliente precisa de <b>placa de rede 10 Gb</b> e <b>cabo RJ45 no mínimo CAT6</b>.</div>
+      <p style="font-size:13px;color:var(--txt2)">No equipamento o rótulo impresso é "10GE" e a porta fica <b>acima</b> de GE1–GE3, não depois delas.</p>`;
+    case 'phone2': return `<div class="caixa aviso"><b>Função não documentada</b>A porta Phone2 existe fisicamente (desenho do guia Digi e foto da formação p. 12), mas nenhuma fonte documenta a sua função: o guia Digi só indica ligar o telefone a <b>Phone1</b>. A especificação ZTE declara "1x FXS RJ-11" — discrepância não resolvida; não se afirma se Phone2 está ativa.</div>`;
+    case 'phone1': return `<div class="caixa info"><b>Guia Digi</b>Se contratado serviço de voz, ligar o telefone fixo a <b>Phone1</b>; o indicador Phone acende-se.</div>`;
+    case 'ge1': case 'ge2': case 'ge3': return `<div class="caixa info"><b>Guia Digi</b>Ligação por cabo: usar GE1, GE2 ou GE3 (o cabo Ethernet vem na embalagem).</div>`;
+    case 'usb': return `<p style="font-size:13px;color:var(--txt2)">A especificação ZTE indica USB 2.0; o conector aparece azul no desenho e na foto. Regista-se só a cor — não se deduz a versão a partir dela.</p>`;
+    case 'wifi': return `<p style="font-size:13px;color:var(--txt2)">O botão Wi-Fi consta da especificação ZTE; a sua função exata não está descrita em texto nas fontes.</p>`;
+    case 'wps': return `<div class="caixa info"><b>Guia Digi — WPS</b>1) Pressionar o botão WPS durante <b>1 segundo</b>; 2) ativar o WPS no dispositivo; 3) há <b>120 segundos</b> para ligar.</div>`;
+    case 'onoff': return `<div class="caixa info"><b>Guia Digi — ligar</b>Pressionar On/Off no painel traseiro e aguardar alguns minutos até os indicadores coincidirem com a imagem do guia (4 indicadores a verde).</div>`;
+    case 'fibra': return `<div class="caixa aviso"><b>Aviso do guia Digi</b>Não olhar diretamente para o cabo de fibra — risco de radiação óptica.</div>`;
+    case 'reset': return `
+      <h3>Procedimento 1 — guia Digi (referência oficial do F8748)</h3>
+      <p>${esc(r.procedimento_guia_digi)}</p>
+      <ul class="pontos"><li>Botão na <b>base</b> (parte inferior)</li><li>Pressionar <b>≥ 10 s</b></li><li>Reposição de fábrica após <b>~30 s</b></li></ul>
+      <h3>Procedimento 2 — formação Digi (genérico de ONT)</h3>
+      <p>${esc(r.procedimento_formacao)}</p>
+      <ul class="pontos"><li>Com a ONT <b>ligada</b></li><li>Palito/clip no furo RESET</li><li>Pressionar <b>5 a 10 s</b></li></ul>
+      <div class="caixa info"><b>Espera após reinício/reset</b>Aguardar <b>~3 a 5 minutos</b> (PON) / ~3 minutos (LOS) antes de concluir ou escalar (formação Digi).</div>
+      <p style="font-size:13px;color:var(--txt2)">${esc(r.localizacao)}</p>`;
+    case 'eco': return NOTA_ECO_INTERP + NOTA_ECO_CAMPO;
+    case 'led-eco': return NOTA_ECO_INTERP + NOTA_LED_GUIA + NOTA_ECO_CAMPO;
+    case 'led-internet': case 'led-phone': case 'led-wifi': return NOTA_LED_GUIA;
+    case 'etiqueta': return `<div class="caixa info"><b>Guia Digi</b>O nome da rede (SSID) e a senha Wi-Fi estão na parte inferior do router.</div>
+      <p>Campos visíveis na foto da formação (p. 17): WIFI(2.4G), WIFI(5G), "Clave", QR 2.4G e 5G, "Wi-Fi 7 CERTIFIED". Os valores reais <b>não</b> foram transcritos de propósito (no modelo aparecem como ••••).</p>`;
+  }
+  return '';
+}
+
+// Elemento extra (não está no f8748.json): etiqueta SSID/senha
+const ETIQUETA = {
+  id: 'etiqueta', nome: 'Etiqueta SSID / senha Wi-Fi', face: 'base',
+  funcao: 'Mostra o nome da rede (SSID) e a senha Wi-Fi do router.',
+  fonte: 'guia-digi-f8748.txt (parte inferior); posicoes-f8748.md (F17: etiqueta com WIFI(2.4G), WIFI(5G), Clave, QR)',
+  confirmado: true,
+};
+
+const ELEMENTOS = {};
+for (const p of DADOS.portas) ELEMENTOS[p.id] = { ...p };
+for (const b of DADOS.botoes) ELEMENTOS[b.id] = { ...b };
+for (const l of DADOS.leds) ELEMENTOS[l.id] = { ...l, funcao: l.funcao ?? 'Indicador luminoso (' + l.nome + ').' };
+ELEMENTOS.etiqueta = ETIQUETA;
+
+// ---------------------------------------------------------------------------
+// Tema
+// ---------------------------------------------------------------------------
+const raiz = document.documentElement;
+const temaGuardado = localStorage.getItem('f8748-tema');
+raiz.dataset.tema = temaGuardado || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
+const corFundo = () => getComputedStyle(raiz).getPropertyValue('--bg-3d').trim();
+
+// ---------------------------------------------------------------------------
+// Cena
+// ---------------------------------------------------------------------------
+const palco = document.getElementById('palco');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+palco.prepend(renderer.domElement);
+document.getElementById('carregar').remove();
+
+const cena = new THREE.Scene();
+cena.background = new THREE.Color(corFundo());
+const camara = new THREE.PerspectiveCamera(35, 1, 0.05, 100);
+const controlos = new OrbitControls(camara, renderer.domElement);
+controlos.enableDamping = true;
+controlos.dampingFactor = 0.08;
+controlos.minDistance = 1.0;
+controlos.maxDistance = 10;
+controlos.screenSpacePanning = true;
+controlos.minPolarAngle = 0;
+controlos.maxPolarAngle = Math.PI;
+
+cena.add(new THREE.HemisphereLight(0xffffff, 0x8a94a6, 1.6));
+const luz1 = new THREE.DirectionalLight(0xffffff, 1.8); luz1.position.set(3, 5, 4); cena.add(luz1);
+const luz2 = new THREE.DirectionalLight(0xdfe9ff, 0.9); luz2.position.set(-4, 2, -4); cena.add(luz2);
+const luz3 = new THREE.DirectionalLight(0xffffff, 0.7); luz3.position.set(0, -5, 1); cena.add(luz3);
+
+// Dimensões ILUSTRATIVAS (nenhuma fonte dá medidas)
+const W = 1.0, D = 0.95, H = 2.1, R = 0.32;
+const ZF = D / 2, ZB = -D / 2;
+
+const torre = new THREE.Group();
+torre.position.y = -H / 2;
+cena.add(torre);
+
+const mat = (cor, o = {}) => new THREE.MeshStandardMaterial({ color: cor, roughness: 0.55, metalness: 0.0, ...o });
+const M = {
+  corpo: mat(0xf4f5f6, { roughness: 0.45 }),
+  painel: mat(0xe6e9ed),
+  aro: mat(0xeef0f2),
+  ranhura: mat(0x30363d, { roughness: 0.9 }),
+  cinzaPorta: mat(0xa9afb6),
+  furo: mat(0x15191e, { roughness: 0.95 }),
+  preto: mat(0x1b1e22, { roughness: 0.6 }),
+  bege: mat(0xcbb89a),
+  azulUsb: mat(0x1f6fff, { roughness: 0.4 }),
+  vermelho: mat(0xd1121b, { roughness: 0.35 }),
+  botao: mat(0x2b2f34, { roughness: 0.5 }),
+  compart: mat(0xc9ced4),
+  verde: mat(0x6fd43a, { roughness: 0.5 }),
+  laranja: mat(0xff8a1f, { roughness: 0.6 }),
+};
+
+function caminhoRR(Classe, w, h, r, cx = 0, cy = 0) {
+  // contorno sem ponto final duplicado (evita entalhe no bisel da extrusão)
+  const pts = [], n = 12, x0 = cx - w / 2 + r, x1 = cx + w / 2 - r, y0 = cy - h / 2 + r, y1 = cy + h / 2 - r;
+  const cantos = [[x1, y0, -Math.PI / 2], [x1, y1, 0], [x0, y1, Math.PI / 2], [x0, y0, Math.PI]];
+  for (const [ax, ay, a0] of cantos) for (let i = 0; i <= n; i++) { const a = a0 + (i / n) * Math.PI / 2; pts.push(new THREE.Vector2(ax + r * Math.cos(a), ay + r * Math.sin(a))); }
+  return new Classe(pts);
+}
+
+// Corpo da torre: retângulo arredondado extrudido na vertical
+{
+  const bs = 0.035, bt = 0.035;
+  const forma = caminhoRR(THREE.Shape, W - 2 * bs, D - 2 * bs, R - bs);
+  const g = new THREE.ExtrudeGeometry(forma, { depth: H - 2 * bt, bevelEnabled: true, bevelSize: bs, bevelThickness: bt, bevelSegments: 5, curveSegments: 32 });
+  g.rotateX(-Math.PI / 2); g.translate(0, bt, 0);
+  const corpo = new THREE.Mesh(g, M.corpo); corpo.name = 'corpo';
+  torre.add(corpo);
+}
+
+// Grelhas de ventilação no topo e na base (ranhuras radiais ao longo do perímetro)
+function grelha(y, saltar) {
+  const p = caminhoRR(THREE.Path, W - 0.16, D - 0.16, R - 0.08);
+  const pts = p.getSpacedPoints(96);
+  const geo = new THREE.BoxGeometry(0.075, 0.004, 0.011);
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    const sx = (a.x + b.x) / 2, sy = (a.y + b.y) / 2;
+    if (saltar && saltar(sx, sy)) continue;
+    const tx = b.x - a.x, tz = -(b.y - a.y);
+    const nx = -tz, nz = tx;
+    const m = new THREE.Mesh(geo, M.ranhura);
+    m.position.set(sx, y, -sy);
+    m.rotation.y = Math.atan2(-nz, nx);
+    torre.add(m);
+  }
+}
+grelha(H + 0.001);
+grelha(-0.001, (sx, sy) => Math.abs(sx) < 0.24 && sy > 0);
+
+// ---------------------------------------------------------------------------
+// Texturas de texto / ícones
+// ---------------------------------------------------------------------------
+function texturaCanvas(wpx, hpx, desenhar) {
+  const c = document.createElement('canvas'); c.width = wpx; c.height = hpx;
+  const ctx = c.getContext('2d'); desenhar(ctx, wpx, hpx);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+function planoTexto(texto, w, h, { cor = '#4a5058', peso = 600, escala = 0.72, familia = 'Arial, sans-serif' } = {}) {
+  const hp = 128, wp = Math.round(hp * w / h);
+  const t = texturaCanvas(wp, hp, (ctx) => {
+    ctx.fillStyle = cor; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    let s = hp * escala; ctx.font = `${peso} ${s}px ${familia}`;
+    while (ctx.measureText(texto).width > wp * 0.96 && s > 8) { s -= 2; ctx.font = `${peso} ${s}px ${familia}`; }
+    ctx.fillText(texto, wp / 2, hp / 2 + 2);
+  });
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+}
+function planoIcone(desenhar, s) {
+  const t = texturaCanvas(128, 128, (ctx) => { ctx.strokeStyle = '#7d848c'; ctx.fillStyle = '#7d848c'; ctx.lineWidth = 7; ctx.lineCap = 'round'; desenhar(ctx); });
+  return new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+}
+const ICONES = {
+  globo: (c) => { c.beginPath(); c.arc(64, 64, 40, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.ellipse(64, 64, 17, 40, 0, 0, Math.PI * 2); c.stroke();
+                  c.beginPath(); c.moveTo(26, 64); c.lineTo(102, 64); c.stroke(); c.beginPath(); c.moveTo(98, 22); c.lineTo(110, 34); c.lineTo(96, 40); c.stroke(); },
+  telefone: (c) => { c.lineWidth = 14; c.beginPath(); c.moveTo(38, 30); c.quadraticCurveTo(22, 64, 50, 96); c.quadraticCurveTo(72, 112, 98, 96); c.stroke();
+                     c.lineWidth = 20; c.beginPath(); c.moveTo(34, 28); c.lineTo(46, 46); c.stroke(); c.beginPath(); c.moveTo(82, 92); c.lineTo(100, 100); c.stroke(); },
+  wifi: (c) => { for (const r of [18, 38, 58]) { c.beginPath(); c.arc(64, 104, r, -Math.PI * 0.78, -Math.PI * 0.22); c.stroke(); } c.beginPath(); c.arc(64, 104, 6, 0, Math.PI * 2); c.fill(); },
+};
+
+// Colocação de planos nas faces
+function naFrente(m, x, y) { m.position.set(x, y, ZF + 0.003); torre.add(m); return m; }
+function naTras(m, x, y) { m.rotation.y = Math.PI; m.position.set(x, y, ZB - 0.003); torre.add(m); return m; }
+function naBase(m, x, z) { m.rotation.x = Math.PI / 2; m.position.set(x, -0.003, z); torre.add(m); return m; }
+
+// ---------------------------------------------------------------------------
+// Hotspots (proxies clicáveis)
+// ---------------------------------------------------------------------------
+const COR_OK = new THREE.Color(0x00afea), COR_ILU = new THREE.Color(0xffe500);
+document.getElementById('legenda-ilu').hidden = POS_ILUSTRATIVA.size === 0;
+const hotspots = [];   // meshes proxy
+const REG = {};        // id -> { proxy, normal }
+let mostrarHotspots = true;
+function hotspot(id, face, x, y, w, h, z = 0) {
+  const el = ELEMENTOS[id];
+  const e = estadoConf(id);
+  const cor = e === 'acf' || e === 'ilu' ? COR_ILU : COR_OK;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: 0.0, depthWrite: false }));
+  let normal;
+  if (face === 'frente') { m.scale.set(w, h, 0.02); m.position.set(x, y, ZF + 0.012 + z); normal = new THREE.Vector3(0, 0, 1); }
+  else if (face === 'tras') { m.scale.set(w, h, 0.03); m.position.set(x, y, ZB - 0.014 - z); normal = new THREE.Vector3(0, 0, -1); }
+  else { m.scale.set(w, 0.03, h); m.position.set(x, -0.014 - z, y); normal = new THREE.Vector3(0, -1, 0); }
+  m.userData.id = id; m.renderOrder = 10;
+  torre.add(m); hotspots.push(m);
+  REG[id] = { proxy: m, normal };
+}
+
+// ---------------------------------------------------------------------------
+// FRENTE: logótipo DIGI, círculo eco, coluna de LEDs (Internet, Phone, Wi-Fi)
+// ---------------------------------------------------------------------------
+naFrente(planoTexto('DIGI', 0.44, 0.13, { cor: '#002BFF', peso: 900, escala: 0.95 }), 0, 1.74);
+{
+  const aro = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.006, 12, 48), mat(0x9aa1a9));
+  aro.position.set(0, 1.5, ZF + 0.001); torre.add(aro);
+  const disco = new THREE.Mesh(new THREE.CircleGeometry(0.046, 48), mat(0xeceef0));
+  disco.position.set(0, 1.5, ZF + 0.004); torre.add(disco);
+  naFrente(planoTexto('eco', 0.09, 0.035, { cor: '#6b7179', peso: 500 }), 0, 1.425);
+}
+const LEDS = {};  // id -> mesh
+function led(id, y) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.0085, 16, 12), new THREE.MeshStandardMaterial({ color: 0x2a2f35, roughness: 0.3 }));
+  m.position.set(0, y, ZF + 0.004); torre.add(m); LEDS[id] = m; return m;
+}
+led('led-eco', 1.5).position.z = ZF + 0.006;
+led('led-internet', 1.33); naFrente(planoIcone(ICONES.globo, 0.03), 0, 1.30);
+led('led-phone', 1.24);    naFrente(planoIcone(ICONES.telefone, 0.03), 0, 1.21);
+led('led-wifi', 1.15);     naFrente(planoIcone(ICONES.wifi, 0.03), 0, 1.12);
+
+hotspot('eco', 'frente', 0, 1.49, 0.13, 0.13);
+hotspot('led-eco', 'frente', 0, 1.5, 0.035, 0.035, 0.012);
+hotspot('led-internet', 'frente', 0, 1.315, 0.07, 0.07);
+hotspot('led-phone', 'frente', 0, 1.225, 0.07, 0.07);
+hotspot('led-wifi', 'frente', 0, 1.135, 0.07, 0.07);
+
+function definirLeds(acesos) {
+  for (const m of Object.values(LEDS)) {
+    m.material.color.set(acesos ? 0x5be35b : 0x2a2f35);
+    m.material.emissive.set(acesos ? 0x34d134 : 0x000000);
+    m.material.emissiveIntensity = acesos ? 1.4 : 0;
+  }
+}
+definirLeds(true);
+
+// ---------------------------------------------------------------------------
+// TRÁS: painel rebaixado (de cima para baixo) Wi-Fi | WPS, Phone1, Phone2, 10GE, GE1-3, USB, Power, On/Off
+// Vista de trás: a esquerda do observador é +X.
+// ---------------------------------------------------------------------------
+const PW = 0.34, PY0 = 0.32, PY1 = 1.64, PR = 0.15;
+{
+  const pc = (PY0 + PY1) / 2, ph = PY1 - PY0;
+  const aroForma = caminhoRR(THREE.Shape, PW + 0.05, ph + 0.05, PR + 0.025, 0, pc);
+  aroForma.holes.push(caminhoRR(THREE.Path, PW, ph, PR, 0, pc));
+  const gAro = new THREE.ExtrudeGeometry(aroForma, { depth: 0.018, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.004, bevelSegments: 3, curveSegments: 24 });
+  const aro = new THREE.Mesh(gAro, M.aro); aro.rotation.y = Math.PI; aro.position.z = ZB + 0.002; torre.add(aro);
+  const painel = new THREE.Mesh(new THREE.ShapeGeometry(caminhoRR(THREE.Shape, PW, ph, PR, 0, pc), 24), M.painel);
+  painel.rotation.y = Math.PI; painel.position.z = ZB - 0.0015; torre.add(painel);
+}
+const XP = 0.035;    // centro das portas (ligeiramente à esquerda do observador)
+const XR = -0.095;   // coluna dos rótulos (à direita do observador)
+function rotuloTras(txt, y, opt) { naTras(planoTexto(txt, 0.12, 0.032, opt), XR, y).position.z = ZB - 0.003; }
+
+function porta(id, y, w, h, matFrente, matInterior, rotulo, rotOpt) {
+  const g = new THREE.Group();
+  const caixa = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.014), matFrente); caixa.position.z = -0.007; g.add(caixa);
+  if (matInterior) {
+    const furo = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, h * 0.66, 0.004), matInterior); furo.position.set(0, -h * 0.04, -0.0125); g.add(furo);
+    const lingueta = new THREE.Mesh(new THREE.BoxGeometry(w * 0.3, h * 0.14, 0.006), matInterior); lingueta.position.set(0, h * 0.33, -0.0125); g.add(lingueta);
+  }
+  g.position.set(XP, y, ZB - 0.0015); torre.add(g);
+  if (rotulo) rotuloTras(rotulo, y, rotOpt);
+  hotspot(id, 'tras', XP, y, w + 0.03, h + 0.025);
+}
+// Botões Wi-Fi (esq.) e WPS (dir.) vistos de trás
+function botaoTras(id, x, y, r, m, rotulo) {
+  const b = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.012, 24), m); b.rotation.x = Math.PI / 2; b.position.set(x, y, ZB - 0.007); torre.add(b);
+  if (rotulo) naTras(planoTexto(rotulo, 0.07, 0.022), x, y - 0.042);
+  hotspot(id, 'tras', x, y - 0.012, Math.max(0.075, r * 2 + 0.03), 0.09);
+}
+botaoTras('wifi', 0.042, 1.55, 0.016, M.botao, 'Wi-Fi');
+botaoTras('wps', -0.042, 1.55, 0.016, M.botao, 'WPS');
+porta('phone1', 1.40, 0.085, 0.085, M.cinzaPorta, M.bege, 'Phone1');
+porta('phone2', 1.30, 0.085, 0.085, M.cinzaPorta, M.bege, 'Phone2');
+porta('10ge', 1.165, 0.105, 0.11, M.preto, M.furo, '10 GE', { cor: '#101921', peso: 800 });
+porta('ge1', 1.03, 0.1, 0.1, M.cinzaPorta, M.furo, 'GE1');
+porta('ge2', 0.92, 0.1, 0.1, M.cinzaPorta, M.furo, 'GE2');
+porta('ge3', 0.81, 0.1, 0.1, M.cinzaPorta, M.furo, 'GE3');
+porta('usb', 0.64, 0.1, 0.03, M.azulUsb, null, 'USB');
+porta('power', 0.54, 0.07, 0.07, M.preto, null, 'Power');
+{ // furo da tomada Power
+  const f = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.004, 20), M.furo); f.rotation.x = Math.PI / 2; f.position.set(XP, 0.54, ZB - 0.0155); torre.add(f);
+}
+{ // On/Off vermelho
+  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.016, 32), M.vermelho); b.rotation.x = Math.PI / 2; b.position.set(XP, 0.42, ZB - 0.009); torre.add(b);
+  rotuloTras('On/Off', 0.42);
+  hotspot('onoff', 'tras', XP, 0.42, 0.085, 0.085);
+}
+// rótulo "PON" na aresta inferior traseira
+naTras(planoTexto('PON', 0.08, 0.028, { cor: '#6b7179' }), 0, 0.06);
+
+// ---------------------------------------------------------------------------
+// BASE: compartimento junto à aresta traseira (fibra + Reset); etiqueta ao centro
+// Vista de baixo com a frente para cima: +X fica à direita.
+// ---------------------------------------------------------------------------
+const CW = 0.36, CD = 0.27, CZ = ZB + 0.04 + CD / 2;   // compartimento
+{
+  const comp = new THREE.Mesh(new THREE.ShapeGeometry(caminhoRR(THREE.Shape, CW, CD, 0.05), 16), M.compart);
+  comp.rotation.x = Math.PI / 2; comp.position.set(0, -0.0015, CZ); torre.add(comp);
+  const gR = new THREE.BoxGeometry(0.06, 0.003, 0.022);
+  for (const cx of [-0.11, 0, 0.11]) for (const cz of [-0.07, -0.02, 0.03, 0.08]) {
+    if (cx === -0.11 && cz < -0.04) continue; // espaço do Reset
+    if (cx === 0) continue;                   // corredor do conector de fibra
+    const r = new THREE.Mesh(gR, M.ranhura); r.position.set(cx, -0.003, CZ + cz); torre.add(r);
+  }
+  // Reset: furo pequeno junto à aresta traseira (lado segundo o desenho G5 — a confirmar)
+  const furo = new THREE.Mesh(new THREE.CircleGeometry(0.011, 20), M.furo);
+  furo.rotation.x = Math.PI / 2; furo.position.set(-0.11, -0.004, ZB + 0.085); torre.add(furo);
+  naBase(planoTexto('Reset', 0.08, 0.026, { cor: '#80868e' }), -0.11, ZB + 0.06).position.y = -0.004;
+  hotspot('reset', 'base', -0.11, ZB + 0.075, 0.09, 0.07);
+
+  // Fibra: conector SC verde dentro do compartimento, cabo laranja sai pela aresta traseira
+  const sc = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.035, 0.11), M.verde); sc.position.set(0, -0.02, CZ + 0.05); torre.add(sc);
+  const bota = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.017, 0.12, 16), M.verde); bota.rotation.x = Math.PI / 2; bota.position.set(0, -0.02, CZ - 0.065); torre.add(bota);
+  const curva = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, -0.02, CZ - 0.12), new THREE.Vector3(0, -0.02, ZB - 0.05), new THREE.Vector3(0, -0.05, ZB - 0.2), new THREE.Vector3(0.02, -0.3, ZB - 0.35),
+  ]);
+  const cabo = new THREE.Mesh(new THREE.TubeGeometry(curva, 40, 0.006, 8), M.laranja); torre.add(cabo);
+  hotspot('fibra', 'base', 0, CZ - 0.01, 0.09, 0.24, 0.01);
+}
+// Etiqueta (SSID/senha) — valores NÃO transcritos
+{
+  const tex = texturaCanvas(640, 440, (c, w, h) => {
+    c.fillStyle = '#fbfbfb'; c.fillRect(0, 0, w, h);
+    c.strokeStyle = '#c9ccd1'; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);
+    c.fillStyle = '#20252b'; c.font = '800 64px Arial'; c.fillText('ZTE', 28, 78);
+    c.font = '600 26px Arial'; c.fillText('Wi-Fi 7 CERTIFIED', 380, 60);
+    c.font = '500 28px Arial';
+    c.fillText('WIFI(2.4G): ••••••••', 28, 160);
+    c.fillText('WIFI(5G):   ••••••••', 28, 205);
+    c.fillText('Clave:       ••••••••', 28, 250);
+    for (const [qx, lab] of [[380, '2.4G'], [510, '5G']]) {
+      c.fillStyle = '#20252b';
+      for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) if ((i * 7 + j * 3 + i * j) % 3 === 0 || i === 0 || j === 0 || i === 8 || j === 8) c.fillRect(qx + i * 11, 120 + j * 11, 10, 10);
+      c.font = '500 22px Arial'; c.fillText(lab, qx + 30, 240);
+    }
+    c.fillStyle = '#80868e'; c.font = 'italic 22px Arial';
+    c.fillText('(valores reais não transcritos)', 28, 330);
+    c.font = '500 24px Arial'; c.fillStyle = '#20252b'; c.fillText('ZTE CORPORATION', 28, 400);
+  });
+  const et = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.426), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }));
+  naBase(et, 0, 0.115);
+  hotspot('etiqueta', 'base', 0, 0.115, 0.64, 0.44);
+}
+
+// ---------------------------------------------------------------------------
+// Vistas e animação de câmara
+// ---------------------------------------------------------------------------
+const VISTAS = {
+  'tres-quartos': { pos: [2.7, 1.5, 3.6], alvo: [0, 0, 0] },
+  'frente': { pos: [0, 0.15, 4.6], alvo: [0, 0.15, 0] },
+  'tras':   { pos: [0, 0, -4.6], alvo: [0, 0, 0] },
+  'base':   { pos: [0, -3.6, 0.004], alvo: [0, -H / 2, 0] },
+};
+let voo = null;
+function voar(pos, alvo, ms = 750) {
+  voo = { p0: camara.position.clone(), a0: controlos.target.clone(), p1: new THREE.Vector3(...pos), a1: new THREE.Vector3(...alvo), t0: performance.now(), ms };
+}
+function irPara(nome, instantaneo = false) {
+  const v = VISTAS[nome];
+  if (instantaneo) { camara.position.set(...v.pos); controlos.target.set(...v.alvo); controlos.update(); }
+  else voar(v.pos, v.alvo);
+  document.querySelectorAll('#vistas .btn').forEach((b) => b.classList.toggle('ativo', b.dataset.vista === nome));
+}
+function focar(id) {
+  const r = REG[id]; if (!r) return;
+  const p = new THREE.Vector3(); r.proxy.getWorldPosition(p);
+  const n = r.normal.clone();
+  const dist = r.normal.y !== 0 ? 1.9 : 1.6;
+  const cam = p.clone().addScaledVector(n, dist);
+  if (n.y !== 0) cam.z += 0.004; // evita singularidade da câmara a olhar na vertical
+  voar(cam.toArray(), p.toArray());
+  document.querySelectorAll('#vistas .btn').forEach((b) => b.classList.remove('ativo'));
+}
+irPara('tres-quartos', true);
+document.querySelectorAll('#vistas .btn').forEach((b) => b.addEventListener('click', () => irPara(b.dataset.vista)));
+
+// ---------------------------------------------------------------------------
+// Seleção / hover
+// ---------------------------------------------------------------------------
+const raio = new THREE.Raycaster();
+const rato = new THREE.Vector2();
+const dica = document.getElementById('dica');
+let hoverId = null, selId = null;
+const corpoMesh = torre.getObjectByName('corpo');
+
+function escolher(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  rato.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  raio.setFromCamera(rato, camara);
+  const hits = raio.intersectObjects([corpoMesh, ...hotspots], false);
+  for (const h of hits) { if (h.object === corpoMesh) return null; if (h.object.userData.id) return h.object.userData.id; }
+  return null;
+}
+function atualizarOpacidades() {
+  for (const m of hotspots) {
+    const id = m.userData.id;
+    let o = mostrarHotspots ? 0.14 : 0.0;
+    if (id === hoverId) o = 0.3;
+    if (id === selId) o = 0.0;
+    m.material.opacity = o;
+  }
+}
+let baixo = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { baixo = { x: e.clientX, y: e.clientY }; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!baixo) return;
+  const mov = Math.hypot(e.clientX - baixo.x, e.clientY - baixo.y); baixo = null;
+  if (mov > 6) return;
+  const id = escolher(e);
+  if (id) selecionar(id, false);
+});
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const id = escolher(e);
+  if (id !== hoverId) { hoverId = id; atualizarOpacidades(); renderer.domElement.style.cursor = id ? 'pointer' : ''; }
+  if (id) {
+    const r = palco.getBoundingClientRect();
+    dica.textContent = ELEMENTOS[id].nome + sufixoConf(id);
+    dica.style.left = (e.clientX - r.left + 14) + 'px'; dica.style.top = (e.clientY - r.top + 10) + 'px'; dica.style.display = 'block';
+  } else dica.style.display = 'none';
+});
+renderer.domElement.addEventListener('pointerleave', () => { hoverId = null; dica.style.display = 'none'; atualizarOpacidades(); });
+
+document.getElementById('chk-hotspots').addEventListener('change', (e) => { mostrarHotspots = e.target.checked; atualizarOpacidades(); });
+document.getElementById('chk-leds').addEventListener('change', (e) => definirLeds(e.target.checked));
+
+// ---------------------------------------------------------------------------
+// Painéis laterais
+// ---------------------------------------------------------------------------
+const sepBtns = document.querySelectorAll('.separadores button');
+function mostrarSep(nome) {
+  sepBtns.forEach((b) => b.classList.toggle('ativo', b.dataset.sep === nome));
+  for (const n of ['detalhe', 'elementos', 'ficha']) document.getElementById('sep-' + n).hidden = n !== nome;
+}
+sepBtns.forEach((b) => b.addEventListener('click', () => mostrarSep(b.dataset.sep)));
+
+function htmlDetalhe(id) {
+  const el = ELEMENTOS[id], ex = EXTRA[id] || {};
+  const est = estadoConf(id), ac = A_CONFIRMAR[id];
+  let h = `<h2>${esc(el.nome)}</h2>`;
+  h += est === 'ilu'
+    ? `<span class="selo">⚠ Posição ilustrativa — a confirmar com o equipamento real</span>`
+    : `<span class="selo ok">✓ Posição confirmada nas fontes</span>`;
+  if (ac) h += ` <span class="selo">⚠ ${esc(ac.selo)}</span>`;
+  else if (est === 'acf') h += ` <span class="selo">⚠ A confirmar (ver fonte)</span>`;
+  if (MOTIVO_FALSE[id]) h += `<p style="font-size:13px;color:var(--txt2);margin:4px 0">${esc(MOTIVO_FALSE[id])}</p>`;
+  if (id === 'reset') h += `<p style="font-size:13px;color:var(--txt2);margin:4px 0">Face (base) e compartimento confirmados. O lado esquerdo/direito do furo dentro do compartimento vem só do desenho do guia (p. 5, vista de baixo) — usar com cuidado.</p>`;
+  h += `<dl class="meta">
+    <dt>Tipo</dt><dd>${esc(ex.cat || '')}${el.tipo ? ' — ' + esc(el.tipo) : ''}</dd>
+    <dt>Face</dt><dd>${esc(FACE_TXT[el.face] || el.face)}</dd>
+    <dt>Posição</dt><dd>${esc(ex.pos || '')}</dd>
+    <dt>Função</dt><dd>${esc(el.funcao)}</dd>
+  </dl>`;
+  if (Array.isArray(el.estados)) {
+    h += `<h3>Estados do LED</h3>`;
+    h += el.estados.length
+      ? '<table><tr><th>Estado</th><th>Significado</th></tr>' + el.estados.map((s) => `<tr><td>${esc(s.estado ?? s.cor ?? '')}</td><td>${esc(s.significado ?? s.descricao ?? '')}</td></tr>`).join('') + '</table>'
+      : '';
+  }
+  h += notasExtra(id);
+  h += `<div class="fonte"><b>Fonte:</b> ${esc(el.fonte)}<br><button class="btn" type="button" id="btn-focar" style="margin-top:8px">Ver no modelo</button></div>`;
+  return h;
+}
+const contorno = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), new THREE.LineBasicMaterial({ color: 0x002bff, transparent: true }));
+contorno.visible = false; contorno.renderOrder = 11; torre.add(contorno);
+function selecionar(id, voarPara = true) {
+  selId = id; atualizarOpacidades();
+  const px = REG[id].proxy;
+  contorno.position.copy(px.position); contorno.scale.copy(px.scale).multiplyScalar(1.08); contorno.visible = true;
+  contorno.material.color.set(raiz.dataset.tema === 'escuro' ? 0xffe500 : 0x002bff);
+  document.getElementById('sep-detalhe').innerHTML = htmlDetalhe(id);
+  document.getElementById('btn-focar').addEventListener('click', () => focar(id));
+  document.querySelectorAll('.lista-el button').forEach((b) => b.classList.toggle('ativo', b.dataset.id === id));
+  mostrarSep('detalhe');
+  if (voarPara) focar(id);
+}
+
+// Lista de elementos agrupada por face
+{
+  const grupos = [
+    ['Frente (cima → baixo)', ['eco', 'led-eco', 'led-internet', 'led-phone', 'led-wifi']],
+    ['Trás — painel rebaixado (cima → baixo)', ['wifi', 'wps', 'phone1', 'phone2', '10ge', 'ge1', 'ge2', 'ge3', 'usb', 'power', 'onoff']],
+    ['Base', ['fibra', 'reset', 'etiqueta']],
+  ];
+  const usados = new Set(grupos.flatMap((g) => g[1]));
+  const sobra = Object.keys(ELEMENTOS).filter((k) => !usados.has(k));
+  if (sobra.length) grupos.push(['Outros', sobra]);
+  let h = '';
+  for (const [tit, ids] of grupos) {
+    h += `<h3>${esc(tit)}</h3><ul class="lista-el">`;
+    for (const id of ids) {
+      const el = ELEMENTOS[id]; if (!el) continue;
+      h += `<li><button type="button" data-id="${esc(id)}"><span class="p" style="background:${COR_LISTA[estadoConf(id)]}"></span>${esc(el.nome)} <small>${esc((EXTRA[id] || {}).cat || '')}${esc(sufixoConf(id))}</small></button></li>`;
+    }
+    h += '</ul>';
+  }
+  h += `<p style="font-size:12px;color:var(--txt2);margin-top:14px">Botão Eco e LED Eco partilham o mesmo círculo na frente (interpretação). Clicar no ponto central seleciona o LED; no anel, o botão.</p>`;
+  const cont = document.getElementById('sep-elementos');
+  cont.innerHTML = h;
+  cont.querySelectorAll('button[data-id]').forEach((b) => b.addEventListener('click', () => selecionar(b.dataset.id)));
+}
+
+// Ficha de características (só dados de fontes-f8748.md / f8748.json)
+{
+  const w = DADOS.acesso_webui;
+  document.getElementById('sep-ficha').innerHTML = `
+  <h2>${esc(DADOS.modelo)}</h2>
+  <p style="color:var(--txt2);margin-top:0">Designação na formação Digi: <b>ONT+Router ZTE F8748 10Gb</b> · na Digi: PRO-DIGI ZTE F8748</p>
+  <h3>Especificação oficial ZTE</h3>
+  <table>
+    <tr><th>Tipo</th><td>ONT XGS-PON, Wi-Fi 7 BE7200</td></tr>
+    <tr><th>Wi-Fi</th><td>Dual-band 4x4, 160 MHz @ 5 GHz</td></tr>
+    <tr><th>Portas LAN</th><td>1x 10GE + 3x GE (RJ-45)</td></tr>
+    <tr><th>Telefone</th><td>1x FXS RJ-11 <small>(o equipamento mostra Phone1 e Phone2 — ver Phone2)</small></td></tr>
+    <tr><th>USB</th><td>1x USB 2.0</td></tr>
+    <tr><th>Botões</th><td>Wi-Fi, WPS, Reset, Power On/Off, Eco</td></tr>
+    <tr><th>LEDs</th><td>Internet, Wi-Fi, Phone, Eco</td></tr>
+    <tr><th>Dimensões / peso</th><td class="vazio">Não indicados nas fontes (o modelo 3D é ilustrativo nas proporções)</td></tr>
+  </table>
+  <h3>Acesso de configuração (guia Digi)</h3>
+  <table>
+    <tr><th>Portal web</th><td><code>${esc(w.url)}</code></td></tr>
+    <tr><th>Utilizador</th><td><code>${esc(w.utilizador)}</code></td></tr>
+    <tr><th>Senha</th><td><code>${esc(w.senha)}</code> — alterar na primeira ligação</td></tr>
+  </table>
+  <p style="font-size:13px">Os routers Digi vêm otimizados para ligar sem configurações adicionais.</p>
+  <h3>Instalação (guia Digi)</h3>
+  <ul class="pontos">
+    <li>Embalagem: Router WIFI, Adaptador, Cabo Ethernet.</li>
+    <li>Adaptador → entrada <b>Power</b>; telefone fixo → <b>Phone1</b>; cabo de fibra → entrada de fibra na <b>parte inferior</b> (não olhar para o cabo de fibra).</li>
+    <li>Ligar com <b>On/Off</b> no painel traseiro; aguardar alguns minutos até os indicadores coincidirem com a imagem do guia (4 a verde).</li>
+    <li>Wi-Fi: SSID e senha na <b>parte inferior</b>. WPS: botão atrás 1 s, 120 s para ligar.</li>
+    <li>Ethernet: GE1, GE2 ou GE3.</li>
+    <li>Reset: na parte inferior, ≥ 10 s; reposição de fábrica após ~30 s.</li>
+  </ul>
+  <h3>Serviço 10 Gb (formação Digi)</h3>
+  <p>Porta preta marcada "10 GE" (na formação: "LAN 4"). O cliente precisa de placa de rede 10 Gb + cabo RJ45 mínimo CAT6.</p>
+  <h3>Despiste</h3>
+  ${NOTA_ECO_CAMPO}
+  <ul class="pontos">
+    <li>Após reinício/reset da ONT: aguardar ~3 a 5 min (PON) / ~3 min (LOS) antes de concluir ou escalar (formação).</li>
+    <li>Estados dos LEDs do F8748 (Internet, Wi-Fi, Phone, Eco): <b>não confirmados nas fontes</b>.</li>
+  </ul>
+  <details>
+    <summary>Estados LED genéricos de ONT (formação Digi p. 19) — genérica de ONT, NÃO específica do F8748</summary>
+    <div class="caixa aviso"><b>Não aplicar ao F8748</b>Esta tabela cobre apenas os LEDs POWER, LOS e PON de uma ONT genérica. O F8748 não tem LEDs POWER/LOS/PON visíveis (o "PON" na traseira inferior é rótulo da porta de fibra, não um LED).</div>
+    <table>
+      <tr><th>Luz</th><th>Estado</th><th>Descrição / ação</th></tr>
+      <tr><td>POWER</td><td>Ligada</td><td>O ONT está ligado à corrente elétrica.</td></tr>
+      <tr><td>POWER</td><td>Desligada</td><td>O ONT está desligado; confirmar que o cabo de energia está numa tomada com energia e o botão do equipamento está ligado.</td></tr>
+      <tr><td>LOS</td><td>Ligada</td><td>Acesa a vermelho = falha de comunicação. Se continuar após verificar as ligações, abrir ticket para CST Fibra com todos os despistes e passos realizados.</td></tr>
+      <tr><td>LOS</td><td>Desligada</td><td>Funcionamento normal: a fibra está a transmitir sinal ótico.</td></tr>
+      <tr><td>PON</td><td>Ligada (fixa)</td><td>Deve estar fixa e verde: registo efetuado com sucesso.</td></tr>
+      <tr><td>PON</td><td>Desligada</td><td>Se continuar após verificar as ligações, abrir ticket para CST Fibra com todos os despistes e passos realizados.</td></tr>
+      <tr><td>PON</td><td>Intermitente</td><td>Se continuar após verificar as ligações, abrir ticket para CST Fibra com todos os despistes e passos realizados.</td></tr>
+    </table>
+    <p style="font-size:12px;color:var(--txt2)">Fonte: DIGI_Formacao_Tecnica_Fibra-TV-VOZ_2.0.pdf p. 19 (transcrição em leds-f8748-transcricao.md).</p>
+  </details>
+  <h3>Discrepâncias registadas</h3>
+  <ul class="pontos">
+    <li><b>Phone2</b>: existe no equipamento, mas a especificação ZTE indica 1x FXS e o guia só usa Phone1.</li>
+    <li><b>10GE vs "LAN 4"</b>: rótulo impresso "10GE"; fica acima de GE1–GE3.</li>
+    <li><b>Reset</b>: lado esq./dir. dentro do compartimento só pelo desenho do guia (vista de baixo).</li>
+  </ul>
+  <h3>Apoio ao cliente Digi (guia)</h3>
+  <p>923 30 90 30 (gratuito na rede DIGI) · apoio.cliente@digi.pt · chat em www.digi.pt/apoio-ao-cliente</p>
+  <p class="fonte">Fontes: guia rápido PRO-DIGI ZTE F8748 (digi.pt, jan. 2026); especificação ZTE ZXHN F8748; manual de formação DIGI Fibra-TV-Voz 2.0; achado de campo. Ver f8748.json, fontes-f8748.md e posicoes-f8748.md.</p>`;
+}
+
+// Tema: alternar
+document.getElementById('btn-tema').addEventListener('click', () => {
+  raiz.dataset.tema = raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro';
+  localStorage.setItem('f8748-tema', raiz.dataset.tema);
+  cena.background.set(corFundo());
+  contorno.material.color.set(raiz.dataset.tema === 'escuro' ? 0xffe500 : 0x002bff);
+});
+
+// ---------------------------------------------------------------------------
+// Ciclo de render
+// ---------------------------------------------------------------------------
+function redimensionar() {
+  const w = palco.clientWidth, h = palco.clientHeight;
+  renderer.setSize(w, h, false); camara.aspect = w / Math.max(h, 1); camara.updateProjectionMatrix();
+}
+new ResizeObserver(redimensionar).observe(palco);
+redimensionar();
+atualizarOpacidades();
+
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+renderer.setAnimationLoop((t) => {
+  if (voo) {
+    const k = Math.min(1, (performance.now() - voo.t0) / voo.ms), e = ease(k);
+    camara.position.lerpVectors(voo.p0, voo.p1, e);
+    controlos.target.lerpVectors(voo.a0, voo.a1, e);
+    if (k >= 1) voo = null;
+  }
+  if (contorno.visible) contorno.material.opacity = 0.65 + 0.35 * Math.sin(t / 220);
+  controlos.update();
+  renderer.render(cena, camara);
+});
+window.__f8748 = { DADOS, ELEMENTOS, selecionar, irPara };
+</script>
+</body>
+</html>
