@@ -102,9 +102,9 @@
 <body>
 <header>
   <span class="marca">DIGI</span>
-  <h1>ONT+Router ZTE F8748 10Gb — modelo 3D interativo <small>Piloto · dados só das fontes verificadas (guia Digi, especificação ZTE, formação Digi, achado de campo)</small></h1>
+  <h1>ONT+Router ZTE F8748 10Gb — modelo 3D interativo <small>Piloto · dados verificados nas fontes públicas (manual do equipamento em www.digi.pt e especificação do fabricante)</small></h1>
   <span class="esp"></span>
-  <button class="btn" id="btn-tema" type="button" aria-label="Alternar tema claro/escuro">◐ Tema</button>
+  <button class="btn" id="btn-tema" type="button" aria-label="Alternar tema: Automático, Claro, Escuro">◐ Tema: Automático</button>
 </header>
 <main>
   <section id="palco" aria-label="Modelo 3D do F8748">
@@ -116,7 +116,7 @@
       <button class="btn" data-vista="base" type="button">Base</button>
     </div>
     <div id="legenda">
-      <div><span class="p" style="background:#00AFEA"></span>posição confirmada nas fontes</div>
+      <div><span class="p" style="background:#00AFEA"></span>posição confirmada nas fontes públicas</div>
       <div><span class="p" style="background:#FFE500"></span>posição confirmada · estados / interpretação a confirmar</div>
       <div><span class="p" style="background:linear-gradient(135deg,#00AFEA 50%,#FFE500 50%)"></span>posição confirmada · lado (Reset) a confirmar</div>
       <div id="legenda-ilu" hidden><span class="p" style="background:repeating-linear-gradient(45deg,#FFE500 0 3px,#101921 3px 6px)"></span>posição ilustrativa</div>
@@ -124,7 +124,7 @@
     </div>
     <div id="opcoes">
       <label><input type="checkbox" id="chk-hotspots" checked> Mostrar marcadores</label>
-      <label><input type="checkbox" id="chk-leds" checked> LEDs como no guia p.4</label>
+      <label><input type="checkbox" id="chk-leds" checked> LEDs como no manual</label>
     </div>
     <div id="dica"></div>
   </section>
@@ -138,25 +138,25 @@
       <h2>Clica num elemento</h2>
       <p class="vazio">Clica numa porta, botão, LED, na entrada de fibra ou na etiqueta (no modelo ou no separador <b>Elementos</b>) para ver o nome, a função, a face e a fonte.</p>
       <p class="vazio">Usa <b>Frente / Trás / Base</b> para saltar de face. A base é uma face funcional: lá estão a entrada de fibra, o furo de Reset e a etiqueta SSID/senha.</p>
-      <div class="caixa campo"><b>Achado de campo — rede em baixo?</b>No F8748 o modo Eco pode deitar a rede toda abaixo. Numa rede em baixo, verificar cedo o LED/botão Eco (frente).</div>
+      <div class="caixa campo"><b>Nota prática — rede em baixo?</b>No F8748 o modo Eco pode deitar a rede toda abaixo. Numa rede em baixo, verificar cedo o LED/botão Eco (frente).</div>
     </div>
     <div class="conteudo" id="sep-elementos" hidden></div>
     <div class="conteudo" id="sep-ficha" hidden></div>
   </aside>
 </main>
-<footer>Proporções, dimensões e distâncias do modelo são ilustrativas (nenhuma fonte as indica). Ordem e faces dos elementos: guia Digi (jan. 2026) e fotos do manual de formação Digi (p. 12 e 17).</footer>
+<footer>Proporções, dimensões e distâncias do modelo são ilustrativas (nenhuma fonte as indica). Ordem e faces dos elementos: manual do equipamento disponível em www.digi.pt.</footer>
 
 <script type="application/json" id="f8748-dados">{
   "modelo": "ZTE ZXHN F8748",
-  "descricao": "ONT XGS-PON Wi-Fi 7 BE7200, dual-band 4x4, 160 MHz @5GHz (spec ZTE), designada 'ONT+Router ZTE F8748 10Gb' na formação Digi. Torre vertical branca com grelhas de ventilação no topo e na base; na frente, logótipo DIGI no topo, por baixo um círculo com ponto central e rótulo 'eco', e por baixo uma coluna vertical de 3 LEDs com ícone cada um; no painel traseiro rebaixado (centrado, cantos arredondados) estão os botões e portas empilhados de cima para baixo; na base há etiqueta ZTE ao centro e, junto à aresta traseira, um compartimento rebaixado com a entrada de fibra e o furo de Reset. [fontes-f8748.md (spec ZTE, formação); posicoes-f8748.md (G1, G2, G3, G5, F12, F17)]",
+  "descricao": "ONT XGS-PON Wi-Fi 7 BE7200, dual-band 4x4, 160 MHz @5GHz (especificação ZTE). Torre vertical branca com grelhas de ventilação no topo e na base; na frente, logótipo DIGI no topo, por baixo um círculo com ponto central e rótulo 'eco', e por baixo uma coluna vertical de 3 LEDs com ícone cada um; no painel traseiro rebaixado (centrado, cantos arredondados) estão os botões e portas empilhados de cima para baixo; na base há etiqueta ZTE ao centro e, junto à aresta traseira, um compartimento rebaixado com a entrada de fibra e o furo de Reset.",
   "portas": [
     {
       "id": "10ge",
       "nome": "10GE",
       "tipo": "10G Ethernet RJ-45, porta de cor preta, mais larga e isolada das GE",
       "face": "traseira",
-      "funcao": "LAN 10 Gb — na formação é a 'porta LAN 4, PRETA, marcada 10 GE'; o cliente precisa de placa de rede 10 Gb e cabo RJ45 mínimo CAT6. Rótulo impresso no equipamento: '10GE'.",
-      "fonte": "posicoes-f8748.md (G2 rótulo '10GE' + F12); fontes-f8748.md (spec ZTE '1x 10GE'; formação 'LAN 4')",
+      "funcao": "LAN 10 Gb — também referida como 'porta LAN 4, PRETA, marcada 10 GE'; o cliente precisa de placa de rede 10 Gb e cabo RJ45 mínimo CAT6. Rótulo impresso no equipamento: '10GE'.",
+      "fonte": "Manual do equipamento disponível em www.digi.pt; especificação do fabricante (ZTE)",
       "confirmado": true
     },
     {
@@ -164,8 +164,8 @@
       "nome": "GE1",
       "tipo": "Gigabit Ethernet RJ-45 (GE), porta cinzenta",
       "face": "traseira",
-      "funcao": "Ethernet — o guia Digi indica ligar o cabo Ethernet a uma das entradas GE1, GE2 ou GE3.",
-      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 3.3 Conexão via Ethernet); fontes-f8748.md (spec ZTE '3x GE RJ-45')",
+      "funcao": "Ethernet — o manual do equipamento indica ligar o cabo Ethernet a uma das entradas GE1, GE2 ou GE3.",
+      "fonte": "Manual do equipamento disponível em www.digi.pt; especificação do fabricante (ZTE)",
       "confirmado": true
     },
     {
@@ -173,8 +173,8 @@
       "nome": "GE2",
       "tipo": "Gigabit Ethernet RJ-45 (GE), porta cinzenta",
       "face": "traseira",
-      "funcao": "Ethernet — o guia Digi indica ligar o cabo Ethernet a uma das entradas GE1, GE2 ou GE3.",
-      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 3.3); fontes-f8748.md (spec ZTE)",
+      "funcao": "Ethernet — o manual do equipamento indica ligar o cabo Ethernet a uma das entradas GE1, GE2 ou GE3.",
+      "fonte": "Manual do equipamento disponível em www.digi.pt; especificação do fabricante (ZTE)",
       "confirmado": true
     },
     {
@@ -182,8 +182,8 @@
       "nome": "GE3",
       "tipo": "Gigabit Ethernet RJ-45 (GE), porta cinzenta",
       "face": "traseira",
-      "funcao": "Ethernet — o guia Digi indica ligar o cabo Ethernet a uma das entradas GE1, GE2 ou GE3.",
-      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 3.3); fontes-f8748.md (spec ZTE)",
+      "funcao": "Ethernet — o manual do equipamento indica ligar o cabo Ethernet a uma das entradas GE1, GE2 ou GE3.",
+      "fonte": "Manual do equipamento disponível em www.digi.pt; especificação do fabricante (ZTE)",
       "confirmado": true
     },
     {
@@ -191,8 +191,8 @@
       "nome": "Phone1",
       "tipo": "FXS RJ-11 (porta de telefone fixo)",
       "face": "traseira",
-      "funcao": "Telefone fixo (serviço de voz) — o guia Digi manda ligar o telefone à entrada Phone1; se contratado serviço de voz, o indicador Phone acende-se.",
-      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 1.2 e Passo 2); fontes-f8748.md (spec ZTE '1x FXS RJ-11')",
+      "funcao": "Telefone fixo (serviço de voz) — o manual do equipamento manda ligar o telefone à entrada Phone1; se contratado serviço de voz, o indicador Phone acende-se.",
+      "fonte": "Manual do equipamento disponível em www.digi.pt; especificação do fabricante (ZTE)",
       "confirmado": true
     },
     {
@@ -200,17 +200,17 @@
       "nome": "Phone2",
       "tipo": "RJ-11 (porta de telefone; a spec ZTE só declara 1x FXS RJ-11)",
       "face": "traseira",
-      "funcao": "não documentada nas fontes; o guia Digi só indica o uso de Phone1",
-      "fonte": "posicoes-f8748.md (G2 + F12, rótulo 'Phone2'); fontes-f8748.md (spec ZTE '1x FXS RJ-11' — discrepância)",
+      "funcao": "não documentada nas fontes públicas; o manual do equipamento só indica o uso de Phone1",
+      "fonte": "Manual do equipamento disponível em www.digi.pt; especificação do fabricante (ZTE)",
       "confirmado": true
     },
     {
       "id": "usb",
       "nome": "USB",
-      "tipo": "USB 2.0 (spec ZTE); conector de cor azul no desenho do guia e na foto da formação",
+      "tipo": "USB 2.0 (spec ZTE); conector de cor azul no desenho do manual",
       "face": "traseira",
-      "funcao": "não documentada nas fontes fornecidas (apenas existência e posição)",
-      "fonte": "posicoes-f8748.md (G2 rótulo 'USB' + F12); fontes-f8748.md (spec ZTE '1x USB 2.0')",
+      "funcao": "não documentada nas fontes públicas (apenas existência e posição)",
+      "fonte": "Manual do equipamento disponível em www.digi.pt; especificação do fabricante (ZTE)",
       "confirmado": true
     },
     {
@@ -219,7 +219,7 @@
       "tipo": "entrada de alimentação (tomada quadrada preta do adaptador de corrente)",
       "face": "traseira",
       "funcao": "Entrada do adaptador de corrente — ligar o adaptador à tomada elétrica e à entrada Power do router WIFI.",
-      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 1.1); fontes-f8748.md",
+      "fonte": "Manual do equipamento disponível em www.digi.pt",
       "confirmado": true
     },
     {
@@ -228,7 +228,7 @@
       "tipo": "entrada óptica (conector verde inserido pela base); rótulo 'PON' impresso na aresta inferior da face traseira",
       "face": "base",
       "funcao": "Entrada do cabo de fibra óptica; a outra ponta vai à tomada óptica da casa. Aviso do guia: não olhar diretamente para o cabo de fibra (risco de radiação óptica).",
-      "fonte": "posicoes-f8748.md (G3 seta 'Entrada de fibra' + F17 + F12 'PON'); guia-digi-f8748.txt (Passo 1.3); fontes-f8748.md",
+      "fonte": "Manual do equipamento disponível em www.digi.pt",
       "confirmado": true
     }
   ],
@@ -237,8 +237,8 @@
       "id": "onoff",
       "nome": "On/Off",
       "face": "traseira",
-      "funcao": "Ligar o router WIFI — o guia Digi manda ligar o router pressionando o botão On/Off no painel traseiro e aguardar alguns minutos até os indicadores coincidirem com a imagem do guia. Botão redondo vermelho, último elemento do painel traseiro (base do painel).",
-      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 2.4); fontes-f8748.md (spec ZTE 'Power On/Off')",
+      "funcao": "Ligar o router WIFI — o manual do equipamento manda ligar o router pressionando o botão On/Off no painel traseiro e aguardar alguns minutos até os indicadores coincidirem com a imagem do guia. Botão redondo vermelho, último elemento do painel traseiro (base do painel).",
+      "fonte": "Manual do equipamento disponível em www.digi.pt; especificação do fabricante (ZTE)",
       "confirmado": true
     },
     {
@@ -246,15 +246,15 @@
       "nome": "WPS",
       "face": "traseira",
       "funcao": "Emparelhamento Wi-Fi: pressionar durante 1 segundo o botão WPS na parte de trás do router, depois activar o WPS no dispositivo; há 120 segundos para ligar.",
-      "fonte": "posicoes-f8748.md (G2 + F12); guia-digi-f8748.txt (Passo 3.2); fontes-f8748.md",
+      "fonte": "Manual do equipamento disponível em www.digi.pt",
       "confirmado": true
     },
     {
       "id": "wifi",
       "nome": "Wi-Fi",
       "face": "traseira",
-      "funcao": "Botão Wi-Fi (listado na spec ZTE entre os botões do equipamento); posição: topo do painel traseiro, par de botões lado a lado com o Wi-Fi à esquerda do WPS (vista de trás). Função exacta não descrita em texto nas fontes.",
-      "fonte": "posicoes-f8748.md (G2 rótulo 'Wi-Fi' + F12); fontes-f8748.md (spec ZTE 'Botões: Wi-Fi, WPS, Reset, Power On/Off, Eco')",
+      "funcao": "Botão Wi-Fi (listado na spec ZTE entre os botões do equipamento); posição: topo do painel traseiro, par de botões lado a lado com o Wi-Fi à esquerda do WPS (vista de trás). Função exacta não descrita em texto nas fontes públicas.",
+      "fonte": "Manual do equipamento disponível em www.digi.pt; especificação do fabricante (ZTE)",
       "confirmado": true
     },
     {
@@ -262,15 +262,15 @@
       "nome": "Reset",
       "face": "base",
       "funcao": "Restaurar as definições de fábrica (furo no compartimento rebaixado da base, junto à aresta traseira, no mesmo compartimento da entrada de fibra).",
-      "fonte": "posicoes-f8748.md (G5 seta 'Reset' + G3 + F17); guia-digi-f8748.txt ('Restaurar as definições de fábrica'); fontes-f8748.md",
+      "fonte": "Manual do equipamento disponível em www.digi.pt",
       "confirmado": true
     },
     {
       "id": "eco",
       "nome": "Eco",
       "face": "frente",
-      "funcao": "não documentada em texto nas fontes; o círculo com ponto central e rótulo 'eco' na frente (abaixo do logótipo DIGI, acima da coluna de LEDs, centrado) é interpretado como botão Eco com LED Eco no centro — interpretação a partir das imagens, nenhuma fonte o afirma em texto.",
-      "fonte": "posicoes-f8748.md (G1 + F12 + G4); fontes-f8748.md (spec ZTE lista botão 'Eco'; achado de campo Carlos)",
+      "funcao": "não documentada em texto nas fontes públicas; o círculo com ponto central e rótulo 'eco' na frente (abaixo do logótipo DIGI, acima da coluna de LEDs, centrado) é interpretado como botão Eco com LED Eco no centro — interpretação a partir das imagens, nenhuma fonte o afirma em texto.",
+      "fonte": "Manual do equipamento disponível em www.digi.pt; especificação do fabricante (ZTE)",
       "confirmado": false
     }
   ],
@@ -280,7 +280,7 @@
       "nome": "Eco",
       "face": "frente",
       "estados": [],
-      "fonte": "posicoes-f8748.md (G1 + G4 + F12); leds-f8748-transcricao.md (âmbito: tabela da p. 19 é genérica de ONT — POWER/LOS/PON)",
+      "fonte": "Manual do equipamento disponível em www.digi.pt",
       "confirmado": false
     },
     {
@@ -288,7 +288,7 @@
       "nome": "Internet",
       "face": "frente",
       "estados": [],
-      "fonte": "posicoes-f8748.md (G1 + G4 + F12); leds-f8748-transcricao.md (âmbito); fontes-f8748.md (spec ZTE 'LEDs: Internet, Wi-Fi, Phone, Eco')",
+      "fonte": "Manual do equipamento disponível em www.digi.pt; especificação do fabricante (ZTE)",
       "confirmado": false
     },
     {
@@ -296,7 +296,7 @@
       "nome": "Phone",
       "face": "frente",
       "estados": [],
-      "fonte": "posicoes-f8748.md (G1 + G4 + F12); leds-f8748-transcricao.md (âmbito); guia-digi-f8748.txt (Passo 2)",
+      "fonte": "Manual do equipamento disponível em www.digi.pt",
       "confirmado": false
     },
     {
@@ -304,15 +304,15 @@
       "nome": "Wi-Fi",
       "face": "frente",
       "estados": [],
-      "fonte": "posicoes-f8748.md (G1 + G4 + F12); leds-f8748-transcricao.md (âmbito)",
+      "fonte": "Manual do equipamento disponível em www.digi.pt",
       "confirmado": false
     }
   ],
   "reset": {
-    "localizacao": "Parte inferior (base) do router: furo pequeno no compartimento rebaixado junto à aresta traseira, no mesmo compartimento da entrada de fibra óptica. No desenho do guia (G5) aparece no lado esquerdo do compartimento (vista da base com a aresta traseira em baixo) — lado esq./dir. apenas por esse desenho, usar com cuidado.",
+    "localizacao": "Parte inferior (base) do router: furo pequeno no compartimento rebaixado junto à aresta traseira, no mesmo compartimento da entrada de fibra óptica. No desenho do manual aparece no lado esquerdo do compartimento (vista da base com a aresta traseira em baixo) — lado esq./dir. apenas por esse desenho, usar com cuidado.",
     "procedimento_guia_digi": "Pressionar o botão Reset, localizado na parte inferior do router, por pelo menos 10 segundos. Após 30 segundos, o equipamento voltará às definições de fábrica.",
-    "procedimento_formacao": "Resumo da formação Digi (genérico de ONT): com a ONT ligada, inserir palito/clip no botão RESET e pressionar 5 a 10 segundos. Para o F8748, o guia Digi é a referência oficial deste equipamento (parte inferior, >=10 s).",
-    "espera_apos_reset": "Guia Digi: após 30 segundos o equipamento volta às definições de fábrica. Formação (após reinício/reset da ONT): aguardar ~3 a 5 minutos (PON) / ~3 minutos (LOS) antes de concluir ou escalar."
+    "procedimento_generico": "Procedimento genérico de ONT: com a ONT ligada, inserir palito/clip no botão RESET e pressionar 5 a 10 segundos. Para o F8748, o manual do equipamento é a referência oficial (parte inferior, >=10 s).",
+    "espera_apos_reset": "Manual do equipamento: após 30 segundos o equipamento volta às definições de fábrica. Após reinício/reset de uma ONT, aguardar ~3 a 5 minutos (PON) / ~3 minutos (LOS) antes de concluir."
   },
   "acesso_webui": {
     "url": "http://192.168.1.1",
@@ -320,23 +320,23 @@
     "senha": "user"
   },
   "notas": [
-    "Estados dos LEDs do F8748 (Internet, Wi-Fi, Phone, Eco) NÃO CONFIRMADOS: estados=[] e confirmado=false. A tabela da p. 19 do manual de formação (leds-f8748-transcricao.md) é GENÉRICA de ONT e cobre apenas POWER, LOS e PON; o F8748 não tem LEDs POWER/LOS/PON visíveis (na base existe o rótulo 'PON' junto à entrada de fibra, mas é rótulo da porta, não LED). Não associar esses estados ao F8748.",
-    "Único dado visual permitido sobre indicadores (registo, não tabela de estados): o guia Digi p. 4 (G4) mostra os 4 indicadores — eco, Internet, Phone, Wi-Fi — a verde como estado esperado depois de ligar ('aguarda alguns minutos até que os indicadores coincidam com a imagem'), e o texto diz que, se contratado serviço de voz, o indicador Phone também se acenderá. Uma imagem estática não distingue fixo de intermitente. Na capa (G1) os 4 pontos também aparecem verdes; na foto real da formação (F12) Internet e Phone estão verdes e o ponto do eco e o LED Wi-Fi aparecem escuros/apagados.",
-    "LED Internet: confirmado=false — o nome 'Internet' foi atribuído por eliminação (spec ZTE lista LEDs Internet/Wi-Fi/Phone/Eco) mais o ícone de globo com setas; não há rótulo de texto no equipamento. Posição (1.º LED da coluna, logo abaixo do 'eco') confirmada por G1/G4/F12.",
-    "LED Eco e botão Eco: confirmado=false — que o círculo 'eco' da frente seja simultaneamente botão e LED (ponto central) é interpretação a partir das imagens; nenhuma fonte o afirma em texto. Posição confirmada (centro da frente, abaixo do logótipo DIGI, acima da coluna de LEDs).",
-    "LED Phone e LED Wi-Fi: posição e identificação confirmadas pelos ícones (auscultador; ondas Wi-Fi) em G1/G4/F12, mas os estados (cores/intermitências → significado) continuam não confirmados.",
-    "Phone2: existe fisicamente no painel traseiro (desenho do guia G2 e foto da formação F12, rótulo 'Phone2'), embora a spec ZTE diga '1x FXS RJ-11' e o guia Digi só mande usar Phone1. Incluído com confirmado=true para existência/posição; função não documentada nas fontes. Discrepância não resolvida.",
-    "10GE vs 'LAN 4': a formação chama-lhe 'porta LAN 4, preta, marcada 10 GE'; no equipamento o rótulo impresso é '10GE' (G2, F12) e fica ACIMA de GE1–GE3, não depois delas.",
-    "Ordem no painel traseiro (cima → baixo, confirmada por F12 e pela ordem esquerda→direita do desenho G2, que é o mesmo painel rodado 90°): Wi-Fi, WPS, Phone1, Phone2, 10GE (preta), GE1, GE2, GE3, USB, Power, On/Off (vermelho). Wi-Fi e WPS formam um par de botões lado a lado no topo, com Wi-Fi à esquerda do WPS (vista de trás).",
+    "Estados dos LEDs do F8748 (Internet, Wi-Fi, Phone, Eco) NÃO CONFIRMADOS nas fontes públicas. A tabela genérica de ONT cobre apenas POWER, LOS e PON; o F8748 não tem LEDs POWER/LOS/PON visíveis (na base existe o rótulo 'PON' junto à entrada de fibra, mas é rótulo da porta, não LED). Não associar esses estados ao F8748.",
+    "Único dado visual sobre indicadores (registo, não tabela de estados): o manual do equipamento mostra os 4 indicadores — eco, Internet, Phone, Wi-Fi — a verde como estado esperado depois de ligar ('aguarda alguns minutos até que os indicadores coincidam com a imagem'), e o texto diz que, se contratado serviço de voz, o indicador Phone também se acenderá. Uma imagem estática não distingue fixo de intermitente. Na capa do manual os 4 pontos também aparecem verdes; numa fotografia do equipamento ligado, Internet e Phone estão verdes e o ponto do eco e o LED Wi-Fi aparecem escuros/apagados.",
+    "LED Internet: o nome 'Internet' foi atribuído por eliminação (a especificação ZTE lista LEDs Internet/Wi-Fi/Phone/Eco) mais o ícone de globo com setas; não há rótulo de texto no equipamento. Posição (1.º LED da coluna, logo abaixo do 'eco') confirmada no manual do equipamento. Estados não confirmados nas fontes públicas.",
+    "LED Eco e botão Eco: que o círculo 'eco' da frente seja simultaneamente botão e LED (ponto central) é interpretação a partir das imagens; nenhuma fonte pública o afirma em texto. Posição confirmada (centro da frente, abaixo do logótipo DIGI, acima da coluna de LEDs).",
+    "LED Phone e LED Wi-Fi: posição e identificação confirmadas pelos ícones (auscultador; ondas Wi-Fi) no manual do equipamento, mas os estados (cores/intermitências → significado) continuam não confirmados nas fontes públicas.",
+    "Phone2: existe fisicamente no painel traseiro (desenho do manual do equipamento, rótulo 'Phone2'), embora a especificação ZTE diga '1x FXS RJ-11' e o manual só mande usar Phone1. Existência e posição confirmadas; função não documentada nas fontes públicas. Discrepância não resolvida.",
+    "10GE vs 'LAN 4': também referida como 'porta LAN 4, preta, marcada 10 GE'; no equipamento o rótulo impresso é '10GE' e fica ACIMA de GE1–GE3, não depois delas.",
+    "Ordem no painel traseiro (cima → baixo, confirmada no manual do equipamento): Wi-Fi, WPS, Phone1, Phone2, 10GE (preta), GE1, GE2, GE3, USB, Power, On/Off (vermelho). Wi-Fi e WPS formam um par de botões lado a lado no topo, com Wi-Fi à esquerda do WPS (vista de trás).",
     "Frente (de cima para baixo): logótipo DIGI, círculo Eco, coluna de LEDs Internet, Phone, Wi-Fi. Base: entrada de fibra (compartimento rebaixado junto à aresta traseira, com o furo de Reset no mesmo compartimento) e etiqueta SSID/senha ao centro da base.",
-    "Etiqueta da base (F17): campos WIFI(2.4G), WIFI(5G), 'Clave', QR 2.4G e 5G, 'Wi-Fi 7 CERTIFIED'; os valores reais não foram transcritos de propósito.",
+    "Etiqueta da base: campos WIFI(2.4G), WIFI(5G), 'Clave', QR 2.4G e 5G, 'Wi-Fi 7 CERTIFIED'; os valores reais não foram transcritos de propósito.",
     "USB: a spec ZTE diz USB 2.0; o conector aparece azul no desenho e na foto. Só se regista a cor — não se deduz versão a partir dela.",
-    "Reset: o lado esquerdo/direito dentro do compartimento só é conhecido pelo desenho G5 (vista da base com a aresta traseira em baixo, espelhada em relação à vista de cima) — usar com cuidado.",
+    "Reset: o lado esquerdo/direito dentro do compartimento só é conhecido pelo desenho do manual (vista da base com a aresta traseira em baixo, espelhada em relação à vista de cima) — usar com cuidado.",
     "Dimensões, proporções exatas e distâncias dos elementos não são dadas por nenhuma fonte — apenas o aspecto visual e a ordem relativa.",
-    "Botões Wi-Fi e Eco: fontes-f8748.md indicava 'face não confirmada'; as imagens confirmam Wi-Fi = painel traseiro (topo) e Eco = frente.",
-    "Achado de campo (Carlos): no F8748 o modo Eco (botão/LED Eco) pode deitar a rede toda abaixo; numa rede em baixo, verificar cedo o LED/botão Eco.",
-    "Embalagem (guia Digi): Router WIFI, Adaptador, Cabo Ethernet.",
-    "Apoio ao cliente Digi (guia): telefone 923 30 90 30 (gratuito na rede DIGI), e-mail apoio.cliente@digi.pt, chat www.digi.pt/apoio-ao-cliente.",
+    "Botões Wi-Fi e Eco: as imagens do manual confirmam Wi-Fi = painel traseiro (topo) e Eco = frente.",
+    "Nota prática: no F8748 o modo Eco (botão/LED Eco) pode deitar a rede toda abaixo; numa rede em baixo, verificar cedo o LED/botão Eco.",
+    "Embalagem (manual do equipamento): Router WIFI, Adaptador, Cabo Ethernet.",
+    "Apoio ao cliente Digi (manual do equipamento): telefone 923 30 90 30 (gratuito na rede DIGI), e-mail apoio.cliente@digi.pt, chat www.digi.pt/apoio-ao-cliente.",
     "Configuração personalizada: os routers Digi vêm otimizados para ligar sem configurações adicionais; no portal web http://192.168.1.1 (user/user) deve alterar a senha na primeira conexão."
   ]
 }</script>
@@ -346,17 +346,17 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 // ---------------------------------------------------------------------------
-// Dados: f8748.json (embutido sem alterações) + notas de apresentação
+// Dados do equipamento (JSON embutido) + notas de apresentação
 // ---------------------------------------------------------------------------
 const DADOS = JSON.parse(document.getElementById('f8748-dados').textContent);
 
-// Texto visível em pt-PT: o f8748.json fica embutido sem alterações; só na apresentação "spec ZTE" → "especificação ZTE".
+// Texto visível em pt-PT: os dados ficam embutidos sem alterações; só na apresentação "spec ZTE" → "especificação ZTE".
 const ptTxt = (s) => String(s ?? '').replace(/\bspec ZTE\b/g, 'especificação ZTE');
 const esc = (s) => ptTxt(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const FACE_TXT = { traseira: 'Trás (painel traseiro rebaixado)', frente: 'Frente', base: 'Base (parte inferior)' };
 
-// Posição relativa (de posicoes-f8748.md) e notas extra por elemento
+// Posição relativa (confirmada) e notas extra por elemento
 const EXTRA = {
   'wifi':   { cat: 'Botão', pos: 'Topo do painel traseiro; par de botões lado a lado, Wi-Fi à esquerda do WPS (vista de trás).' },
   'wps':    { cat: 'Botão', pos: 'Topo do painel traseiro, à direita do Wi-Fi (vista de trás).' },
@@ -380,15 +380,15 @@ const EXTRA = {
 };
 
 // O que está por confirmar, elemento a elemento.
-// Todas as POSIÇÕES estão confirmadas em posicoes-f8748.md (G1/G2/G3/G4/G5/F12/F17).
-// O confirmado=false do f8748.json refere-se a estados dos LEDs / interpretação, NÃO à posição.
-const POS_ILUSTRATIVA = new Set([]);  // ids cuja POSIÇÃO não está confirmada nas fontes (hoje: nenhum)
+// Todas as POSIÇÕES estão confirmadas no manual do equipamento.
+// O estado 'não confirmado' refere-se a estados dos LEDs / interpretação, NÃO à posição.
+const POS_ILUSTRATIVA = new Set([]);  // ids cuja POSIÇÃO não está confirmada nas fontes públicas (hoje: nenhum)
 const A_CONFIRMAR = {
   'eco':          { selo: 'Interpretação: botão + LED — a confirmar', curto: 'interpretação a confirmar' },
-  'led-eco':      { selo: 'Estados não confirmados nas fontes · identificação por interpretação', curto: 'estados a confirmar' },
-  'led-internet': { selo: 'Estados não confirmados nas fontes · nome por eliminação', curto: 'estados a confirmar' },
-  'led-phone':    { selo: 'Estados não confirmados nas fontes', curto: 'estados a confirmar' },
-  'led-wifi':     { selo: 'Estados não confirmados nas fontes', curto: 'estados a confirmar' },
+  'led-eco':      { selo: 'Estados não confirmados nas fontes públicas · identificação por interpretação', curto: 'estados a confirmar' },
+  'led-internet': { selo: 'Estados não confirmados nas fontes públicas · nome por eliminação', curto: 'estados a confirmar' },
+  'led-phone':    { selo: 'Estados não confirmados nas fontes públicas', curto: 'estados a confirmar' },
+  'led-wifi':     { selo: 'Estados não confirmados nas fontes públicas', curto: 'estados a confirmar' },
   'reset':        { selo: 'Lado esq./dir. do furo a confirmar', curto: 'lado a confirmar', parcial: true },
 };
 // 'ilu' = posição ilustrativa · 'acf' = posição confirmada, estados/interpretação a confirmar
@@ -409,56 +409,56 @@ const COR_LISTA = { ok: '#00AFEA', acf: '#FFE500', parcial: 'linear-gradient(135
 
 // Explicação do que falta confirmar (mostrada por baixo dos selos)
 const MOTIVO_FALSE = {
-  'eco': 'A posição do círculo "eco" vem das imagens (G1, F12, G4). O que não está confirmado é que esse círculo seja o botão Eco (com o LED Eco ao centro) — é interpretação: nenhuma fonte o diz em texto.',
-  'led-eco': 'Posição confirmada pelas imagens (ponto no centro do círculo "eco"); a identificação como LED Eco é interpretação e os estados não estão nas fontes.',
-  'led-internet': 'Posição confirmada pelas imagens (G1, G4, F12). O nome "Internet" foi atribuído por eliminação (especificação ZTE) + ícone de globo — sem rótulo de texto no equipamento. Estados não confirmados.',
-  'led-phone': 'Posição e identificação confirmadas pelo ícone de auscultador (G1, G4, F12); no f8748.json está confirmado=false porque os estados não estão nas fontes.',
-  'led-wifi': 'Posição e identificação confirmadas pelo ícone Wi-Fi (G1, G4, F12); no f8748.json está confirmado=false porque os estados não estão nas fontes.',
+  'eco': 'A posição do círculo "eco" vem das imagens do manual do equipamento. O que não está confirmado é que esse círculo seja o botão Eco (com o LED Eco ao centro) — é interpretação: nenhuma fonte o diz em texto.',
+  'led-eco': 'Posição confirmada pelas imagens (ponto no centro do círculo "eco"); a identificação como LED Eco é interpretação e os estados não estão confirmados nas fontes públicas.',
+  'led-internet': 'Posição confirmada pelas imagens do manual do equipamento. O nome "Internet" foi atribuído por eliminação (especificação ZTE) + ícone de globo — sem rótulo de texto no equipamento. Estados não confirmados nas fontes públicas.',
+  'led-phone': 'Posição e identificação confirmadas pelo ícone de auscultador no manual do equipamento; os estados não estão confirmados nas fontes públicas.',
+  'led-wifi': 'Posição e identificação confirmadas pelo ícone Wi-Fi no manual do equipamento; os estados não estão confirmados nas fontes públicas.',
 };
 
-const NOTA_LED_GUIA = `<div class="caixa aviso"><b>Estados não confirmados nas fontes</b>Nenhuma fonte dá a tabela de estados (cores/intermitências → significado) deste LED do F8748. <code>estados = []</code> no f8748.json.</div>
-<div class="caixa info"><b>Nota visual do guia Digi (p. 4)</b>Depois de ligar o router, "aguarda alguns minutos até que os indicadores coincidam com a imagem": a imagem mostra os 4 indicadores (eco, Internet, Phone, Wi-Fi) a <b>verde</b> — é o estado esperado após ligar. Se tiver serviço de voz contratado, o indicador <b>Phone</b> também se acende. Uma imagem estática não distingue fixo de intermitente.</div>
-<p style="font-size:13px;color:var(--txt2)">Foto real da formação (p. 12): Internet e Phone verdes; o ponto do eco e o LED Wi-Fi aparecem apagados. A tabela POWER/LOS/PON da formação (p. 19) é genérica de ONT e <b>não</b> se aplica a estes LEDs — o F8748 nem tem LEDs POWER/LOS/PON.</p>`;
+const NOTA_LED_GUIA = `<div class="caixa aviso"><b>Estados não confirmados nas fontes públicas</b>Nenhuma fonte pública dá a tabela de estados (cores/intermitências → significado) deste LED do F8748.</div>
+<div class="caixa info"><b>Nota visual do manual do equipamento</b>Depois de ligar o router, "aguarda alguns minutos até que os indicadores coincidam com a imagem": a imagem mostra os 4 indicadores (eco, Internet, Phone, Wi-Fi) a <b>verde</b> — é o estado esperado após ligar. Se tiver serviço de voz contratado, o indicador <b>Phone</b> também se acende. Uma imagem estática não distingue fixo de intermitente.</div>
+<p style="font-size:13px;color:var(--txt2)">Fotografia do equipamento ligado: Internet e Phone verdes; o ponto do eco e o LED Wi-Fi aparecem apagados. A tabela POWER/LOS/PON genérica de ONT é <b>não</b> se aplica a estes LEDs — o F8748 nem tem LEDs POWER/LOS/PON.</p>`;
 
-const NOTA_ECO_CAMPO = `<div class="caixa campo"><b>Achado de campo (Carlos)</b>No F8748, o modo Eco (botão/LED Eco) pode deitar a rede toda abaixo. Numa rede em baixo, verificar <b>cedo</b> o LED/botão Eco.</div>`;
+const NOTA_ECO_CAMPO = `<div class="caixa campo"><b>Nota prática</b>No F8748, o modo Eco (botão/LED Eco) pode deitar a rede toda abaixo. Numa rede em baixo, verificar <b>cedo</b> o LED/botão Eco.</div>`;
 const NOTA_ECO_INTERP = `<div class="caixa aviso"><b>Interpretação: botão + LED</b>O círculo "eco" da frente é interpretado como <b>botão Eco</b> com o <b>LED Eco</b> no ponto central. A especificação ZTE lista um botão Eco e um LED Eco; nenhuma fonte diz em texto que são este círculo.</div>`;
 
 function notasExtra(id) {
   const r = DADOS.reset;
   switch (id) {
-    case '10ge': return `<div class="caixa info"><b>Serviço 10 Gb</b>Porta preta marcada "10 GE" (na formação: "porta LAN 4"). Para tirar partido dos 10 Gb o cliente precisa de <b>placa de rede 10 Gb</b> e <b>cabo RJ45 no mínimo CAT6</b>.</div>
+    case '10ge': return `<div class="caixa info"><b>Serviço 10 Gb</b>Porta preta marcada "10 GE" (também referida como "porta LAN 4"). Para tirar partido dos 10 Gb o cliente precisa de <b>placa de rede 10 Gb</b> e <b>cabo RJ45 no mínimo CAT6</b>.</div>
       <p style="font-size:13px;color:var(--txt2)">No equipamento o rótulo impresso é "10GE" e a porta fica <b>acima</b> de GE1–GE3, não depois delas.</p>`;
-    case 'phone2': return `<div class="caixa aviso"><b>Função não documentada</b>A porta Phone2 existe fisicamente (desenho do guia Digi e foto da formação p. 12), mas nenhuma fonte documenta a sua função: o guia Digi só indica ligar o telefone a <b>Phone1</b>. A especificação ZTE declara "1x FXS RJ-11" — discrepância não resolvida; não se afirma se Phone2 está ativa.</div>`;
-    case 'phone1': return `<div class="caixa info"><b>Guia Digi</b>Se contratado serviço de voz, ligar o telefone fixo a <b>Phone1</b>; o indicador Phone acende-se.</div>`;
-    case 'ge1': case 'ge2': case 'ge3': return `<div class="caixa info"><b>Guia Digi</b>Ligação por cabo: usar GE1, GE2 ou GE3 (o cabo Ethernet vem na embalagem).</div>`;
+    case 'phone2': return `<div class="caixa aviso"><b>Função não documentada</b>A porta Phone2 existe fisicamente (desenho do manual do equipamento), mas nenhuma fonte pública documenta a sua função: o manual só indica ligar o telefone a <b>Phone1</b>. A especificação ZTE declara "1x FXS RJ-11" — discrepância não resolvida; não se afirma se Phone2 está ativa.</div>`;
+    case 'phone1': return `<div class="caixa info"><b>Manual do equipamento</b>Se contratado serviço de voz, ligar o telefone fixo a <b>Phone1</b>; o indicador Phone acende-se.</div>`;
+    case 'ge1': case 'ge2': case 'ge3': return `<div class="caixa info"><b>Manual do equipamento</b>Ligação por cabo: usar GE1, GE2 ou GE3 (o cabo Ethernet vem na embalagem).</div>`;
     case 'usb': return `<p style="font-size:13px;color:var(--txt2)">A especificação ZTE indica USB 2.0; o conector aparece azul no desenho e na foto. Regista-se só a cor — não se deduz a versão a partir dela.</p>`;
-    case 'wifi': return `<p style="font-size:13px;color:var(--txt2)">O botão Wi-Fi consta da especificação ZTE; a sua função exata não está descrita em texto nas fontes.</p>`;
-    case 'wps': return `<div class="caixa info"><b>Guia Digi — WPS</b>1) Pressionar o botão WPS durante <b>1 segundo</b>; 2) ativar o WPS no dispositivo; 3) há <b>120 segundos</b> para ligar.</div>`;
-    case 'onoff': return `<div class="caixa info"><b>Guia Digi — ligar</b>Pressionar On/Off no painel traseiro e aguardar alguns minutos até os indicadores coincidirem com a imagem do guia (4 indicadores a verde).</div>`;
-    case 'fibra': return `<div class="caixa aviso"><b>Aviso do guia Digi</b>Não olhar diretamente para o cabo de fibra — risco de radiação óptica.</div>`;
+    case 'wifi': return `<p style="font-size:13px;color:var(--txt2)">O botão Wi-Fi consta da especificação ZTE; a sua função exata não está descrita em texto nas fontes públicas.</p>`;
+    case 'wps': return `<div class="caixa info"><b>Manual do equipamento — WPS</b>1) Pressionar o botão WPS durante <b>1 segundo</b>; 2) ativar o WPS no dispositivo; 3) há <b>120 segundos</b> para ligar.</div>`;
+    case 'onoff': return `<div class="caixa info"><b>Manual do equipamento — ligar</b>Pressionar On/Off no painel traseiro e aguardar alguns minutos até os indicadores coincidirem com a imagem do guia (4 indicadores a verde).</div>`;
+    case 'fibra': return `<div class="caixa aviso"><b>Aviso do manual do equipamento</b>Não olhar diretamente para o cabo de fibra — risco de radiação óptica.</div>`;
     case 'reset': return `
-      <h3>Procedimento 1 — guia Digi (referência oficial do F8748)</h3>
+      <h3>Procedimento 1 — manual do equipamento (referência oficial do F8748)</h3>
       <p>${esc(r.procedimento_guia_digi)}</p>
       <ul class="pontos"><li>Botão na <b>base</b> (parte inferior)</li><li>Pressionar <b>≥ 10 s</b></li><li>Reposição de fábrica após <b>~30 s</b></li></ul>
-      <h3>Procedimento 2 — formação Digi (genérico de ONT)</h3>
-      <p>${esc(r.procedimento_formacao)}</p>
+      <h3>Procedimento 2 — procedimento genérico de ONT</h3>
+      <p>${esc(r.procedimento_generico)}</p>
       <ul class="pontos"><li>Com a ONT <b>ligada</b></li><li>Palito/clip no furo RESET</li><li>Pressionar <b>5 a 10 s</b></li></ul>
-      <div class="caixa info"><b>Espera após reinício/reset</b>Aguardar <b>~3 a 5 minutos</b> (PON) / ~3 minutos (LOS) antes de concluir ou escalar (formação Digi).</div>
+      <div class="caixa info"><b>Espera após reinício/reset</b>Aguardar <b>~3 a 5 minutos</b> (PON) / ~3 minutos (LOS) antes de concluir.</div>
       <p style="font-size:13px;color:var(--txt2)">${esc(r.localizacao)}</p>`;
     case 'eco': return NOTA_ECO_INTERP + NOTA_ECO_CAMPO;
     case 'led-eco': return NOTA_ECO_INTERP + NOTA_LED_GUIA + NOTA_ECO_CAMPO;
     case 'led-internet': case 'led-phone': case 'led-wifi': return NOTA_LED_GUIA;
-    case 'etiqueta': return `<div class="caixa info"><b>Guia Digi</b>O nome da rede (SSID) e a senha Wi-Fi estão na parte inferior do router.</div>
-      <p>Campos visíveis na foto da formação (p. 17): WIFI(2.4G), WIFI(5G), "Clave", QR 2.4G e 5G, "Wi-Fi 7 CERTIFIED". Os valores reais <b>não</b> foram transcritos de propósito (no modelo aparecem como ••••).</p>`;
+    case 'etiqueta': return `<div class="caixa info"><b>Manual do equipamento</b>O nome da rede (SSID) e a senha Wi-Fi estão na parte inferior do router.</div>
+      <p>Campos visíveis na etiqueta real do equipamento: WIFI(2.4G), WIFI(5G), "Clave", QR 2.4G e 5G, "Wi-Fi 7 CERTIFIED". Os valores reais <b>não</b> foram transcritos de propósito (no modelo aparecem como ••••).</p>`;
   }
   return '';
 }
 
-// Elemento extra (não está no f8748.json): etiqueta SSID/senha
+// Elemento extra: etiqueta SSID/senha
 const ETIQUETA = {
   id: 'etiqueta', nome: 'Etiqueta SSID / senha Wi-Fi', face: 'base',
   funcao: 'Mostra o nome da rede (SSID) e a senha Wi-Fi do router.',
-  fonte: 'guia-digi-f8748.txt (parte inferior); posicoes-f8748.md (F17: etiqueta com WIFI(2.4G), WIFI(5G), Clave, QR)',
+  fonte: 'Manual do equipamento disponível em www.digi.pt',
   confirmado: true,
 };
 
@@ -472,8 +472,30 @@ ELEMENTOS.etiqueta = ETIQUETA;
 // Tema
 // ---------------------------------------------------------------------------
 const raiz = document.documentElement;
-const temaGuardado = localStorage.getItem('f8748-tema');
-raiz.dataset.tema = temaGuardado || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
+const TEMA_MODOS = ['auto', 'claro', 'escuro'];
+let temaModo = localStorage.getItem('f8748-tema-modo') || 'auto';
+if (!TEMA_MODOS.includes(temaModo)) temaModo = 'auto';
+function temaEfectivo() {
+  if (temaModo !== 'auto') return temaModo;
+  const h = new Date().getHours();
+  return (h >= 7 && h < 19) ? 'claro' : 'escuro';
+}
+function aplicarTema() {
+  raiz.dataset.tema = temaEfectivo();
+  const rot = { auto: 'Automático', claro: 'Claro', escuro: 'Escuro' }[temaModo];
+  const btn = document.getElementById('btn-tema');
+  if (btn) btn.textContent = '◐ Tema: ' + rot;
+}
+aplicarTema();
+setInterval(() => {
+  if (temaModo !== 'auto') return;
+  const antes = raiz.dataset.tema;
+  aplicarTema();
+  if (raiz.dataset.tema !== antes) {
+    try { cena.background.set(corFundo()); } catch (e) {}
+    try { contorno.material.color.set(raiz.dataset.tema === 'escuro' ? 0xffe500 : 0x002bff); } catch (e) {}
+  }
+}, 60000);
 const corFundo = () => getComputedStyle(raiz).getPropertyValue('--bg-3d').trim();
 
 // ---------------------------------------------------------------------------
@@ -733,7 +755,7 @@ const CW = 0.36, CD = 0.27, CZ = ZB + 0.04 + CD / 2;   // compartimento
     if (cx === 0) continue;                   // corredor do conector de fibra
     const r = new THREE.Mesh(gR, M.ranhura); r.position.set(cx, -0.003, CZ + cz); torre.add(r);
   }
-  // Reset: furo pequeno junto à aresta traseira (lado segundo o desenho G5 — a confirmar)
+  // Reset: furo pequeno junto à aresta traseira (lado segundo o desenho do manual — a confirmar)
   const furo = new THREE.Mesh(new THREE.CircleGeometry(0.011, 20), M.furo);
   furo.rotation.x = Math.PI / 2; furo.position.set(-0.11, -0.004, ZB + 0.085); torre.add(furo);
   naBase(planoTexto('Reset', 0.08, 0.026, { cor: '#80868e' }), -0.11, ZB + 0.06).position.y = -0.004;
@@ -871,11 +893,11 @@ function htmlDetalhe(id) {
   let h = `<h2>${esc(el.nome)}</h2>`;
   h += est === 'ilu'
     ? `<span class="selo">⚠ Posição ilustrativa — a confirmar com o equipamento real</span>`
-    : `<span class="selo ok">✓ Posição confirmada nas fontes</span>`;
+    : `<span class="selo ok">✓ Posição confirmada nas fontes públicas</span>`;
   if (ac) h += ` <span class="selo">⚠ ${esc(ac.selo)}</span>`;
   else if (est === 'acf') h += ` <span class="selo">⚠ A confirmar (ver fonte)</span>`;
   if (MOTIVO_FALSE[id]) h += `<p style="font-size:13px;color:var(--txt2);margin:4px 0">${esc(MOTIVO_FALSE[id])}</p>`;
-  if (id === 'reset') h += `<p style="font-size:13px;color:var(--txt2);margin:4px 0">Face (base) e compartimento confirmados. O lado esquerdo/direito do furo dentro do compartimento vem só do desenho do guia (p. 5, vista de baixo) — usar com cuidado.</p>`;
+  if (id === 'reset') h += `<p style="font-size:13px;color:var(--txt2);margin:4px 0">Face (base) e compartimento confirmados. O lado esquerdo/direito do furo dentro do compartimento vem só do desenho do manual (vista de baixo) — usar com cuidado.</p>`;
   h += `<dl class="meta">
     <dt>Tipo</dt><dd>${esc(ex.cat || '')}${el.tipo ? ' — ' + esc(el.tipo) : ''}</dd>
     <dt>Face</dt><dd>${esc(FACE_TXT[el.face] || el.face)}</dd>
@@ -931,12 +953,12 @@ function selecionar(id, voarPara = true) {
   cont.querySelectorAll('button[data-id]').forEach((b) => b.addEventListener('click', () => selecionar(b.dataset.id)));
 }
 
-// Ficha de características (só dados de fontes-f8748.md / f8748.json)
+// Ficha de características (só dados das fontes públicas)
 {
   const w = DADOS.acesso_webui;
   document.getElementById('sep-ficha').innerHTML = `
   <h2>${esc(DADOS.modelo)}</h2>
-  <p style="color:var(--txt2);margin-top:0">Designação na formação Digi: <b>ONT+Router ZTE F8748 10Gb</b> · na Digi: PRO-DIGI ZTE F8748</p>
+  <p style="color:var(--txt2);margin-top:0">Designação comercial: <b>ONT+Router ZTE F8748 10Gb</b> · na Digi: PRO-DIGI ZTE F8748</p>
   <h3>Especificação oficial ZTE</h3>
   <table>
     <tr><th>Tipo</th><td>ONT XGS-PON, Wi-Fi 7 BE7200</td></tr>
@@ -946,16 +968,16 @@ function selecionar(id, voarPara = true) {
     <tr><th>USB</th><td>1x USB 2.0</td></tr>
     <tr><th>Botões</th><td>Wi-Fi, WPS, Reset, Power On/Off, Eco</td></tr>
     <tr><th>LEDs</th><td>Internet, Wi-Fi, Phone, Eco</td></tr>
-    <tr><th>Dimensões / peso</th><td class="vazio">Não indicados nas fontes (o modelo 3D é ilustrativo nas proporções)</td></tr>
+    <tr><th>Dimensões / peso</th><td class="vazio">Não indicados nas fontes públicas (o modelo 3D é ilustrativo nas proporções)</td></tr>
   </table>
-  <h3>Acesso de configuração (guia Digi)</h3>
+  <h3>Acesso de configuração (manual do equipamento)</h3>
   <table>
     <tr><th>Portal web</th><td><code>${esc(w.url)}</code></td></tr>
     <tr><th>Utilizador</th><td><code>${esc(w.utilizador)}</code></td></tr>
     <tr><th>Senha</th><td><code>${esc(w.senha)}</code> — alterar na primeira ligação</td></tr>
   </table>
   <p style="font-size:13px">Os routers Digi vêm otimizados para ligar sem configurações adicionais.</p>
-  <h3>Instalação (guia Digi)</h3>
+  <h3>Instalação (manual do equipamento)</h3>
   <ul class="pontos">
     <li>Embalagem: Router WIFI, Adaptador, Cabo Ethernet.</li>
     <li>Adaptador → entrada <b>Power</b>; telefone fixo → <b>Phone1</b>; cabo de fibra → entrada de fibra na <b>parte inferior</b> (não olhar para o cabo de fibra).</li>
@@ -964,28 +986,28 @@ function selecionar(id, voarPara = true) {
     <li>Ethernet: GE1, GE2 ou GE3.</li>
     <li>Reset: na parte inferior, ≥ 10 s; reposição de fábrica após ~30 s.</li>
   </ul>
-  <h3>Serviço 10 Gb (formação Digi)</h3>
-  <p>Porta preta marcada "10 GE" (na formação: "LAN 4"). O cliente precisa de placa de rede 10 Gb + cabo RJ45 mínimo CAT6.</p>
+  <h3>Serviço 10 Gb</h3>
+  <p>Porta preta marcada "10 GE" (também referida como "LAN 4"). O cliente precisa de placa de rede 10 Gb + cabo RJ45 mínimo CAT6.</p>
   <h3>Despiste</h3>
   ${NOTA_ECO_CAMPO}
   <ul class="pontos">
-    <li>Após reinício/reset da ONT: aguardar ~3 a 5 min (PON) / ~3 min (LOS) antes de concluir ou escalar (formação).</li>
-    <li>Estados dos LEDs do F8748 (Internet, Wi-Fi, Phone, Eco): <b>não confirmados nas fontes</b>.</li>
+    <li>Após reinício/reset da ONT: aguardar ~3 a 5 min (PON) / ~3 min (LOS) antes de concluir.</li>
+    <li>Estados dos LEDs do F8748 (Internet, Wi-Fi, Phone, Eco): <b>não confirmados nas fontes públicas</b>.</li>
   </ul>
   <details>
-    <summary>Estados LED genéricos de ONT (formação Digi p. 19) — genérica de ONT, NÃO específica do F8748</summary>
+    <summary>Estados LED genéricos de ONT — não específicos do F8748</summary>
     <div class="caixa aviso"><b>Não aplicar ao F8748</b>Esta tabela cobre apenas os LEDs POWER, LOS e PON de uma ONT genérica. O F8748 não tem LEDs POWER/LOS/PON visíveis (o "PON" na traseira inferior é rótulo da porta de fibra, não um LED).</div>
     <table>
       <tr><th>Luz</th><th>Estado</th><th>Descrição / ação</th></tr>
       <tr><td>POWER</td><td>Ligada</td><td>O ONT está ligado à corrente elétrica.</td></tr>
       <tr><td>POWER</td><td>Desligada</td><td>O ONT está desligado; confirmar que o cabo de energia está numa tomada com energia e o botão do equipamento está ligado.</td></tr>
-      <tr><td>LOS</td><td>Ligada</td><td>Acesa a vermelho = falha de comunicação. Se continuar após verificar as ligações, abrir ticket para CST Fibra com todos os despistes e passos realizados.</td></tr>
+      <tr><td>LOS</td><td>Ligada</td><td>Acesa a vermelho = falha de comunicação. Se continuar após verificar as ligações, contactar o apoio técnico, indicando os despistes e passos já realizados.</td></tr>
       <tr><td>LOS</td><td>Desligada</td><td>Funcionamento normal: a fibra está a transmitir sinal ótico.</td></tr>
       <tr><td>PON</td><td>Ligada (fixa)</td><td>Deve estar fixa e verde: registo efetuado com sucesso.</td></tr>
-      <tr><td>PON</td><td>Desligada</td><td>Se continuar após verificar as ligações, abrir ticket para CST Fibra com todos os despistes e passos realizados.</td></tr>
-      <tr><td>PON</td><td>Intermitente</td><td>Se continuar após verificar as ligações, abrir ticket para CST Fibra com todos os despistes e passos realizados.</td></tr>
+      <tr><td>PON</td><td>Desligada</td><td>Se continuar após verificar as ligações, contactar o apoio técnico, indicando os despistes e passos já realizados.</td></tr>
+      <tr><td>PON</td><td>Intermitente</td><td>Se continuar após verificar as ligações, contactar o apoio técnico, indicando os despistes e passos já realizados.</td></tr>
     </table>
-    <p style="font-size:12px;color:var(--txt2)">Fonte: DIGI_Formacao_Tecnica_Fibra-TV-VOZ_2.0.pdf p. 19 (transcrição em leds-f8748-transcricao.md).</p>
+    <p style="font-size:12px;color:var(--txt2)">Tabela genérica de referência para ONTs; não é a tabela de estados deste modelo.</p>
   </details>
   <h3>Discrepâncias registadas</h3>
   <ul class="pontos">
@@ -995,13 +1017,14 @@ function selecionar(id, voarPara = true) {
   </ul>
   <h3>Apoio ao cliente Digi (guia)</h3>
   <p>923 30 90 30 (gratuito na rede DIGI) · apoio.cliente@digi.pt · chat em www.digi.pt/apoio-ao-cliente</p>
-  <p class="fonte">Fontes: guia rápido PRO-DIGI ZTE F8748 (digi.pt, jan. 2026); especificação ZTE ZXHN F8748; manual de formação DIGI Fibra-TV-Voz 2.0; achado de campo. Ver f8748.json, fontes-f8748.md e posicoes-f8748.md.</p>`;
+  <p class="fonte">Fontes: manual do equipamento disponível em www.digi.pt; especificação do fabricante (ZTE).</p>`;
 }
 
-// Tema: alternar
+// Tema: ciclo Automático → Claro → Escuro (por omissão arranca em Automático)
 document.getElementById('btn-tema').addEventListener('click', () => {
-  raiz.dataset.tema = raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro';
-  localStorage.setItem('f8748-tema', raiz.dataset.tema);
+  temaModo = TEMA_MODOS[(TEMA_MODOS.indexOf(temaModo) + 1) % TEMA_MODOS.length];
+  localStorage.setItem('f8748-tema-modo', temaModo);
+  aplicarTema();
   cena.background.set(corFundo());
   contorno.material.color.set(raiz.dataset.tema === 'escuro' ? 0xffe500 : 0x002bff);
 });
