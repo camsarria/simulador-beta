@@ -253,6 +253,7 @@
         <div class="cen-serv" role="group" aria-label="Serviços">
           <label class="interruptor"><input type="checkbox" role="switch" id="sw-net" checked> Internet <b class="sw-estado">ligada</b></label>
           <label class="interruptor"><input type="checkbox" role="switch" id="sw-tel" checked> Telefone <b class="sw-estado">ligado</b></label>
+          <label class="interruptor"><input type="checkbox" role="switch" id="sw-modo" checked> Modo de rede <b class="sw-estado">5G</b></label>
         </div>
         <div id="cenario-info" hidden aria-live="polite"><div id="cenario-nota"></div><ul id="cenario-leds"></ul></div>
         <div id="cenario-relogio" aria-hidden="true"></div>
@@ -7587,6 +7588,17 @@ function peca(o, tipo, M, opt = {}) {
       add(new THREE.BoxGeometry(0.05, 0.05, 0.06), M.verde, 0, 0, 0.03);
       cil(0.014, 0.08, M.verde, 0, 0, 0.1, 16); cil(0.006, 0.004, M.claro, 0, 0, 0.142, 16); break;
     }
+    case 'scTampa': {                             // porta óptica no fundo da face, sob uma tampa; o conector SC/APC aponta para BAIXO (fibra sai para baixo)
+      w = 0.16; h = 0.2;
+      const tp = 0.05;                            // saliência da tampa (capuz) a partir da face
+      add(new THREE.BoxGeometry(w, h, tp), opt.cor || M.compart, 0, 0, tp / 2);
+      add(new THREE.BoxGeometry(w * 0.82, 0.004, tp * 0.7), M.furo, 0, -h / 2 + 0.001, tp * 0.45);   // abertura (furo de passagem) na aresta inferior
+      // corpo verde SC/APC + manga + ponta cerâmica, orientados segundo -Y local (para baixo), a sair por baixo da aresta inferior da tampa
+      add(new THREE.BoxGeometry(0.05, 0.06, 0.05), M.verde, 0, -h / 2 + 0.01, tp * 0.5);
+      add(new THREE.CylinderGeometry(0.014, 0.014, 0.08, 16), M.verde, 0, -h / 2 - 0.06, tp * 0.5);
+      add(new THREE.CylinderGeometry(0.006, 0.006, 0.004, 16), M.claro, 0, -h / 2 - 0.102, tp * 0.5);
+      break;
+    }
     case 'tecla': {                               // tecla de comando/telefone (rectangular arredondada, ligeiramente saliente)
       w = opt.w || 0.06; h = opt.h || 0.04;
       add(new THREE.ExtrudeGeometry(caminhoRR(THREE.Shape, w, h, Math.min(w, h) * 0.45), { depth: opt.alt || 0.01, bevelEnabled: false }), opt.cor || M.botao, 0, 0, 0); break;
@@ -7794,7 +7806,9 @@ function criarGenerico(slug, S) {
         if (pos === 'cima') rotulo(o, e.rot, 0, h / 2 + lh / 2 + 0.008, lw, lh, e.rotOpt);
         else if (pos === 'baixo') rotulo(o, e.rot, 0, -h / 2 - lh / 2 - 0.008, lw, lh, e.rotOpt);
         else if (pos === 'lado') rotulo(o, e.rot, w / 2 + lh / 2 + 0.01, 0, lw, lh, { ...e.rotOpt, vertical: true });
-        else if (pos === 'centro') rotulo(o, e.rot, 0, 0, lw, lh, e.rotOpt).position.z = (e.alt || 0.01) + 0.003;
+        else if (pos === 'centro') rotulo(o, e.rot, 0, e.rot2 ? (e.rotDy ?? h * 0.14) : 0, lw, lh, e.rotOpt).position.z = (e.alt || 0.01) + 0.003;
+        // 2.º rótulo opcional (mais pequeno, por baixo do principal, sobre a mesma tecla); sem rot2 o comportamento é o de sempre
+        if (e.rot2) rotulo(o, e.rot2, 0, e.rot2Dy ?? -h * 0.3, e.lw2 || lw * 0.8, e.lh2 || lh * 0.5, e.rot2Opt || e.rotOpt).position.z = (e.alt || 0.01) + 0.003;
       }
       if (e.k) api.hotspot(e.k, o, (e.hw || w) + 0.03, (e.hh || h) + 0.025, e.prof || (/^(coax|sc)/.test(e.t) ? 0.09 : 0.03));
     }
@@ -8009,7 +8023,6 @@ ESPEC.ex3501 = {
       const rot = ancora(g, G, 'tras', 0.5, 0.225); rot.add(new THREE.Mesh(new THREE.PlaneGeometry(G.W * 0.9, 0.035), M.preto));
       const et = ancora(g, G, 'tras', 0.5, 0.36); et.add(etiquetaPlano(G.W * 0.9, 0.2, 'ZYXEL'));
       for (const a of [0.25, 0.75]) { const v = ancora(g, G, 'tras', a, 0.62); ranhuras(v, 8, 0.5, 0.012, 0.04, M.ranhura); const c = ancora(g, G, 'tras', a, 0.88); c.add(new THREE.Mesh(new THREE.CircleGeometry(0.05, 24), M.compart)); }
-      for (const lado of ['esq', 'dir']) { const v = ancora(g, G, lado, 0.5, 0.85); for (let i = 0; i < 5; i++) { const k = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.12, 0.002), M.ranhura); k.position.set(-0.08 + i * 0.04, 0, 0.001); k.rotation.z = 0.6; v.add(k); } }
     },
     els: [
       { k: 'b:onoff', face: 'tras', a: 0.08, b: 0.12, t: 'botao', r: 0.028, rot: 'ON/OFF', preto: true },
@@ -8395,7 +8408,6 @@ ESPEC.jc22 = {
       const ird = ancora(g, G, 'tras', 0.72, 0.82); ird.add(planoTexto('irdeto', 0.09, 0.03, { cor: '#c9ced4' }));
       const e = ancora(g, G, 'base', 0.5, 0.5); e.add(etiquetaPlano(0.42, 0.26, 'DIGI JC22'));
       for (const a of [0.2, 0.8]) { const v = ancora(g, G, 'base', a, 0.5); ranhuras(v, 11, 0.12, 0.012, 0.05, M.furo); }
-      const ln = ancora(g, G, 'esq', 0.4, 0.1); ranhuras(ln, 11, 0.06, 0.012, 0.06, M.furo, true); ln.rotation.z = Math.PI / 2;
       comandoCorpo(g, G, M, api);
     },
     els: [
@@ -8455,6 +8467,12 @@ ESPEC.jc22 = {
 
 // Motorola C1001CB — conjunto terminal DECT (na vertical) + base oval baixa
 const TEL = { tw: 0.52, th: 1.62, tt: 0.2, incl: -0.22, ty: 0.1, tz: 0.06 };
+// Inscrições do teclado (guia Digi p. 5; fotos reais na formação p. 100): letras por tecla; o 1 tem o símbolo de espaço
+const LETRAS_C1001CB = { 1: '␣', 2: 'ABC', 3: 'DEF', 4: 'GHI', 5: 'JKL', 6: 'MNO', 7: 'PQRS', 8: 'TUV', 9: 'WXYZ' };
+// tecla do teclado numérico: 0,14 × 0,08 (cápsula larga como nas fotos; antes 0,12 × 0,05, pequena demais para inscrever o símbolo legível);
+// hotspot com a largura de antes (hw) para não se sobrepor ao da tecla vizinha
+const TECLA_NUM = (s, s2) => ({ t: 'tecla', w: 0.14, h: 0.08, hw: 0.12, rot: s, rotPos: 'centro', lw: 0.07, lh: 0.055, rotDy: 0.011, rotOpt: { cor: '#e8ecf0', peso: 700, escala: 1 },
+  ...(s2 ? { rot2: s2, rot2Dy: -0.026, lw2: 0.09, lh2: 0.02, rot2Opt: { cor: '#e8ecf0', peso: 700, escala: 0.95 } } : {}) });
 ESPEC.c1001cb = {
   nomeCurto: 'C1001CB', titulo: 'Telefone fixo Motorola C1001CB', subtitulo: 'Dados verificados nas fontes públicas (manual do equipamento em www.digi.pt e especificação do fabricante)',
   rotuloFontes: ROT_DIGI + '; especificação do fabricante (Motorola)',
@@ -8519,19 +8537,22 @@ ESPEC.c1001cb = {
     els: [
       { k: 'e:auscultador', face: 'terminal', a: 0.5, b: 0.075, t: 'zona', w: 0.15, h: 0.15 },
       { k: 'e:visor', face: 'terminal', a: 0.5, b: 0.2, t: 'zona', w: 0.38, h: 0.2 },
-      { k: 'b:btn-d-menu-ok-silenciar', face: 'terminal', a: 0.2, b: 0.35, t: 'tecla', w: 0.12, h: 0.05, rot: 'MENU OK', rotPos: 'baixo', lw: 0.1, lh: 0.022, rotOpt: { cor: '#c9ced4' } },
-      { k: 'b:btn-c-para-cima', face: 'terminal', a: 0.5, b: 0.355, t: 'tecla', w: 0.08, h: 0.05, rot: '▲', rotPos: 'cima', lw: 0.03, lh: 0.022, rotOpt: { cor: '#c9ced4' } },
-      { k: 'b:btn-k-lista-chamadas-para-baixo', face: 'terminal', a: 0.5, b: 0.42, t: 'tecla', w: 0.08, h: 0.05, rot: '▼', rotPos: 'baixo', lw: 0.03, lh: 0.022, rotOpt: { cor: '#c9ced4' } },
-      { k: 'b:btn-i-agenda-eliminar-voltar', face: 'terminal', a: 0.8, b: 0.35, t: 'tecla', w: 0.12, h: 0.05, rot: '←', rotPos: 'baixo', lw: 0.04, lh: 0.022, rotOpt: { cor: '#c9ced4' } },
+      // teclas de função: rótulos ~1,5× (ronda 6), mesma posição (rotPos) de antes
+      { k: 'b:btn-d-menu-ok-silenciar', face: 'terminal', a: 0.2, b: 0.35, t: 'tecla', w: 0.12, h: 0.05, rot: 'MENU OK', rotPos: 'baixo', lw: 0.15, lh: 0.033, rotOpt: { cor: '#c9ced4' } },
+      { k: 'b:btn-c-para-cima', face: 'terminal', a: 0.5, b: 0.355, t: 'tecla', w: 0.08, h: 0.05, rot: '▲', rotPos: 'cima', lw: 0.045, lh: 0.033, rotOpt: { cor: '#c9ced4' } },
+      { k: 'b:btn-k-lista-chamadas-para-baixo', face: 'terminal', a: 0.5, b: 0.42, t: 'tecla', w: 0.08, h: 0.05, rot: '▼', rotPos: 'baixo', lw: 0.045, lh: 0.033, rotOpt: { cor: '#c9ced4' } },
+      { k: 'b:btn-i-agenda-eliminar-voltar', face: 'terminal', a: 0.8, b: 0.35, t: 'tecla', w: 0.12, h: 0.05, rot: '←', rotPos: 'baixo', lw: 0.06, lh: 0.033, rotOpt: { cor: '#c9ced4' } },
       { k: 'b:btn-e-falar', face: 'terminal', a: 0.2, b: 0.43, t: 'tecla', w: 0.12, h: 0.05, cor: 0x2f9e44 },
       { k: 'b:btn-j-terminar-sair-ligar-desligar', face: 'terminal', a: 0.8, b: 0.43, t: 'tecla', w: 0.12, h: 0.05, cor: COR.vermelho },
-      ...[[1, 2, 3], [4, 5, 6], [7, 8, 9]].flatMap((linha, i) => linha.map((n, j) => ({ k: 'b:btn-num-' + n, face: 'terminal', a: 0.2 + j * 0.3, b: 0.53 + i * 0.075, t: 'tecla', w: 0.12, h: 0.05, rot: String(n), rotPos: 'baixo', lw: 0.03, lh: 0.02, rotOpt: { cor: '#c9ced4' } }))),
-      { k: 'b:btn-f-asterisco-int', face: 'terminal', a: 0.2, b: 0.755, t: 'tecla', w: 0.12, h: 0.05, rot: '✱ INT', rotPos: 'baixo', lw: 0.07, lh: 0.02, rotOpt: { cor: '#c9ced4' } },
-      { k: 'b:btn-l-bloqueio-teclado', face: 'terminal', a: 0.5, b: 0.755, t: 'tecla', w: 0.12, h: 0.05, rot: '0 🔒', rotPos: 'baixo', lw: 0.06, lh: 0.02, rotOpt: { cor: '#c9ced4' } },
-      { k: 'b:btn-hash', face: 'terminal', a: 0.8, b: 0.755, t: 'tecla', w: 0.12, h: 0.05, rot: '#', rotPos: 'baixo', lw: 0.03, lh: 0.02, rotOpt: { cor: '#c9ced4' } },
-      { k: 'b:btn-g-rechamada', face: 'terminal', a: 0.2, b: 0.85, t: 'tecla', w: 0.12, h: 0.05, rot: 'R', rotPos: 'baixo', lw: 0.03, lh: 0.02, rotOpt: { cor: '#c9ced4' } },
-      { k: 'b:btn-h-remarcar', face: 'terminal', a: 0.5, b: 0.85, t: 'tecla', w: 0.12, h: 0.05, rot: '⟲', rotPos: 'baixo', lw: 0.03, lh: 0.02, rotOpt: { cor: '#c9ced4' } },
-      { k: 'b:btn-m-dnd', face: 'terminal', a: 0.8, b: 0.85, t: 'tecla', w: 0.12, h: 0.05, rot: 'DND', rotPos: 'baixo', lw: 0.05, lh: 0.02, rotOpt: { cor: '#c9ced4' } },
+      // teclado numérico (ronda 6): símbolo principal SOBRE a tecla (legível) + inscrição secundária documentada por baixo, na mesma tecla
+      // (guia Digi p. 5 / formação p. 100: 1 ␣, 2 ABC, 3 DEF, 4 GHI, 5 JKL, 6 MNO, 7 PQRS, 8 TUV, 9 WXYZ, ✱ INT, 0 com cadeado, # sem letras)
+      ...[[1, 2, 3], [4, 5, 6], [7, 8, 9]].flatMap((linha, i) => linha.map((n, j) => ({ k: 'b:btn-num-' + n, face: 'terminal', a: 0.2 + j * 0.3, b: 0.53 + i * 0.075, ...TECLA_NUM(String(n), LETRAS_C1001CB[n]) }))),
+      { k: 'b:btn-f-asterisco-int', face: 'terminal', a: 0.2, b: 0.755, ...TECLA_NUM('✱', 'INT') },
+      { k: 'b:btn-l-bloqueio-teclado', face: 'terminal', a: 0.5, b: 0.755, ...TECLA_NUM('0', '🔒') },
+      { k: 'b:btn-hash', face: 'terminal', a: 0.8, b: 0.755, ...TECLA_NUM('#') },
+      { k: 'b:btn-g-rechamada', face: 'terminal', a: 0.2, b: 0.85, t: 'tecla', w: 0.12, h: 0.05, rot: 'R', rotPos: 'baixo', lw: 0.045, lh: 0.03, rotOpt: { cor: '#c9ced4' } },
+      { k: 'b:btn-h-remarcar', face: 'terminal', a: 0.5, b: 0.85, t: 'tecla', w: 0.12, h: 0.05, rot: '⟲', rotPos: 'baixo', lw: 0.045, lh: 0.03, rotOpt: { cor: '#c9ced4' } },
+      { k: 'b:btn-m-dnd', face: 'terminal', a: 0.8, b: 0.85, t: 'tecla', w: 0.12, h: 0.05, rot: 'DND', rotPos: 'baixo', lw: 0.075, lh: 0.03, rotOpt: { cor: '#c9ced4' } },
       { k: 'e:microfone', face: 'terminal', a: 0.5, b: 0.955, t: 'zona', w: 0.05, h: 0.04 },
       { k: 'p:linha-telefonica', face: 'base', a: 0.42, b: 0.84, t: 'rj11', rotZ: Math.PI },
       { k: 'p:adaptador-alimentacao', face: 'base', a: 0.58, b: 0.84, t: 'rj11', rotZ: Math.PI, preto: true },
@@ -8690,7 +8711,7 @@ ESPEC.hg8245x6 = {
       for (let i = -6; i <= 6; i++) { const k = new THREE.Mesh(new THREE.PlaneGeometry(0.36 * Math.sqrt(1 - (i / 7) ** 2), 0.01), M.ranhura); k.position.set(0, i * 0.12, 0.001); tp.add(k); }
       // laterais largas ventiladas
       for (const lado of ['esq', 'dir']) { const v = ancora(g, G, lado, 0.5, 0.5); ranhuras(v, 14, 1.6, 0.012, 0.1, M.ranhura, false); }
-      const pn = ancora(g, G, 'tras', 0.5, 0.135); pn.add(planoTexto('OPTICAL', 0.14, 0.025, { cor: '#6b7179' }));
+      const pn = ancora(g, G, 'tras', 0.5, 0.155); pn.add(planoTexto('OPTICAL', 0.14, 0.025, { cor: '#6b7179' }));   // logo acima da tampa da porta óptica
     },
     els: [
       ...LEDS_8N.map(([k, txt], i) => ({ k, face: 'frente', a: 0.36, b: 0.82 - i * 0.04, t: 'led', r: 0.011, rot: txt, rotPos: 'lado', lw: 0.1, lh: 0.024, rotOpt: { escala: 0.62 } })).map((x) => ({ ...x, rotPos: undefined, rot: undefined })),
@@ -8705,7 +8726,7 @@ ESPEC.hg8245x6 = {
       { k: 'p:usb', face: 'tras', a: 0.5, b: 0.41, t: 'usbA', rot: 'USB', rotPos: 'lado', lw: 0.06, lh: 0.024 },
       { k: 'b:onoff', face: 'tras', a: 0.5, b: 0.35, t: 'botao', r: 0.03, rot: 'On/Off', rotPos: 'lado', lw: 0.1, lh: 0.024 },
       { k: 'p:power', face: 'tras', a: 0.5, b: 0.29, t: 'dc', redondo: true, rot: 'Power', rotPos: 'lado', lw: 0.1, lh: 0.024 },
-      { k: 'p:pon', face: 'tras', a: 0.5, b: 0.18, t: 'sc' },
+      { k: 'p:pon', face: 'tras', a: 0.5, b: 0.1, t: 'scTampa' },   // fundo da coluna, ao nível do pé; tampa + fibra a sair para baixo (guia Digi pp. 6–7, item 7; QS-8N p. 3)
       { k: 'b:wps', face: 'topo', a: 0.5, b: 0.43, t: 'botaoRet', w: 0.07, h: 0.12, rot: 'WPS', rotPos: 'lado', lw: 0.06, lh: 0.024 },
       { k: 'b:wlan', face: 'topo', a: 0.5, b: 0.57, t: 'botaoRet', w: 0.07, h: 0.12, rot: 'WLAN', rotPos: 'lado', lw: 0.08, lh: 0.024 },
     ],
@@ -8885,7 +8906,7 @@ const MATRIZ_CENARIOS = {
 // net.on = Internet ligada explícita (só nos routers ex3301/ex3501/ex520v, cujo Normal não tem delta: verde fixo documentado na tabela do modelo;
 //   não substitui um estado que o cenário activo defina para o mesmo LED — ex.: o verde a piscar do Tráfego Ethernet. O g5ts fica sem net.on:
 //   o estado ligado já é coberto pelo delta Normal da MATRIZ_CENARIOS (LED 1 branco fixo = 5G, o estado nominal do serviço Net Fixa 5G;
-//   o azul 4G/3G fica documentado na tabela da ficha); em LOS / Internet desligada o vermelho documentado do LED 1 vence o Normal);
+//   o azul 4G/3G é seleccionável pelo interruptor «Modo de rede» — MODO_REDE abaixo); em LOS / Internet desligada o vermelho documentado do LED 1 vence o Normal e o modo);
 // tel.on / tel.off = Telefone ligado/desligado (apagado + texto do estado apagado da tabela do próprio modelo).
 // semNet/semTel = nota de capacidade (equipamento sem esse LED/serviço → sem interruptor).
 const SERVICOS = {
@@ -8913,10 +8934,18 @@ const SERVICOS = {
           semTel: 'Sem serviço de telefone neste equipamento (porta PHONE inactiva).' },
 };
 
+// Modo de rede (só equipamentos móveis): cor base do LED de rede conforme a tecnologia. g5ts: datasheet ZTE «Network: 1 LED (White/Blue/Red)»;
+// guia Digi p. 7 «branco: ligado à rede 5G», azul = 4G/3G. Aplica-se depois do delta do cenário e antes dos serviços, sem substituir um LED
+// que o cenário activo defina (LOS → vermelho vence) — o net.off, aplicado a seguir, também vence. O LED 2 (Wi-Fi) não muda.
+const MODO_REDE = {
+  g5ts: { led: 'l:led-1', '5g': ['l:led-1', 'branco', 'fixo', 'branco fixo — ligado à rede móvel 5G'], '4g': ['l:led-1', 'azul', 'fixo', 'azul fixo — ligado à rede móvel 4G/3G'] },
+};
+
 let cenarioAtivo = 'normal';
 let ledsBaseAcesos = false;
 let ecoManual = false;                     // camada manual dos LEDs só-manuais (reposta a false em cada carregar())
 const servUser = { net: true, tel: true };   // valores do utilizador (persistem ao trocar de equipamento; LOS/Dying Gasp não os destroem)
+let modoRedeUser = '5g';                     // modo de rede do utilizador ('5g' | '4g'; persiste entre cenários e equipamentos, como servUser)
 let ledsAnimados = [];          // { m, amostra, hex, aceso }
 
 // Hash estável (atraso/duração da intermitência diferentes por LED)
@@ -8979,6 +9008,9 @@ function ledEstados() {
   };
   if (!(c && c.todosApagados)) aplicar(m && m.normal && m.normal.leds, 'normal');
   if (c) aplicar(c.leds, 'cenario');
+  // Modo de rede: cor base do LED de rede; não substitui um LED definido pelo cenário activo (LOS → vermelho); o Dying Gasp apaga tudo
+  const MR = MODO_REDE[dev.slug];
+  if (MR && !(c && c.todosApagados)) aplicar([MR[modoRedeUser]], 'modo', c ? new Set(c.leds.map((x) => x[0])) : null);
   if (!sv.forcado || sv.forcado === 'los') {
     // no LOS, os LEDs que a própria entrada LOS define (Internet, PON…) mantêm o estado documentado do LOS
     const saltar = sv.forcado === 'los' ? new Set(c.leds.map((x) => x[0])) : null;
@@ -9029,6 +9061,14 @@ function atualizarInterruptores() {
     lab.querySelector('.sw-estado').textContent = inp.checked ? on : off;
     lab.title = sv.forcado === 'los' ? tituloLos(dev.slug) : sv.forcado ? 'Sem efeito durante o Dying Gasp (sem energia).' : '';
   }
+  // Modo de rede: só nos equipamentos com MODO_REDE; nunca desactivado (no LOS a composição dá precedência ao vermelho)
+  const im = $('sw-modo');
+  if (im) {
+    const lm = im.closest('label');
+    lm.hidden = !(dev && MODO_REDE[dev.slug]);
+    im.checked = modoRedeUser === '5g';
+    lm.querySelector('.sw-estado').textContent = modoRedeUser === '5g' ? '5G' : '4G';
+  }
 }
 
 // Pinta todos os LEDs segundo a composição; actualiza interruptores, painel de notas e relógio das intermitências
@@ -9045,13 +9085,15 @@ function pintarLeds() {
   atualizarInterruptores();
   const c = cenarioDef(), S = SERVICOS[dev.slug] || {}, sv = estadoServicos();
   const algumOff = sv.net === false || sv.tel === false;
-  const mostrar = cenarioAtivo !== 'normal' || algumOff;
+  const MR = MODO_REDE[dev.slug], modoDesvio = !!MR && modoRedeUser !== '5g';   // modo ≠ 5G = desvio ao Normal (como um serviço desligado)
+  const mostrar = cenarioAtivo !== 'normal' || algumOff || modoDesvio;
   const porId = {};
   for (const m of LEDS) if (m.userData.led) (porId[m.userData.led] = porId[m.userData.led] || []).push(m);
   // lista do painel: LEDs do cenário + (com algum serviço desligado) os LEDs de serviço do equipamento, o desligado e o ligado
   const listados = [];
   const junta = (k) => { if (!listados.includes(k) && est[k] && porId[k]) listados.push(k); };
   if (c) for (const [k] of c.leds) junta(k);
+  if (modoDesvio) junta(MR.led);
   if (algumOff) {
     if (S.net) for (const [k] of S.net.off) if (!(S.net.aux || []).includes(k)) junta(k);
     if (S.tel) for (const [k] of S.tel.on) junta(k);
@@ -9097,6 +9139,7 @@ function animarLeds() {
 for (const [k, id] of [['net', 'sw-net'], ['tel', 'sw-tel']]) {
   $(id).addEventListener('change', (e) => { if (estadoServicos().forcado) { atualizarInterruptores(); return; } servUser[k] = e.target.checked; pintarLeds(); });
 }
+$('sw-modo').addEventListener('change', (e) => { modoRedeUser = e.target.checked ? '5g' : '4g'; pintarLeds(); });
 $('cenario-recolher').addEventListener('click', () => {
   const b = $('cenario-recolher'), recolher = b.getAttribute('aria-expanded') === 'true';
   // recolhe SEM display:none (visibility + altura 0): as animações das amostras continuam a correr e os LEDs 3D a piscar
@@ -9413,7 +9456,8 @@ window.__equip = { carregar, selecionar, irPara, abrirFichaCabo, get dev() { ret
     raiz.updateMatrixWorld(true); const cx = (o) => { const b = new THREE.Box3().setFromObject(o); return { min: b.min.toArray(), max: b.max.toArray() }; }, corpo = raiz.getObjectByName('corpo');
     return { leds: ms.map((m) => ({ ...cx(m), cor: m.material.color.getHexString(), emissivo: m.material.emissive.getHexString() })), corpo: corpo ? cx(corpo) : null }; },
   cenariosDe: (slug) => cenariosDe(slug).map((c) => c[0]),
-  servicos: () => { const s = estadoServicos(); return { net: s.net, tel: s.tel, forcado: s.forcado, user: s.user }; }, get servicosEquip() { return SERVICOS; }, get ledsSoManuais() { return LEDS_SO_MANUAIS; } };
+  servicos: () => { const s = estadoServicos(); return { net: s.net, tel: s.tel, forcado: s.forcado, user: s.user }; }, get servicosEquip() { return SERVICOS; },
+  modoRede: () => modoRedeUser, definirModoRede: (m) => { if (MODO_REDE[dev?.slug] && (m === '5g' || m === '4g')) { modoRedeUser = m; pintarLeds(); } }, get ledsSoManuais() { return LEDS_SO_MANUAIS; } };
 window.__f8748 = { get DADOS() { return dev && dev.slug === 'f8748' ? lerJSON('f8748-dados') : null; }, selecionar, irPara };
 
 
