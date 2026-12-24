@@ -8524,6 +8524,15 @@ ESPEC.c1001cb = {
       const vi2 = planoTexto('10/10 11:30', 0.24, 0.04, { cor: '#20262c' }); vi2.position.set(0, -0.06, 0.002); vi.add(vi2);
       const vi3 = planoTexto('▮▮▮  E  ✉', 0.26, 0.035, { cor: '#20262c' }); vi3.position.set(0, 0.07, 0.002); vi.add(vi3);
       const mi = T(0.5, 0.955); mi.add(new THREE.Mesh(new THREE.CircleGeometry(0.012, 16), M.furo));
+      // Ícones das teclas de função (ronda 8; desenho do guia p. 5): E = auscultador levantado; J = símbolo de energia sobre o auscultador pousado;
+      // I = agenda (livro com auscultador). Sobre o corpo, acima da tecla D: microfone silenciado (a tecla D silencia durante a chamada).
+      // Ícone canvas local (mesma técnica de planoIcone, com cor clara própria para ler sobre as teclas escuras/coloridas).
+      const iconeTel = (desenhar, s, cor = '#eef1f4') => { const t = texturaCanvas(128, 128, (c) => { c.strokeStyle = cor; c.fillStyle = cor; c.lineWidth = 7; c.lineCap = 'round'; desenhar(c); }); return new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); };
+      const sobreTecla = (a, b, m) => { G.ancoraExtra(g, 'terminal', a, b, 0.0115).add(m); };
+      sobreTecla(0.2, 0.43, iconeTel(ICONES.telefone, 0.052));
+      sobreTecla(0.8, 0.43, iconeTel((c) => { c.lineWidth = 9; c.beginPath(); c.arc(64, 42, 16, -Math.PI * 0.35, Math.PI * 1.35); c.stroke(); c.beginPath(); c.moveTo(64, 16); c.lineTo(64, 44); c.stroke(); c.lineWidth = 13; c.beginPath(); c.moveTo(36, 102); c.quadraticCurveTo(64, 90, 92, 102); c.stroke(); c.lineWidth = 17; c.beginPath(); c.moveTo(33, 94); c.lineTo(41, 107); c.stroke(); c.beginPath(); c.moveTo(87, 107); c.lineTo(95, 94); c.stroke(); }, 0.05));
+      sobreTecla(0.8, 0.35, iconeTel((c) => { c.lineWidth = 8; c.strokeRect(36, 26, 56, 76); c.beginPath(); c.moveTo(50, 26); c.lineTo(50, 102); c.stroke(); c.lineWidth = 11; c.beginPath(); c.moveTo(76, 50); c.quadraticCurveTo(66, 64, 76, 78); c.quadraticCurveTo(82, 84, 89, 80); c.stroke(); }, 0.052));
+      T(0.2, 0.302).add(iconeTel((c) => { c.lineWidth = 8; c.beginPath(); c.moveTo(56, 22); c.lineTo(72, 22); c.quadraticCurveTo(80, 22, 80, 34); c.lineTo(80, 54); c.quadraticCurveTo(80, 66, 64, 66); c.quadraticCurveTo(48, 66, 48, 54); c.lineTo(48, 34); c.quadraticCurveTo(48, 22, 56, 22); c.stroke(); c.beginPath(); c.arc(64, 58, 27, Math.PI * 0.15, Math.PI * 0.85); c.stroke(); c.beginPath(); c.moveTo(64, 85); c.lineTo(64, 98); c.stroke(); c.lineWidth = 9; c.beginPath(); c.moveTo(32, 102); c.lineTo(96, 28); c.stroke(); }, 0.034));
       const lg = T(0.5, 0.025); lg.add(planoTexto('motorola', 0.18, 0.035, { cor: '#9aa0a8' }));
       // traseira do terminal: tampa das pilhas + zona perfurada
       const tp = G.ancoraExtra(g, 'terminalTras', 0.5, 0.65, 0); tp.add(new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.5), mat(0x2a2e34)));
@@ -8538,11 +8547,14 @@ ESPEC.c1001cb = {
     els: [
       { k: 'e:auscultador', face: 'terminal', a: 0.5, b: 0.075, t: 'zona', w: 0.15, h: 0.15 },
       { k: 'e:visor', face: 'terminal', a: 0.5, b: 0.2, t: 'zona', w: 0.38, h: 0.2 },
-      // teclas de função: rótulos ~1,5× (ronda 6), mesma posição (rotPos) de antes
-      { k: 'b:btn-d-menu-ok-silenciar', face: 'terminal', a: 0.2, b: 0.35, t: 'tecla', w: 0.12, h: 0.05, rot: 'MENU OK', rotPos: 'baixo', lw: 0.15, lh: 0.033, rotOpt: { cor: '#c9ced4' } },
-      { k: 'b:btn-c-para-cima', face: 'terminal', a: 0.5, b: 0.355, t: 'tecla', w: 0.08, h: 0.05, rot: '▲', rotPos: 'cima', lw: 0.045, lh: 0.033, rotOpt: { cor: '#c9ced4' } },
-      { k: 'b:btn-k-lista-chamadas-para-baixo', face: 'terminal', a: 0.5, b: 0.42, t: 'tecla', w: 0.08, h: 0.05, rot: '▼', rotPos: 'baixo', lw: 0.045, lh: 0.033, rotOpt: { cor: '#c9ced4' } },
-      { k: 'b:btn-i-agenda-eliminar-voltar', face: 'terminal', a: 0.8, b: 0.35, t: 'tecla', w: 0.12, h: 0.05, rot: '←', rotPos: 'baixo', lw: 0.06, lh: 0.033, rotOpt: { cor: '#c9ced4' } },
+      // teclas de função (ronda 8): inscrições REAIS do desenho do guia (p. 5) SOBRE as teclas, como no teclado numérico (ronda 6);
+      // D = «MENU»/«OK» em duas linhas na tecla (+ ícone de microfone silenciado impresso no corpo acima dela, no decor);
+      // C/K = ▲/▼ nas extremidades do basculante central; I = «←» impresso no corpo ACIMA da tecla e ícone da agenda NA tecla (decor);
+      // E/J = ícones de auscultador levantado / energia+auscultador pousado desenhados no decor (sem rótulo de texto, como no aparelho real)
+      { k: 'b:btn-d-menu-ok-silenciar', face: 'terminal', a: 0.2, b: 0.35, t: 'tecla', w: 0.12, h: 0.05, rot: 'MENU', rotPos: 'centro', lw: 0.088, lh: 0.023, rotDy: 0.0125, rotOpt: { cor: '#e8ecf0', peso: 700 }, rot2: 'OK', rot2Dy: -0.0125, lw2: 0.045, lh2: 0.021, rot2Opt: { cor: '#e8ecf0', peso: 700 } },
+      { k: 'b:btn-c-para-cima', face: 'terminal', a: 0.5, b: 0.355, t: 'tecla', w: 0.08, h: 0.05, rot: '▲', rotPos: 'centro', lw: 0.045, lh: 0.033, rotOpt: { cor: '#e8ecf0' } },
+      { k: 'b:btn-k-lista-chamadas-para-baixo', face: 'terminal', a: 0.5, b: 0.42, t: 'tecla', w: 0.08, h: 0.05, rot: '▼', rotPos: 'centro', lw: 0.045, lh: 0.033, rotOpt: { cor: '#e8ecf0' } },
+      { k: 'b:btn-i-agenda-eliminar-voltar', face: 'terminal', a: 0.8, b: 0.35, t: 'tecla', w: 0.12, h: 0.05, rot: '←', rotPos: 'cima', lw: 0.06, lh: 0.033, rotOpt: { cor: '#c9ced4' } },
       { k: 'b:btn-e-falar', face: 'terminal', a: 0.2, b: 0.43, t: 'tecla', w: 0.12, h: 0.05, cor: 0x2f9e44 },
       { k: 'b:btn-j-terminar-sair-ligar-desligar', face: 'terminal', a: 0.8, b: 0.43, t: 'tecla', w: 0.12, h: 0.05, cor: COR.vermelho },
       // teclado numérico (ronda 6): símbolo principal SOBRE a tecla (legível) + inscrição secundária documentada por baixo, na mesma tecla
@@ -8551,9 +8563,9 @@ ESPEC.c1001cb = {
       { k: 'b:btn-f-asterisco-int', face: 'terminal', a: 0.2, b: 0.755, ...TECLA_NUM('✱', 'INT') },
       { k: 'b:btn-l-bloqueio-teclado', face: 'terminal', a: 0.5, b: 0.755, ...TECLA_NUM('0', '🔒') },
       { k: 'b:btn-hash', face: 'terminal', a: 0.8, b: 0.755, ...TECLA_NUM('#') },
-      { k: 'b:btn-g-rechamada', face: 'terminal', a: 0.2, b: 0.85, t: 'tecla', w: 0.12, h: 0.05, rot: 'R', rotPos: 'baixo', lw: 0.045, lh: 0.03, rotOpt: { cor: '#c9ced4' } },
-      { k: 'b:btn-h-remarcar', face: 'terminal', a: 0.5, b: 0.85, t: 'tecla', w: 0.12, h: 0.05, rot: '⟲', rotPos: 'baixo', lw: 0.045, lh: 0.03, rotOpt: { cor: '#c9ced4' } },
-      { k: 'b:btn-m-dnd', face: 'terminal', a: 0.8, b: 0.85, t: 'tecla', w: 0.12, h: 0.05, rot: 'DND', rotPos: 'baixo', lw: 0.075, lh: 0.03, rotOpt: { cor: '#c9ced4' } },
+      { k: 'b:btn-g-rechamada', face: 'terminal', a: 0.2, b: 0.85, t: 'tecla', w: 0.12, h: 0.05, rot: 'R', rotPos: 'centro', lw: 0.045, lh: 0.03, rotOpt: { cor: '#e8ecf0' } },
+      { k: 'b:btn-h-remarcar', face: 'terminal', a: 0.5, b: 0.85, t: 'tecla', w: 0.12, h: 0.05, rot: '⟲', rotPos: 'centro', lw: 0.045, lh: 0.033, rotOpt: { cor: '#e8ecf0' } },
+      { k: 'b:btn-m-dnd', face: 'terminal', a: 0.8, b: 0.85, t: 'tecla', w: 0.12, h: 0.05, rot: 'DND', rotPos: 'centro', lw: 0.075, lh: 0.03, rotOpt: { cor: '#e8ecf0' } },
       { k: 'e:microfone', face: 'terminal', a: 0.5, b: 0.955, t: 'zona', w: 0.05, h: 0.04 },
       { k: 'p:linha-telefonica', face: 'base', a: 0.42, b: 0.84, t: 'rj11', rotZ: Math.PI },
       { k: 'p:adaptador-alimentacao', face: 'base', a: 0.58, b: 0.84, t: 'rj11', rotZ: Math.PI, preto: true },
@@ -8883,11 +8895,15 @@ const MATRIZ_CENARIOS = {
     'traf-wifi': { leds: todos(['l:wlan_24g', 'l:wlan_5g'], 'verde', 'piscar', 'verde intermitente — a comunicar com clientes Wi-Fi') },
   },
   ex3501: {
+    // Power: «Green On — The Zyxel Device is receiving power and ready for use» (Zyxel UG p. 45, Tab. 13; ex3501.json). Sem dying-gasp (router sem fibra).
+    normal: { leds: [['l:led-power', 'verde', 'fixo', 'verde aceso — o equipamento está a receber alimentação e pronto a usar']] },
     los: { leds: [['l:led-internet', 'vermelho', 'fixo', 'vermelho aceso — tentou obter um IP WAN e falhou'], ['l:led-wan', 'verde', 'fixo', 'verde aceso — link up']], notas: [NOTA_SEM_LOS_ONT] },
     'traf-eth': { leds: [...todos(LANS('l:led-lan', 3), 'verde', 'piscar', 'verde intermitente — dados da porta LAN'), ['l:led-internet', 'verde', 'piscar', 'verde intermitente — dados de Internet']] },
     'traf-wifi': { leds: todos(['l:led-24g', 'l:led-5g'], 'verde', 'piscar', 'verde intermitente — dados de clientes Wi-Fi') },
   },
   ex520v: {   // tabela completa da edição Digi (manual de utilizador Digi Espanha, Tabla 1-1): Internet verde/laranja; restantes «aceso» sem cor
+    // Power: a Tabla 1-1 diz só «Aceso — El sistema ha arrancado correctamente», sem cor declarada → 'aceso-img' (precedente dos restantes LEDs deste modelo).
+    normal: { leds: [['l:led-power', 'aceso-img', 'fixo', 'aceso — o sistema arrancou correctamente']] },
     los: { leds: [['l:led-internet', 'laranja', 'fixo', 'laranja fixo — porta WAN ligada, mas o serviço de Internet não está disponível'], ['l:led-wan', 'aceso-img', 'fixo', 'aceso — porta WAN ligada']],
            notas: ['Este equipamento não tem LED LOS — o LOS está na ONT separada.'] },
     'traf-eth': { leds: todos(LANS('l:led-lan', 3), 'verde', 'fixo', 'verde aceso — pelo menos um dispositivo ligado à porta LAN (único estado documentado; verde segundo o guia rápido)'),
