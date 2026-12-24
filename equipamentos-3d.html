@@ -332,7 +332,7 @@
       "id": "eco",
       "nome": "Eco",
       "face": "frente",
-      "funcao": "não documentada em texto nas fontes públicas; o círculo com ponto central e rótulo 'eco' na frente (abaixo do logótipo DIGI, acima da coluna de LEDs, centrado) é interpretado como botão Eco com LED Eco no centro — interpretação a partir das imagens, nenhuma fonte o afirma em texto.",
+      "funcao": "Círculo 'eco' na frente (abaixo do logótipo DIGI, acima da coluna de LEDs, centrado) com o LED de poupança de energia no centro; função de botão não confirmada nas fontes públicas.",
       "fonte": "Manual do equipamento disponível em www.digi.pt; especificação do fabricante (ZTE)",
       "confirmado": false
     }
@@ -396,15 +396,15 @@
     "USB: a spec ZTE diz USB 2.0; o conector aparece azul no desenho e na foto. Só se regista a cor — não se deduz versão a partir dela.",
     "Reset: o lado esquerdo/direito dentro do compartimento só é conhecido pelo desenho do manual (vista da base com a aresta traseira em baixo, espelhada em relação à vista de cima) — usar com cuidado.",
     "Dimensões, proporções exatas e distâncias dos elementos não são dadas por nenhuma fonte — apenas o aspecto visual e a ordem relativa.",
-    "Botões Wi-Fi e Eco: as imagens do manual confirmam Wi-Fi = painel traseiro (topo) e Eco = frente.",
-    "Nota prática: no F8748 o modo Eco (botão/LED Eco) pode deitar a rede toda abaixo; numa rede em baixo, verificar cedo o LED/botão Eco.",
+    "Botão Wi-Fi e círculo 'eco': as imagens do manual confirmam o botão Wi-Fi no painel traseiro (topo) e o círculo 'eco' na frente (elemento visual; função de botão não confirmada).",
+    "Nota prática: no F8748 o modo Eco (poupança de energia) pode deitar a rede toda abaixo; numa rede em baixo, verificar cedo o indicador Eco (LED de poupança de energia no centro do círculo 'eco' da frente).",
     "Embalagem (manual do equipamento): Router WIFI, Adaptador, Cabo Ethernet.",
     "Apoio ao cliente Digi (manual do equipamento): telefone 923 30 90 30 (gratuito na rede DIGI), chat www.digi.pt/apoio-ao-cliente.",
     "Configuração personalizada: os routers Digi vêm otimizados para ligar sem configurações adicionais; no portal web http://192.168.1.1 (user/user) deve alterar a senha na primeira conexão."
   ]
 }</script>
 
-<script type="application/json" id="f8748-leds-r2">{
+<script type="application/json" id="f8748-leds-ext">{
   "fonte": "Manual do equipamento Digi (documento ZTE da mesma variante do F8748)",
   "leds": {
     "conjunto": [
@@ -1899,7 +1899,7 @@
     "Sem interface web nas fontes: o manual do equipamento do F601C não indica IP, credenciais nem WebUI (páginas 1–3).",
     "Botão On/Off: ausente no desenho do painel traseiro do manual do equipamento; não confirmado que não exista noutra face.",
     "Face do conector PON: BASE — tomada SC/APC (verde) numa baia rebaixada da base, cabo a sair pelo entalhe da aresta inferior traseira. Reserva: a foto é de uma unidade F601C de outra revisão de hardware; só se transfere o princípio base + entalhe traseiro. Posição exacta na base da revisão Digi = ilustrativa.",
-    "Conector PON SC/APC: nomeado na (foto real de unidade etiquetada \"Model: F601C\" + galeria Telecomate \"Connector type SC/APC\"), mas de outra revisão de hardware; o manual do equipamento não nomeia o tipo de conector.",
+    "Conector PON SC/APC: o manual do equipamento não indica o tipo de conector óptico; fotografias de unidades F601C de outra revisão de hardware mostram conector SC/APC.",
     "Cor do LED Power no estado \"Ligado\": não indicada na tabela do manual do equipamento (só \"Equipamento ligado\").",
     "Dimensões, peso e cor do chassis: não confirmados nas fontes. Proporção aproximada do desenho de topo ≈ 1,6:1 (largura:profundidade) — desenho, não medida; altura só proporcional ao desenho traseiro.",
     "Frente, laterais e base: sem desenho nem fonte — nenhum elemento conhecido; assumir vazias é ilustrativo. Etiqueta da base (SSID, credenciais, nº de série): sem fonte. Montagem em parede, ranhuras e ventilação na base: sem fonte.",
@@ -3462,12 +3462,12 @@
     "Total Ethernet: 3 LAN + 1 WAN/LAN = 4 portas Gigabit Ethernet ('4 GE ports'). Velocidade além de 'Gigabit'/'GE' (ex.: 100/1000) não confirmada nas fontes públicas.",
     "Conteúdo da embalagem: Router 5G (1), Adaptador (1), Cabo Ethernet RJ-45 (1), Guia de instalação (1). Antena externa não incluída nem enviada — instalada por técnico apenas se necessário.",
     "Nano-SIM: fornecido já instalado e pré-configurado; o manual do equipamento pede para confirmar se está inserido e, se não, inseri-lo. Tipo de cartão: nano-SIM.",
-    "Etiqueta na base: 'ZTE Model:G5TS', 'Made in China', WiFi SSID 'ZTE_BA6179', WiFi Key, 'Device Manager Website: http://192.168.0.1', Password, IMEI, S/N, QR code Wi-Fi, 'Power Rating: 12.0V ⎓ 2A', marcas CE e contentor riscado (REEE). Valores de SSID/chave/IMEI/S/N são do exemplo das fotos.",
+    "Etiqueta na base: 'ZTE Model:G5TS', 'Made in China', WiFi SSID 'ZTE_xxxxxx', WiFi Key, 'Device Manager Website: http://192.168.0.1', Password, IMEI, S/N, QR code Wi-Fi, 'Power Rating: 12.0V ⎓ 2A', marcas CE e contentor riscado (REEE). Valores de SSID/chave/IMEI/S/N são do exemplo das fotos.",
     "1.º acesso à WebUI: página para alterar SSID/password do Wi-Fi e a password da WebUI.",
-    "Menus da WebUI vistos nas capturas: Home, Network (Mobile Network, Wired Network, Preferred Position, Network Mode), Wi-Fi, Devices, Mesh Network, Data Usage, Router (DHCP, MAC-IP Bind, DDNS, VPN Client, Network Tools), SMS, Security, Update, System.",
+    "Menus da interface web (WebUI): Home, Network (Mobile Network, Wired Network, Preferred Position, Network Mode), Wi-Fi, Devices, Mesh Network, Data Usage, Router (DHCP, MAC-IP Bind, DDNS, VPN Client, Network Tools), SMS, Security, Update, System.",
     "APN (manual do equipamento): Network → Mobile Network → APN; APN Mode Manual; Profile Name 'DIGI PT', APN 'internet', User Name/Password vazios, Authentication 'NONE', PDP Type 'IPv4v6'; Set as default; Save. Há referências com outros valores (Profile Name 'Digi.Mobil', Authentication 'PAP') — não confirmado qual é o actual.",
     "MTU/MSS (manual do equipamento): Home → Router → DHCP → MTU 1390, MSS 1350, depois reiniciar. Há referências com outros valores (MTU 1464, MSS 1424, para problemas de IPTV/streaming) — não confirmado qual é o actual.",
-    "LAN por defeito (captura DHCP): IP 192.168.0.1, máscara 255.255.255.0, pool 192.168.0.2–192.168.0.253, lease 24 h.",
+    "Definições de rede local (LAN/DHCP) predefinidas: IP 192.168.0.1, máscara 255.255.255.0, gama de endereços 192.168.0.2–192.168.0.253, concessão (lease) de 24 h.",
     "Wi-Fi: SSID tipo 'ZTE_xxxxxx' e 'ZTE_xxxxxx_5G' em Dual SSID (desativar 'Single SSID').",
     "Network Mode tem 5 modos (Wireless, Bridge, Automatic, Hybrid, Cable Broadband); Preferred Position mostra RSRP/RSRQ/SINR/RSSI com 'Detect Now'; Antenna Settings: Internal/External com 'Apply'.",
     "Instalação: colocar junto a uma janela, numa divisão central da casa, longe de obstáculos, afastado de equipamentos elétricos e sem exposição a luz solar direta. Passos do manual do equipamento: 1 Preparar o SIM; 2 Inserir o nano-SIM; 3 Ligar o dispositivo (adaptador na porta POWER e depois à tomada); 4 Configurar manualmente (APN/MTU); 5 Aceder à internet (Wi-Fi ou cabo RJ45 nas LAN); 6 Alterar configurações.",
@@ -4435,7 +4435,7 @@
     "Instalação: não instalar no exterior nem em armário exterior; pode ser montado na parede ou posto em mesa (não no tecto); manter 10 cm de folga em todos os lados por ventilação; afastar de micro-ondas e de aparelhos com campos magnéticos/eléctricos fortes.",
     "Fibra: o conector ligado à parede varia conforme a situação; raio de curvatura > 30 mm; antes de ligar, remover a tampa da porta da fibra na direcção da seta, conduzir a fibra para fora da ONT pelo furo da tampa e voltar a montar a tampa.",
     "Conteúdo da embalagem: não descrito nas fontes.",
-    "Não existe manual do equipamento PT/ES para este modelo; as fontes são o Quick Start Huawei do -8N e o manual do -8Ne. Fontes tentadas sem resultado: device.report (403), support.huawei.com (403), guias Digi Espanha/RO (inexistentes), render MS Group «HG8245X6-8N» (descartado: LEDs não coincidem).",
+    "Não existe manual do equipamento Digi (PT/ES) para este modelo; a informação baseia-se no guia rápido Huawei do HG8245X6-8N e no manual Huawei do modelo gémeo HG8245X6-8Ne.",
     "Firmware: obtido via fornecedor de serviço (manual do -8Ne.9) — não confirmado para o -8N.",
     "Telefone: tensão de toque máxima suportada 60 V AC (manual do -8Ne.7) — não confirmado para o -8N."
   ]
@@ -4563,7 +4563,7 @@
       "nome": "USB1",
       "face": "lateral esquerda",
       "posicao": "1.ª porta da lateral esquerda (vista de frente), a meio da altura; mais perto da traseira (≈ 35 % do comprimento a partir de trás).",
-      "funcao": "\"Entradas USB\" (legenda C do manual do equipamento). Serigrafia \"USB1\" legível no diagrama lateral. Norma USB 2.0 = fonte secundária ( \"dos puertos USB 2.0\"; irmão \"2 * USB 2.0 host port, Type A\").",
+      "funcao": "\"Entradas USB\" (legenda C do manual do equipamento). Serigrafia \"USB1\" legível no diagrama lateral. Norma USB 2.0 (duas portas USB 2.0 Type-A, segundo fontes secundárias).",
       "fonte": [
         "Manual do equipamento disponível em www.digi.pt",
         "Manual do equipamento (guia oficial Digi Espanha — digimobil.es)",
@@ -4584,7 +4584,7 @@
       "id": "usb2",
       "nome": "USB2",
       "face": "lateral esquerda",
-      "posicao": "2.ª porta da lateral esquerda, a seguir à USB1, mais perto da frente (≈ 55 %). Ordem = leitura de diagrama + render; sem foto real da lateral → tratar a ordem como ilustrativa se se dispensar a interpretação do desenho.",
+      "posicao": "2.ª porta da lateral esquerda, a seguir à USB1, mais perto da frente (≈ 55 %). Ordem obtida por leitura de diagrama e imagem do fabricante; sem foto real da lateral → tratar a ordem como ilustrativa se se dispensar a interpretação do desenho.",
       "funcao": "\"Entradas USB\" (legenda C do manual do equipamento). Serigrafia \"USB2\" legível no diagrama lateral. Norma USB 2.0 = fonte secundária.",
       "fonte": [
         "Manual do equipamento disponível em www.digi.pt",
@@ -4609,7 +4609,7 @@
       "nome": "B — Interruptor de alimentação",
       "face": "topo",
       "posicao": "Canto frente-direito do topo (perto da aresta frontal e da aresta direita).",
-      "funcao": "\"Premir para ligar ou desligar.\" Botão redondo com símbolo de energia (⏻). Manual do fabricante: \"Press it to switch between running and standby state.\"",
+      "funcao": "\"Premir para ligar ou desligar.\" Botão redondo com símbolo de energia (⏻). Manual do fabricante: premir para alternar entre o estado de funcionamento e o de espera (standby).",
       "fonte": [
         "Manual do equipamento disponível em www.digi.pt",
         "Especificação do fabricante (ZTE)"
@@ -4861,21 +4861,21 @@
     "fonte": []
   },
   "notas": [
-    "Tipo de equipamento: \"STB IPTV (Set-Top Box IPTV)… a transmissão é feita via IP (internet). De momento temos a R1A e a R2A.\". Android TV (tecla \"Menu principal Android TV\" no comando; menus Android). Serviço/app: DIGI TV.",
+    "Tipo de equipamento: box de TV IPTV (Set-Top Box IPTV — transmissão via IP/Internet) com Android TV (tecla \"Menu principal Android TV\" no comando; menus Android) e aplicação DIGI TV.",
     "Fabricante: ZTE Corporation. A etiqueta fotografada na base também diz \"ZTE CORPORATION — ZTE Plaza, Keji Road South, Hi-Tech Industrial Park, Nanshan District, Shenzhen, Guangdong, P.R.China\". O manual do equipamento PT não nomeia o fabricante.",
     "Etiqueta da base: \"DIGI\", \"R1A\", \"RichMedia Box\", \"POWER RATING: 12V ⎓; 1.0A\", data \"2024-07\", marcação CE, símbolo REEE, QR com legenda \"MAC\", \"MADE IN CHINA\". Valores de SN, MAC e Packing SN não transcritos de propósito.",
     "Dimensões e peso: 108 × 108 × 23 mm (C×L×A) e 0,14 kg — (fontes secundárias; o manual PT da Digi não dá medidas). Aparência nos desenhos/fotos: caixa preta, baixa, topo aproximadamente quadrado.",
     "Especificações técnicas (secundárias): Android TV 12, Amlogic S905Y4, Mali-G31 MP2, 2 GB RAM / 32 GB, HDMI 2.0b, Wi-Fi dual band 2,4 GHz (EN 300 328) e 5 GHz (EN 301 893), Bluetooth, Ethernet 10/100 Mbit/s, vídeo até 3840×2160/4K, PAL/NTSC/720p/1080i/1080p, Dolby Digital/Digital Plus, adaptador 100–240 V~ → +12 V DC, 0–40 ℃, 10–90 % HR.",
-    "LED: só 3 estados documentados (Vermelho = stand by, Verde = a funcionar normalmente, Apagado = não ligada à eletricidade). O manual do equipamento p. 5 acrescenta: \"Liga a Box e aguarda até que a luz do indicador de energia fique verde.\"",
+    "LED: só 3 estados documentados (Vermelho = stand by, Verde = a funcionar normalmente, Apagado = não ligada à eletricidade). O manual do equipamento acrescenta: \"Liga a Box e aguarda até que a luz do indicador de energia fique verde.\"",
     "Portas: 7 no total — 5 no painel traseiro (D–H) e 2 USB-A na lateral esquerda.",
-    "USB: 2 portas USB-A (USB1, USB2) na lateral esquerda vista de frente. A ORDEM ao longo da lateral (USB1 mais perto da traseira, USB2 mais perto da frente) vem de dois diagramas oficiais + render, sem foto real da lateral → tratar como ilustrativa se se dispensar a interpretação do desenho. Norma USB 2.0 = fonte secundária.",
+    "USB: 2 portas USB-A (USB1, USB2) na lateral esquerda vista de frente. A ORDEM ao longo da lateral (USB1 mais perto da traseira, USB2 mais perto da frente) vem de dois diagramas oficiais e de uma imagem do fabricante, sem foto real da lateral → tratar a ordem como ilustrativa se se dispensar a interpretação do desenho. Norma USB 2.0 = fonte secundária.",
     "Canto exacto do furo na base = ILUSTRATIVO (foto sem referência de orientação).",
     "Recetor IR: o manual do equipamento diz que existe (\"Deves apontar para o recetor na tua Box\") mas NÃO o localiza → posição ilustrativa.",
     "Aberturas de ventilação: mencionadas em texto (\"Não bloqueies as aberturas de ventilação\"; \"Retira a cobertura de plástico antes de utilizares…\"), localização não mostrada nas fontes → ilustrativa.",
     "Polaridade/pinout do conector DC: o painel traseiro tem o símbolo de polaridade \"+ … −\", mas não é legível com certeza qual o pino central → não usar.",
     "Comando: configurado por defeito para infravermelhos (apontar ao recetor da box); quando emparelhado por Bluetooth o modo IR é desativado automaticamente.",
     "Instalação: 1) ligar o adaptador à box e à tomada elétrica; 2) ligar o cabo HDMI incluído à box e à TV; 3) ligar a box e aguardar até o indicador de energia ficar verde.",
-    "Conteúdo da embalagem: 1) DIGI TV Box; 2) Comando; 3) 2 pilhas AAA; 4) Cabo HDMI; 5) Adaptador. Sem cabo de rede na lista PT (a \"Guía rápida\" da Digi Espanha de abr. 2026 acrescenta \"Cable de Red\" — só Espanha).",
+    "Conteúdo da embalagem: 1) DIGI TV Box; 2) Comando; 3) 2 pilhas AAA; 4) Cabo HDMI; 5) Adaptador. Sem cabo de rede na lista PT (o guia rápido da Digi Espanha de abr. 2026 acrescenta um cabo de rede — só Espanha).",
     "Segurança: retirar a cobertura de plástico antes de usar; usar o adaptador fornecido; não retirar a tampa; não usar perto de água; superfície plana, sem objetos pesados por cima; não bloquear aberturas de ventilação; não instalar perto de fontes de calor; após desligar aguardar ≥ 15 s antes de voltar a ligar; a tomada do adaptador deve ser facilmente acessível.",
     "Apoio ao cliente: 923 30 90 30 (gratuito na rede DIGI); chat www.digi.pt/apoio-ao-cliente.",
     "Posições: as percentagens de posição nas portas/botões são leituras aproximadas dos desenhos (não medidas); as faces e a ordem traseira estão confirmadas por desenho + foto real, salvo onde indicado como ilustrativo (canto do RESET, recetor IR, ventilação, ordem USB1/USB2 sem foto real da lateral)."
@@ -4887,7 +4887,7 @@
   "slug": "r2a",
   "forma": "caixa",
   "dimensoes": null,
-  "descricao": "Box de TV IPTV (STB — Set-Top Box IPTV) da DIGI, modelo R2A, com Android TV (a guia ES chama à interface inicial 'pantalla de inicio de Google TV') e recetor DVB-T2. Caixa preta, baixa, cantos arredondados (aparência dos desenhos, sem medidas). Painel frontal: logótipo DIGI à esquerda, botão redondo de alimentação (A) e indicador de energia em barra horizontal (B) à direita. Painel traseiro, por esta ordem (vista de trás, esq.→dir.): C RF, D AV, E HDMI, F Ethernet, G USB, H Tomada de Energia (DC+12V). Fabricante: ZTE Corporation (Declaração de Conformidade UE CE20240911009). Embalagem: DIGI TV Box, comando, 2 pilhas AAA, cabo HDMI, cabo de rede e adaptador.",
+  "descricao": "Box de TV IPTV (STB — Set-Top Box IPTV) da DIGI, modelo R2A, com Android TV (o guia oficial da Digi Espanha refere-se ao ecrã inicial do Google TV) e recetor DVB-T2. Caixa preta, baixa, cantos arredondados (aparência dos desenhos, sem medidas). Painel frontal: logótipo DIGI à esquerda, botão redondo de alimentação (A) e indicador de energia em barra horizontal (B) à direita. Painel traseiro, por esta ordem (vista de trás, esq.→dir.): C RF, D AV, E HDMI, F Ethernet, G USB, H Tomada de Energia (DC+12V). Fabricante: ZTE Corporation (Declaração de Conformidade UE CE20240911009). Embalagem: DIGI TV Box, comando, 2 pilhas AAA, cabo HDMI, cabo de rede e adaptador.",
   "portas": [
     {
       "id": "rf",
@@ -4916,7 +4916,7 @@
       "nome": "D — AV (saída de áudio e vídeo composto)",
       "face": "trás",
       "posicao": "2.º na vista de trás, ≈ 40 %",
-      "funcao": "Áudio e vídeo composto para o caso de a TV não suportar HDMI. O manual do equipamento PT diz 'Entrada de áudio e vídeo composto'; a guia ES confirma que é SAÍDA: 'Interfaz de salida de audio y vídeo RCA de 3,5mm'. O cabo desenhado é jack → 3 RCA: VIDEO amarelo, AUDIO L branco, AUDIO R vermelho. O cabo AV não consta da embalagem. 2.º na vista de trás.",
+      "funcao": "Áudio e vídeo composto para o caso de a TV não suportar HDMI. O manual do equipamento PT diz 'Entrada de áudio e vídeo composto'; o guia oficial da Digi Espanha confirma que é SAÍDA ('interface de saída de áudio e vídeo RCA de 3,5 mm'). O cabo desenhado é jack → 3 RCA: VIDEO amarelo, AUDIO L branco, AUDIO R vermelho. O cabo AV não consta da embalagem. 2.º na vista de trás.",
       "fonte": [
         "Manual do equipamento disponível em www.digi.pt",
         "Manual do equipamento (guia oficial Digi Espanha — digimobil.es)"
@@ -4938,7 +4938,7 @@
       "nome": "E — HDMI (saída para a TV)",
       "face": "trás",
       "posicao": "3.º na vista de trás, ao centro (≈ 50 %)",
-      "funcao": "Ligação à TV HD por HDMI; a guia ES diz 'Interfaz de salida HDMI. Opción recomendada de conexión a TV'. O manual do equipamento PT chama-lhe 'Entrada HDMI' (registado como está). Cabo HDMI incluído na embalagem. 3.º na vista de trás, ao centro.",
+      "funcao": "Ligação à TV HD por HDMI; o guia oficial da Digi Espanha confirma 'interface de saída HDMI — opção recomendada de ligação à TV'. O manual do equipamento PT chama-lhe 'Entrada HDMI' (registado como está). Cabo HDMI incluído na embalagem. 3.º na vista de trás, ao centro.",
       "fonte": [
         "Manual do equipamento disponível em www.digi.pt",
         "Manual do equipamento (guia oficial Digi Espanha — digimobil.es)"
@@ -5229,7 +5229,7 @@
       "nome": "▶II",
       "face": "comando",
       "posicao": "comando, linha 5, 3.º",
-      "funcao": "Play/Pausa.",
+      "funcao": "Reproduzir/Pausa.",
       "fonte": [
         "Manual do equipamento disponível em www.digi.pt"
       ],
@@ -5368,7 +5368,7 @@
     },
     {
       "id": "cmd-mute",
-      "nome": "Desativar/ativar som (mute)",
+      "nome": "Desativar/ativar som (Silêncio)",
       "face": "comando",
       "posicao": "comando, linha 8, centro, em baixo",
       "funcao": "Desativar/ativar som.",
@@ -5480,16 +5480,16 @@
   "notas": [
     "O manual do equipamento público só diz 'Se um dispositivo já não estiver a ser utilizado ou precisar de ser substituído, restaura-o para as definições de fábrica', sem procedimento.",
     "LEDs: a box tem um único indicador (B — Indicador de energia, frente); o segundo registo é o indicador luminoso do comando (acessório). Não há estados intermitentes nem outras cores para o LED da box nas fontes.",
-    "Posição do indicador luminoso do comando (ponto no topo-centro do comando) é leitura do desenho e da foto — posição ilustrativa; o manual do equipamento PT não diz a cor (vermelho só na guia ES).",
+    "Posição do indicador luminoso do comando (ponto no topo-centro do comando) é leitura do desenho e da foto — posição ilustrativa; o manual do equipamento PT não diz a cor (vermelho só no guia oficial da Digi Espanha).",
     "Teclas do comando sem legenda nas fontes (não confirmado): VOD, ⟲ (setas em ciclo), ⓘ, FAV e o ícone de lupa — função não descrita.",
     "Comando: configurado por defeito para infravermelhos ('apontar para o recetor na tua Box'); quando emparelhado via Bluetooth o modo IR é desativado automaticamente. Emparelhamento: premir OK + VOL− em simultâneo durante 3 segundos.",
     "Ícone da tecla de voz: pontos coloridos do Google Assistant no desenho do manual do equipamento PT; microfone nas fotos reais.",
     "RF: presente e serigrafiado, mas o manual do equipamento PT avisa 'Esta tomada não deve ser utilizada'; em Espanha é usada para TDT local via app 'DIGITAL TV'.",
-    "Cabo de rede incluído na embalagem mas o manual do equipamento PT não tem passo de ligação; as guias ES têm ('Paso 5 — Conecta el STB a la red Wi-Fi o con el cable Ethernet'; 'recomendamos conectarlo mediante el cable de red').",
+    "Cabo de rede incluído na embalagem, mas o manual do equipamento PT não tem passo de ligação; os guias oficiais da Digi Espanha incluem esse passo (ligar a box à rede Wi-Fi ou por cabo Ethernet, recomendando a ligação por cabo de rede).",
     "Modelo-base: família ZTE ZXV10 B836CT (caixa/frente/traseira iguais ao B836CTSI-A21, com AV 3,5 mm em vez de SPDIF/Video Out e RF liso em vez de F); 'Model ID B836CT-A17' só de terceiros — não verificado.",
     "Alimentação: 12 V ⎓ 1,0 A; pino central positivo (símbolo serigrafado '+ –●–( −').",
     "Wi-Fi: 2,4 GHz e 5 GHz (EN 300 328 + EN 301 893); norma Wi-Fi exacta não dita. O manual do equipamento PT só mostra o ícone Wi-Fi (azul) no diagrama traseiro, sem texto explicativo.",
-    "Interface: Android TV (menus 'Definições → Preferências do dispositivo → Acerca de…'); a guia ES chama à interface inicial 'pantalla de inicio de Google TV' e o arranque é 'androidtv'. O manual do equipamento PT não usa a expressão 'Android TV'.",
+    "Interface: Android TV (menus 'Definições → Preferências do dispositivo → Acerca de…'); o guia oficial da Digi Espanha chama à interface inicial 'ecrã inicial do Google TV' e o arranque é 'androidtv'. O manual do equipamento PT não usa a expressão 'Android TV'.",
     "Dimensões e peso: não confirmados nas fontes (só aparência dos desenhos: caixa preta, baixa, cantos arredondados; topo aproximadamente retangular).",
     "Especificações técnicas não confirmadas nas fontes: versão do Android TV, chipset, RAM/armazenamento, norma Wi-Fi exacta, resolução máxima/HDR, versões HDMI/USB/Bluetooth, corrente do adaptador (só 'DC+12V' no guia PT).",
     "Dados de terceiros — 148 × 100 × 31,5 mm; Amlogic S905Y4; 2 GB/32 GB; Android TV 12→14; HDR10; AV1; Widevine L1; Ethernet 100 Mbps — NÃO promovidos a confirmado.",
@@ -5498,10 +5498,10 @@
     "Visto de frente, o RF fica atrás do lado direito e a tomada de energia atrás do lado esquerdo.",
     "Instalação: 1. Liga o adaptador à Box e depois à tomada elétrica; 2. Liga o cabo HDMI incluído na embalagem à Box e depois à TV; 3. Liga a Box e aguarda até que a luz do indicador de energia fique verde. Tempo de arranque exacto não indicado.",
     "Embalagem: 1. DIGI TV Box; 2. Comando; 3. 2 pilhas AAA; 4. Cabo HDMI; 5. Cabo de Rede; 6. Adaptador. (A versão ES Jan 2025 tinha 5 itens, sem cabo de rede.)",
-    "Configurações iniciais: sincronizar o comando; ligar a rede Wi-Fi ou cabo RJ45 ('aconselhável para uma melhor experiência!'); instrução breve; conta Google opcional. Login na app DIGI TV por PIN/QR ou credenciais por e-mail.",
+    "Configurações iniciais: sincronizar o comando; ligar à rede Wi-Fi ou por cabo Ethernet RJ45 (ligação por cabo recomendada); instrução breve; conta Google opcional. Início de sessão na aplicação DIGI TV por PIN/código QR ou credenciais enviadas por e-mail.",
     "Segurança: retirar a cobertura de plástico antes de usar (ventilação); usar o adaptador fornecido; não retirar a tampa; não usar perto de água; limpar com pano seco; superfície plana, sem objetos pesados por cima; não bloquear aberturas de ventilação; após desativação aguardar ≥15 s antes da próxima ligação.",
     "Apoio ao cliente: 923 30 90 30; www.digi.pt/apoio-ao-cliente.",
-    "Sem foto real da traseira do R2A nas fontes (só renders); o tipo de conector RF (IEC de encaixe, fêmea) resulta do desenho e da comparação com a família ZTE B836CT."
+    "Sem foto real da traseira do R2A nas fontes (só desenhos 3D); o tipo de conector RF (IEC de encaixe, fêmea) resulta do desenho e da comparação com a família ZTE B836CT."
   ]
 }</script>
 
@@ -5510,7 +5510,7 @@
   "slug": "jc22",
   "forma": "caixa",
   "dimensoes": null,
-  "descricao": "Box de TV por cabo (CATV) da DIGI, designada 'DIGI TV Box JC22' — receptor DVB-C segundo o manual OEM ('This product is a DVB-C receiver.' / 'Este produto é um receptor DVB-C.'). Caixa horizontal, planta quase quadrada, cantos arredondados, cor escura (cinzento-antracite/preto pelas fotos; sem nome de cor nas fontes). Topo serigrafado 'Dolby Audio' (canto traseiro-esquerdo), 'HDMI' (canto traseiro-direito) e 'DIGI' (centro), com 3 teclas alongadas (CH+, CH−, ⏻) empilhadas junto à aresta direita. Painel traseiro com CABLE IN (coaxial IEC), ETHERNET, S/PDIF, HDMI, AV e DC IN (12V ⎓ 1.0A); USB 2.0 na lateral esquerda. Sem visor de dígitos (confirmado por fotos das 6 faces) e sem LED documentado nas fontes. Operada por comando infravermelhos (2 × AAA) e menu OSD no ecrã da TV; senha/PIN predefinido 0000. Fabricante: Shenzhen Jiuzhou Electric Co., Ltd.",
+  "descricao": "Box de TV por cabo (CATV) da DIGI, designada 'DIGI TV Box JC22' — receptor DVB-C segundo o manual do fabricante ('Este produto é um receptor DVB-C.'). Caixa horizontal, planta quase quadrada, cantos arredondados, cor escura (cinzento-antracite/preto pelas fotos; sem nome de cor nas fontes). Topo serigrafado 'Dolby Audio' (canto traseiro-esquerdo), 'HDMI' (canto traseiro-direito) e 'DIGI' (centro), com 3 teclas alongadas (CH+, CH−, ⏻) empilhadas junto à aresta direita. Painel traseiro com CABLE IN (coaxial IEC), ETHERNET, S/PDIF, HDMI, AV e DC IN (12V ⎓ 1.0A); USB 2.0 na lateral esquerda. Sem visor de dígitos (confirmado por fotos das 6 faces) e sem LED documentado nas fontes. Operada por comando infravermelhos (2 × AAA) e menu OSD no ecrã da TV; senha/PIN predefinido 0000. Fabricante: Shenzhen Jiuzhou Electric Co., Ltd.",
   "portas": [
     {
       "id": "cable-in",
@@ -5559,7 +5559,7 @@
       "nome": "S/PDIF",
       "face": "traseira",
       "posicao": "3.º conector a partir da esquerda na vista de trás.",
-      "funcao": "Saída de áudio digital óptico. Legenda impressa no guia: 'Entrada áudio óptico' (o manual do equipamento chama 'Entrada'); o manual OEM diz 'for digital audio output' e a camada de texto oculta do PDF diz 'Interface ótica para saída de áudio digital'. Posição: 3.º conector a partir da esquerda na vista de trás.",
+      "funcao": "Saída de áudio digital óptico. Legenda impressa no manual do equipamento: 'Entrada áudio óptico', mas o manual do fabricante confirma que se trata de saída de áudio digital. Posição: 3.º conector a partir da esquerda na vista de trás.",
       "fonte": [
         "Manual do equipamento disponível em www.digi.pt",
         "Manual do equipamento (guia oficial Digi Roménia)"
@@ -5603,7 +5603,7 @@
       "nome": "AV",
       "face": "traseira",
       "posicao": "5.º conector a partir da esquerda na vista de trás (2.º a partir da direita), ligeiramente mais baixo que os outros; por cima dele está o autocolante 'secured by irdeto'.",
-      "funcao": "Saída de vídeo e áudio composto para a TV: conector jack redondo pequeno (3,5 mm pelo desenho) → cabo com 3 fichas RCA (VIDEO amarelo, AUDIO L branco, AUDIO R vermelho). Legenda impressa: 'Entrada de áudio e vídeo composto'; OEM: 'Composite video & audio output'. Posição: 5.º conector a partir da esquerda na vista de trás (2.º a partir da direita), ligeiramente mais baixo que os outros; por cima dele está o autocolante 'secured by irdeto'.",
+      "funcao": "Saída de vídeo e áudio composto para a TV: conector jack redondo pequeno (3,5 mm pelo desenho) → cabo com 3 fichas RCA (VIDEO amarelo, AUDIO L branco, AUDIO R vermelho). Legenda impressa no manual do equipamento: 'Entrada de áudio e vídeo composto'; o manual do fabricante confirma que é saída de vídeo e áudio composto. Posição: 5.º conector a partir da esquerda na vista de trás (2.º a partir da direita), ligeiramente mais baixo que os outros; por cima dele está o autocolante 'secured by irdeto'.",
       "fonte": [
         "Manual do equipamento disponível em www.digi.pt",
         "Manual do equipamento (guia oficial Digi Roménia)"
@@ -5647,7 +5647,7 @@
       "nome": "USB",
       "face": "lateral esquerda",
       "posicao": "ligeiramente atrás do centro da lateral esquerda (~40 % do comprimento a partir da traseira), à cavalo da junta entre a tampa e a base.",
-      "funcao": "Entrada USB — USB 2.0, alimentação 5V, máximo 500 mA; serigrafia 'USB' por cima do conector. Posição: ligeiramente atrás do centro da lateral esquerda (~40 % do comprimento a partir da traseira), à cavalo da junta entre a tampa e a base. Função exacta não descrita; gravação PVR para USB não confirmada (o comando tem teclas Gravar/Pausar/Play).",
+      "funcao": "Entrada USB — USB 2.0, alimentação 5V, máximo 500 mA; serigrafia 'USB' por cima do conector. Posição: ligeiramente atrás do centro da lateral esquerda (~40 % do comprimento a partir da traseira), à cavalo da junta entre a tampa e a base. Função exacta não descrita; gravação PVR para USB não confirmada (o comando tem teclas Gravar/Pausar/Reproduzir).",
       "fonte": [
         "Manual do equipamento disponível em www.digi.pt",
         "Manual do equipamento (guia oficial Digi Roménia)"
@@ -5697,7 +5697,7 @@
       "nome": "⏻ (Standby/Ligar ON)",
       "face": "topo",
       "posicao": "3.ª (mais à frente) da coluna de 3 teclas junto à aresta direita do topo; espaço ligeiramente maior antes dela.",
-      "funcao": "Standby/Ligar ON — tecla igual às anteriores, com símbolo de energia. Posição: 3.ª (mais à frente) da coluna de 3 teclas junto à aresta direita do topo; espaço ligeiramente maior antes dela. OEM: 'The first button near the front panel' = Standby.",
+      "funcao": "Standby/Ligar ON — tecla igual às anteriores, com símbolo de energia. Posição: 3.ª (mais à frente) da coluna de 3 teclas junto à aresta direita do topo; espaço ligeiramente maior antes dela. Manual do fabricante: 'o primeiro botão junto ao painel frontal' = Standby.",
       "fonte": [
         "Manual do equipamento disponível em www.digi.pt",
         "Manual do equipamento (guia oficial Digi Roménia)"
@@ -5707,7 +5707,7 @@
     },
     {
       "id": "rc-01",
-      "nome": "Desativar/ativar som (mute)",
+      "nome": "Desativar/ativar som (Silêncio)",
       "face": "comando",
       "posicao": "Linha 1: mute (esq.) · ⏻ (dir., vermelho na foto).",
       "funcao": "Desativar/ativar o som (silenciar). Tecla no canto esquerdo da linha 1 do comando; serigrafia 'mute'.",
@@ -5852,7 +5852,7 @@
     },
     {
       "id": "rc-13",
-      "nome": "Play (▶)",
+      "nome": "Reproduzir (▶)",
       "face": "comando",
       "posicao": "Linha 9: ◀◀ · ▶ · ▶▶ · SUB-T.",
       "funcao": "Reproduzir.",
@@ -6024,24 +6024,23 @@
     "fonte": []
   },
   "notas": [
-    "Janela retangular escura translúcida na face frontal, lado direito (ocupa a altura da faixa frontal) — existe, confirmada por foto real e render OEM, mas a função NÃO é descrita em nenhuma fonte (receptor IV / LED por confirmar).",
+    "Janela retangular escura translúcida na face frontal, lado direito (ocupa a altura da faixa frontal) — existe, confirmada por foto real e imagem do fabricante, mas a função NÃO é descrita em nenhuma fonte (receptor IV / LED por confirmar).",
     "Pequeno elemento circular na ponta esquerda de cada tecla do topo — nas fotos reais é relevo moldado da tecla, não indicador; o manual do equipamento não diz que seja LED.",
-    "Norma: 'This product is a DVB-C receiver.' / 'Este produto é um receptor DVB-C.'.",
+    "Norma: 'Este produto é um receptor DVB-C.' (manual do fabricante).",
     "CABLE IN — conector coaxial IEC de encaixe (IEC 169-2): manga metálica cilíndrica lisa, saliente, sem rosca nem sextavado, com contacto central. Género macho/fêmea: não confirmado. Discrepância: o diagrama de instalação desenha a ponta do cabo como ficha F roscada → prevalecem as fotos reais (IEC).",
     "Polaridade: símbolo ⊖–C•–⊕ impresso (leitura convencional: centro positivo); não dito em texto.",
-    "Legendas do manual do equipamento chamam 'Entrada' a S/PDIF, HDMI e AV, mas o diagrama de instalação e o manual OEM confirmam que são saídas; a camada de texto oculta do PDF tem as versões 'saída'.",
-    "USB — USB 2.0, alimentação 5V, máximo 500 mA, na lateral esquerda. Gravação PVR para USB: NÃO confirmado (o comando tem teclas Gravar/Pausar/Play, mas o manual do equipamento não diz que a gravação é feita em USB).",
+    "As legendas do manual do equipamento chamam 'Entrada' a S/PDIF, HDMI e AV, mas o diagrama de instalação e o manual do fabricante confirmam que são saídas.",
+    "USB — USB 2.0, alimentação 5V, máximo 500 mA, na lateral esquerda. Gravação PVR para USB: NÃO confirmado (o comando tem teclas Gravar/Pausar/Reproduzir, mas o manual do equipamento não diz que a gravação é feita em USB).",
     "Uso exacto não descrito. No diagrama de instalação a Ethernet aparece sem cabo ligado.",
-    "Dimensões e peso: não confirmados nas fontes (só estimativa ~13–14 cm de lado pelas réguas em perspectiva nas fotos — não usar como facto). Proporções observadas: planta quase quadrada, altura baixa, cantos arredondados.",
-    "Autocolante 'secured by irdeto' na traseira, por cima da tomada AV, entre HDMI e DC — visto em 2 unidades; OEM declara CAS Irdeto. Não se sabe se todas as unidades o têm.",
+    "Dimensões e peso: não confirmados nas fontes públicas. Proporções observadas: planta quase quadrada, altura baixa e cantos arredondados.",
+    "Autocolante 'secured by irdeto' na traseira, por cima da tomada AV, entre HDMI e DC — visto em 2 unidades; o fabricante declara CAS Irdeto. Não se sabe se todas as unidades o têm.",
     "Conteúdo da embalagem: 1 DIGI TV Box, 2 Comando, 3 2 Pilhas AAA, 4 Cabo HDMI, 5 Adaptador. Sem cabo de rede nem cabo AV/coaxial listados.",
     "Instalação: cabo coaxial da rede → CABLE IN; HDMI → TV; AV (jack) → 3 RCA da TV; adaptador de tomada → DC.",
     "Primeira configuração: idioma OSD (Romeno/Espanhol/Português/Italiano/Holandês/Francês/Alemão/Inglês) → país (Roménia/Espanha/Portugal/Itália/Bélgica) → 'Inicia a procura de canal' OK/Cancel.",
     "Procura de canais: MENU → 'Definição' → PIN 0000 → 'Instalação' → 'Pesquisa automática' → OK.",
     "Segurança: não retirar a tampa; não usar perto de água; não bloquear as aberturas de ventilação (localização das aberturas não indicada no texto); desligar em trovoadas e em longos períodos de não utilização; longe de fontes de calor; só acessórios especificados pelo fabricante; não desligar durante atualizações de sistema. Símbolo REEE.",
     "Apoio ao cliente: telefone 923 30 90 30 (gratuito na rede DIGI); chat https://www.digi.pt/apoio-ao-cliente.",
-    "Marcas: Dolby Audio ('Manufactured under license from Dolby Laboratories') e HDMI (The terms HDMI, HDMI High-Definition Multimedia Interface, HDMI Trade dress and the HDMI Logos são marcas da HDMI Licensing Administrator, Inc.).",
-    "Todos os factos foram lidos nas imagens renderizadas; o texto oculto só é citado como nota.",
+    "Marcas: Dolby Audio (fabricado sob licença da Dolby Laboratories) e HDMI (os termos HDMI e HDMI High-Definition Multimedia Interface, a imagem comercial HDMI e os logótipos HDMI são marcas da HDMI Licensing Administrator, Inc.).",
     "O título 'Painel frontal' do manual do equipamento designa um desenho em planta do TOPO (não da face frontal). No desenho em planta a frente é a aresta inferior.",
     "Traseira (esq.→dir. na vista de trás): CABLE IN, ETHERNET, S/PDIF, HDMI, AV, DC IN. Lateral esquerda: USB. Frente: janela escura translúcida à direita. Convenção 'esq./dir.' visto de frente, salvo indicação de 'vista de trás'.",
     "Ilustrativo que se mantém: dimensões/proporções exactas; lateral direita (sem vista dedicada); função da janela frontal e do furo da base."
@@ -6403,28 +6402,26 @@
   },
   "notas": [
     "Equipamento: telefone fixo sem fios Motorola C1001CB — designação Digi \"Telefone fixo C1001CB\"; o manual do equipamento abrevia para \"C1CB\". Conjunto de duas peças: terminal sem fios (\"dispositivo sem fios\") + base.",
-    "Etiqueta da base (foto): \"motorola / Model: Motorola C1001CB / Digital Cordless Telephone / P/N: E07000K52B1AES03 / S/N: 2408ES 101993 / Made in China\", marcação CE e símbolo REEE (contentor riscado). O S/N é de uma unidade concreta, não é característica do modelo.",
+    "Etiqueta da base (foto): \"motorola / Model: Motorola C1001CB / Digital Cordless Telephone / P/N: E07000K52B1AES03 / Made in China\", marcação CE e símbolo REEE (contentor riscado). O número de série (S/N) varia consoante a unidade e não é transcrito.",
     "Serviço: Voz Fixa Digi (VoIP no router). Ligação típica: cabo RJ11 da base do terminal à porta Phone1 do router.",
-    "Tecnologia DECT confirmada pelo fabricante: \"DECT cordless phone without Telephone Answering Machine (C100xCB)\" — sem atendedor telefónico.",
+    "Tecnologia DECT confirmada pelo fabricante: telefone sem fios DECT sem atendedor de chamadas automático (série C100xCB).",
     "Fabricante: Motorola (marca); fabricado sob licença por Meizhou Guo Wei Electronics Co., Ltd. (China).",
     "Rádio: 1880–1900 MHz, 250 mW máx.; o modo ECO reduz potência e consumo.",
     "Alcance: até 300 m no exterior com linha de vista; normalmente até 50 m com a base no interior; betão/pedra reduzem muito.",
     "Capacidades: agenda 50 nomes+números (nome ≤12 caracteres, número ≤24 dígitos); lista de chamadas 20; lista de remarcação 10; bloqueio de 10 números + por tipo; até 4 terminais por base. REN: 1 (base), 0 adicionais, total 4.",
-    "Pilhas: 2× Ni-MH AAA recarregáveis de 300 mAh (\"300 mA\" é gralha já no PT do fabricante). Compartimento na parte de trás do terminal, com tampa \"1 Premir para baixo / 2 Deslizar\". Primeiro carregamento: pelo menos 16 horas contínuas. A base carrega o terminal no berço (\"place the handset on the base to charge for at least 16 hours\").",
+    "Pilhas: 2× Ni-MH AAA recarregáveis de 300 mAh ('300 mA' é gralha no manual em português do fabricante). Compartimento na parte de trás do terminal, com tampa '1 Premir para baixo / 2 Deslizar'. Primeiro carregamento: pelo menos 16 horas contínuas. A base carrega o terminal no berço ('colocar o terminal na base para carregar durante pelo menos 16 horas').",
     "Conteúdo da embalagem: dispositivo sem fios e base; adaptador; cabo de linha telefónica; 2 pilhas Ni-MH recarregáveis; guia rápido de instalação. Conjunto múltiplo acrescenta: dispositivo sem fios e carregador, 2 pilhas Ni-MH e adaptador para o carregador. \"Importante: Utiliza apenas o cabo de linha telefónica fornecido.\"",
-    "Carregador (apenas conjunto múltiplo — variante, não modelado como equipamento): face inferior com uma tomada (ícone de adaptador), canal para o cabo, 4 pés redondos e etiqueta retangular.",
-    "Sem mãos-livres: o ícone de altifalante do visor está anotado \"O mãos-livres está ligado (não aplicável ao C1CB)\" e não existe tecla de altifalante no diagrama; reconfirmado pelo fabricante (a lista de funções do C1CB não tem \"Speakerphone\"; a do C1CB+ tem).",
+    "Carregador adicional (apenas em conjuntos múltiplos): face inferior com tomada para o adaptador, canal para o cabo, 4 pés redondos e etiqueta retangular.",
+    "Sem mãos-livres: o ícone de altifalante do visor está anotado 'O mãos-livres está ligado (não aplicável ao C1CB)' e não existe tecla de altifalante no diagrama; reconfirmado pelo fabricante (a lista de funções do C1CB não inclui mãos-livres; a variante C1CB+ inclui).",
     "Visor LCD — ícones: sinal; MODO ECO (barras com \"E\"); ECO PLUS (folha); toque desligado (sino/nota riscada); chamada perdida; chamada (fixo ao realizar / intermitente para recebida ou interna); chamada recebida na lista de chamadas (←); chamada recebida na lista de remarcação (→); mãos-livres (n/a ao C1CB); menu aberto; teclado bloqueado (cadeado); alarme; correio de voz; agenda aberta; número com mais de 12 dígitos (◀ ▶); estado das pilhas (roda durante o carregamento).",
     "Visor LCD — níveis da pilha (texto literal do manual do equipamento): 3 barras \"A bateria está totalmente carregada\"; 2 barras \"A bateria está totalmente carregada\" (repetição); 1 barra \"A bateria está fraca\"; vazio \"Fica intermitente quando a pilha está quase totalmente carregada\". Correção do fabricante: totalmente carregada / parcialmente carregada / fraca / intermitente quando quase descarregada.",
-    "Visor LCD — linha central: \"HANDSET\" + número do dispositivo; em modo de espera, premir sem soltar MENU/OK alterna entre o ecrã de inatividade (nome do dispositivo) e a hora. Frase truncada do manual do equipamento completada pelo fabricante: \"…para indicar que está registado na base\".",
+    "Visor LCD — linha central: \"HANDSET\" (terminal) + número do dispositivo; em modo de espera, premir sem soltar MENU/OK alterna entre o ecrã de inatividade (nome do dispositivo) e a hora. Frase truncada do manual do equipamento completada pelo fabricante: \"…para indicar que está registado na base\".",
     "Retroiluminação (observada em foto, não descrita em texto): em modo DND o visor aparece azul com o texto \"NÃO PERTURBAR\"; em modo normal aparece verde-acinzentado/apagado com data/hora (\"10/10 11:30\").",
     "A ausência de LED na base não é afirmada explicitamente pelo guia. Os indicadores são os ícones do visor LCD (ver notas anteriores).",
     "Reset: sem botão físico de reset no terminal nem na base; reposição por software no menu do dispositivo (ADVANCED SET → RESET — apaga listas de chamadas e remarcação, mantém a agenda) e reinício da base por desligamento da alimentação (~15 s).",
     "Espera após reset: não confirmado nas fontes para a reposição por menu (o manual do equipamento não dá tempos). Único tempo dado: ~15 s de espera no reinício da base, sem pilhas e sem alimentação.",
     "O telefone configura-se pelo menu do dispositivo; a linha liga-se à porta Phone1 do router.",
     "Registo de terminais: premir sem soltar o botão A da base durante 5 s → modo de registo durante 90 s; PIN de 4 dígitos, predefinido 0000.",
-    "Vale o título e a marcação \"R\"; a função real vem do fabricante (ver botão G).",
-    "Gralhas do manual do equipamento (transcritas, não corrigidas em silêncio): \"telefone fiz\", \"espra\", \"carcacteres\", \"chamamdas\", \"nou no meu\", \"dimunir\", \"da o teu operador\", \"urna chamada\", \"300 mA\" sem \"h\", frase truncada \"para indicar que está\".",
     "Frente da base: berço para o terminal, com logótipo \"motorola\" na face frontal. Cor da unidade real: preta (terminal e base), pelas fotos.",
     "Dimensões: não confirmado nas fontes. Peso: não confirmado nas fontes. Material: não confirmado nas fontes.",
     "Forma: telefone — terminal sem fios + base (conjunto de duas peças), como nas fontes.",
@@ -6433,8 +6430,7 @@
     "Conector da tomada do adaptador: o desenho do manual do equipamento mostra o cabo do adaptador a terminar num conector modular (tipo ficha telefónica), não num jack DC cilíndrico; o tipo exacto não é nomeado em nenhuma fonte → conector não confirmado nas fontes.",
     "Primeira utilização: quando o dispositivo é associado à base pela primeira vez, apresenta os idiomas disponíveis (a rolar); preme Menu/OK para selecionar e depois define a data e a hora.",
     "Verificar o cabo RJ11 (RJ11 do telefone → Phone1 do router; o outro extremo na base). Não toca ao receber chamadas → verificar se está em modo DND (Do not Disturb / Não Perturbar).",
-    "Apoio: telefone 923 30 90 30 (gratuito para a rede DIGI) e 923 30 90 20 (clientes com necessidades especiais); chat online www.digi.pt/apoio-ao-cliente.",
-    "Material da variante C1CB+ (Telcomdis/dnd.hu) usado só como contexto, não como facto."
+    "Apoio: telefone 923 30 90 30 (gratuito para a rede DIGI) e 923 30 90 20 (clientes com necessidades especiais); chat online www.digi.pt/apoio-ao-cliente."
   ]
 }</script>
 
@@ -6463,7 +6459,7 @@ const CABO = {
   'USB-C':  { nome: 'Cabo USB Type-C', funcao: 'Partilha/armazenamento USB.' },
   'DC':     { nome: 'Cabo de alimentação (barril DC)', funcao: 'Alimentação do equipamento.' },
   'TS9':    { nome: 'Cabo de antena TS9', funcao: 'Antena externa 5G (instalada por técnico).' },
-  // ronda 2 (boxes de TV e coaxial)
+  // boxes de TV e coaxial
   'HDMI':     { nome: 'Cabo HDMI', funcao: 'Liga a box à TV (imagem e som digital).' },
   'COAX-F':   { nome: 'Cabo coaxial (ficha F de rosca)', funcao: 'Sinal de TV por cabo (CATV/RF).' },
   'COAX-IEC': { nome: 'Cabo coaxial (ficha IEC de encaixe)', funcao: 'Sinal de TV por cabo (CATV/RF).' },
@@ -6949,10 +6945,10 @@ const NOTA_LED_GUIA = `<div class="caixa aviso"><b>Estados não confirmados nas 
 <div class="caixa info"><b>Nota visual do manual do equipamento</b>Depois de ligar o router, "aguarda alguns minutos até que os indicadores coincidam com a imagem": a imagem mostra os 4 indicadores (eco, Internet, Phone, Wi-Fi) a <b>verde</b> — é o estado esperado após ligar. Se tiver serviço de voz contratado, o indicador <b>Phone</b> também se acende. Uma imagem estática não distingue fixo de intermitente.</div>
 <p style="font-size:13px;color:var(--txt2)">Fotografia do equipamento ligado: Internet e Phone verdes; o ponto do eco e o LED Wi-Fi aparecem apagados. A tabela POWER/LOS/PON genérica de ONT é <b>não</b> se aplica a estes LEDs — o F8748 nem tem LEDs POWER/LOS/PON.</p>`;
 
-const NOTA_ECO_CAMPO = `<div class="caixa campo"><b>Nota prática</b>No F8748, o modo Eco (botão/LED Eco) pode deitar a rede toda abaixo. Numa rede em baixo, verificar <b>cedo</b> o LED/botão Eco.</div>`;
+const NOTA_ECO_CAMPO = `<div class="caixa campo"><b>Nota prática</b>No F8748, o modo Eco (poupança de energia) pode deitar a rede toda abaixo. Numa rede em baixo, verificar <b>cedo</b> o círculo 'eco' da frente, com o LED de poupança de energia no centro (função de botão não confirmada).</div>`;
 const NOTA_ECO_INTERP = `<div class="caixa aviso"><b>Interpretação: botão + LED</b>O círculo "eco" da frente é interpretado como <b>botão Eco</b> com o <b>LED Eco</b> no ponto central. A especificação ZTE lista um botão Eco e um LED Eco; nenhuma fonte diz em texto que são este círculo.</div>`;
 
-const NOTA_ECO_R2 = `<div class="caixa aviso"><b>Círculo "eco": elemento visual</b>O ponto central do círculo é o LED de poupança de energia (confirmado pelo manual do equipamento Digi). A especificação ZTE lista um botão Eco, mas nenhuma fonte diz que este círculo é esse botão — <b>não é apresentado como botão funcional</b>.</div>`;
+const NOTA_ECO_EXT = `<div class="caixa aviso"><b>Círculo "eco": elemento visual</b>O ponto central do círculo é o LED de poupança de energia (confirmado pelo manual do equipamento Digi). A especificação ZTE lista um botão Eco, mas nenhuma fonte diz que este círculo é esse botão — <b>não é apresentado como botão funcional</b>.</div>`;
 
 function notasExtra(id) {
   const r = DADOS.reset;
@@ -6976,9 +6972,9 @@ function notasExtra(id) {
       <ul class="pontos"><li>Com a ONT <b>ligada</b></li><li>Palito/clip no furo RESET</li><li>Pressionar <b>5 a 10 s</b></li></ul>
       <div class="caixa info"><b>Espera após reinício/reset</b>Aguardar <b>~3 a 5 minutos</b> (PON) / ~3 minutos (LOS) antes de concluir.</div>
       <p style="font-size:13px;color:var(--txt2)">${esc(r.localizacao)}</p>`;
-    case 'eco': return (LEDS_R2 ? NOTA_ECO_R2 : NOTA_ECO_INTERP) + NOTA_ECO_CAMPO;
-    case 'led-eco': return LEDS_R2 ? NOTA_ECO_R2 + NOTA_LED_R2() + NOTA_ECO_CAMPO : NOTA_ECO_INTERP + NOTA_LED_GUIA + NOTA_ECO_CAMPO;
-    case 'led-internet': case 'led-phone': case 'led-wifi': return LEDS_R2 ? NOTA_LED_R2() : NOTA_LED_GUIA;
+    case 'eco': return (LEDS_EXT ? NOTA_ECO_EXT : NOTA_ECO_INTERP) + NOTA_ECO_CAMPO;
+    case 'led-eco': return LEDS_EXT ? NOTA_ECO_EXT + NOTA_LED_EXT() + NOTA_ECO_CAMPO : NOTA_ECO_INTERP + NOTA_LED_GUIA + NOTA_ECO_CAMPO;
+    case 'led-internet': case 'led-phone': case 'led-wifi': return LEDS_EXT ? NOTA_LED_EXT() : NOTA_LED_GUIA;
     case 'etiqueta': return `<div class="caixa info"><b>Manual do equipamento</b>O nome da rede (SSID) e a senha Wi-Fi estão na parte inferior do router.</div>
       <p>Campos visíveis na etiqueta real do equipamento: WIFI(2.4G), WIFI(5G), "Clave", QR 2.4G e 5G, "Wi-Fi 7 CERTIFIED". Os valores reais <b>não</b> foram transcritos de propósito (no modelo aparecem como ••••).</p>`;
   }
@@ -6998,14 +6994,14 @@ for (const p of DADOS.portas) ELEMENTOS[p.id] = { ...p };
 for (const b of DADOS.botoes) ELEMENTOS[b.id] = { ...b };
 for (const l of DADOS.leds) ELEMENTOS[l.id] = { ...l, funcao: l.funcao ?? 'Indicador luminoso (' + l.nome + ').' };
 ELEMENTOS.etiqueta = ETIQUETA;
-// Ronda 2 (página multi-equipamento): estados dos LEDs da tabela específica do modelo — manual do equipamento Digi
+// Página multi-equipamento: estados dos LEDs da tabela específica do modelo — manual do equipamento Digi
 // da mesma variante (documento ZTE). Só se aplica se o bloco existir; o piloto aprovado fica como está.
-const LEDS_R2 = document.getElementById('f8748-leds-r2') ? lerJSON('f8748-leds-r2') : null;
-if (LEDS_R2) {
-  for (const [id, est] of Object.entries(LEDS_R2.leds)) {
+const LEDS_EXT = document.getElementById('f8748-leds-ext') ? lerJSON('f8748-leds-ext') : null;
+if (LEDS_EXT) {
+  for (const [id, est] of Object.entries(LEDS_EXT.leds)) {
     if (!ELEMENTOS[id]) continue;
     ELEMENTOS[id].estados = est; ELEMENTOS[id].confirmado = true;
-    ELEMENTOS[id].fonte = ELEMENTOS[id].fonte + '; ' + LEDS_R2.fonte;
+    ELEMENTOS[id].fonte = ELEMENTOS[id].fonte + '; ' + LEDS_EXT.fonte;
   }
   for (const id of ['led-eco', 'led-internet', 'led-phone', 'led-wifi']) delete A_CONFIRMAR[id];
   A_CONFIRMAR.eco = { selo: 'Função de botão não confirmada — elemento visual', curto: 'função de botão a confirmar' };
@@ -7017,10 +7013,10 @@ if (LEDS_R2) {
     'led-wifi': 'Posição confirmada pelas imagens; identificação e estados confirmados no manual do equipamento Digi.',
   });
 }
-const tabelaConjunto = () => LEDS_R2 ? `<h3>Os 3 indicadores em conjunto (Internet, Phone, Wi-Fi)</h3><table><tr><th>Estado</th><th>Significado</th></tr>` +
-  LEDS_R2.leds.conjunto.map((x) => `<tr><td>${escH(x.estado)}</td><td>${escH(x.significado)}</td></tr>`).join('') + `</table>
+const tabelaConjunto = () => LEDS_EXT ? `<h3>Os 3 indicadores em conjunto (Internet, Phone, Wi-Fi)</h3><table><tr><th>Estado</th><th>Significado</th></tr>` +
+  LEDS_EXT.leds.conjunto.map((x) => `<tr><td>${escH(x.estado)}</td><td>${escH(x.significado)}</td></tr>`).join('') + `</table>
   <p style="font-size:13px;color:var(--txt2)">O F8748 não tem LEDs POWER/LOS/PON: as falhas de fibra aparecem no indicador <b>Internet</b> (vermelho fixo ou intermitente).</p>` : '';
-const NOTA_LED_R2 = () => `<div class="caixa info"><b>Fonte dos estados</b>${escH(LEDS_R2.fonte)}.</div>` + tabelaConjunto();
+const NOTA_LED_EXT = () => `<div class="caixa info"><b>Fonte dos estados</b>${escH(LEDS_EXT.fonte)}.</div>` + tabelaConjunto();
 
 // Cabos (requisito novo): conector derivado do "tipo" de cada porta pela tabela de correspondência
 const NOME_CABO_F8748 = { '10ge': 'Cabo Ethernet RJ45 CAT6', 'ge1': 'Cabo Ethernet RJ45 CAT5e/CAT6', 'ge2': 'Cabo Ethernet RJ45 CAT5e/CAT6', 'ge3': 'Cabo Ethernet RJ45 CAT5e/CAT6' };
@@ -7250,7 +7246,7 @@ function htmlFicha() {
     <tr><th>Portas LAN</th><td>1x 10GE + 3x GE (RJ-45)</td></tr>
     <tr><th>Telefone</th><td>1x FXS RJ-11 <small>(o equipamento mostra Phone1 e Phone2 — ver Phone2)</small></td></tr>
     <tr><th>USB</th><td>1x USB 2.0</td></tr>
-    <tr><th>Botões</th><td>Wi-Fi, WPS, Reset, Power On/Off, Eco${LEDS_R2 ? ' <small>(o círculo "eco" da frente não está confirmado como esse botão)</small>' : ''}</td></tr>
+    <tr><th>Botões</th><td>Wi-Fi, WPS, Reset, Power On/Off, Eco${LEDS_EXT ? ' <small>(o círculo "eco" da frente não está confirmado como esse botão)</small>' : ''}</td></tr>
     <tr><th>LEDs</th><td>Internet, Wi-Fi, Phone, Eco</td></tr>
     <tr><th>Dimensões / peso</th><td class="vazio">Não indicados nas fontes públicas (o modelo 3D é ilustrativo nas proporções)</td></tr>
   </table>
@@ -7276,11 +7272,11 @@ function htmlFicha() {
   ${NOTA_ECO_CAMPO}
   <ul class="pontos">
     <li>Após reinício/reset da ONT: aguardar ~3 a 5 min (PON) / ~3 min (LOS) antes de concluir.</li>
-    ${LEDS_R2 ? '' : '<li>Estados dos LEDs do F8748 (Internet, Wi-Fi, Phone, Eco): <b>não confirmados nas fontes públicas</b>.</li>'}
+    ${LEDS_EXT ? '' : '<li>Estados dos LEDs do F8748 (Internet, Wi-Fi, Phone, Eco): <b>não confirmados nas fontes públicas</b>.</li>'}
   </ul>
-  ${LEDS_R2 ? `<h3>Estados dos LEDs (manual do equipamento Digi)</h3>` + ['led-internet', 'led-phone', 'led-wifi', 'led-eco'].map((id) => `<p style="margin:8px 0 4px"><b>${escH(ELEMENTOS[id].nome)}</b></p><table><tr><th>Estado</th><th>Significado</th></tr>` +
+  ${LEDS_EXT ? `<h3>Estados dos LEDs (manual do equipamento Digi)</h3>` + ['led-internet', 'led-phone', 'led-wifi', 'led-eco'].map((id) => `<p style="margin:8px 0 4px"><b>${escH(ELEMENTOS[id].nome)}</b></p><table><tr><th>Estado</th><th>Significado</th></tr>` +
     ELEMENTOS[id].estados.map((x) => `<tr><td>${escH(x.estado)}</td><td>${escH(x.significado)}</td></tr>`).join('') + '</table>').join('') + tabelaConjunto() +
-    `<p style="font-size:12px;color:var(--txt2)">Fonte: ${escH(LEDS_R2.fonte)}. O manual chama "VOIP" ao indicador Phone e "poupança de energia" ao Eco.</p>` : ''}
+    `<p style="font-size:12px;color:var(--txt2)">Fonte: ${escH(LEDS_EXT.fonte)}. O manual chama "VOIP" ao indicador Phone e "poupança de energia" ao Eco.</p>` : ''}
   <details>
     <summary>Estados LED genéricos de ONT — não específicos do F8748</summary>
     <div class="caixa aviso"><b>Não aplicar ao F8748</b>Esta tabela cobre apenas os LEDs POWER, LOS e PON de uma ONT genérica. O F8748 não tem LEDs POWER/LOS/PON visíveis (o "PON" na traseira inferior é rótulo da porta de fibra, não um LED).</div>
@@ -7321,13 +7317,13 @@ return {
     ['Trás — painel rebaixado (cima → baixo)', ['wifi', 'wps', 'phone1', 'phone2', '10ge', 'ge1', 'ge2', 'ge3', 'usb', 'power', 'onoff']],
     ['Base', ['fibra', 'reset', 'etiqueta']],
   ],
-  notaLista: LEDS_R2 ? `<p style="font-size:12px;color:var(--txt2);margin-top:14px">O círculo "eco" da frente é um elemento visual com o LED de poupança de energia ao centro (função de botão não confirmada). Clicar no ponto central seleciona o LED; no anel, o círculo.</p>`
+  notaLista: LEDS_EXT ? `<p style="font-size:12px;color:var(--txt2);margin-top:14px">O círculo "eco" da frente é um elemento visual com o LED de poupança de energia ao centro (função de botão não confirmada). Clicar no ponto central seleciona o LED; no anel, o círculo.</p>`
     : `<p style="font-size:12px;color:var(--txt2);margin-top:14px">Botão Eco e LED Eco partilham o mesmo círculo na frente (interpretação). Clicar no ponto central seleciona o LED; no anel, o botão.</p>`,
   htmlInicio: `<h2>Clica num elemento</h2>
       <p class="vazio">Clica numa porta, botão, LED, na entrada de fibra ou na etiqueta (no modelo ou no separador <b>Elementos</b>) para ver o nome, a função, a face e a fonte.</p>
       <p class="vazio">Usa <b>Frente / Trás / Base</b> para saltar de face. A base é uma face funcional: lá estão a entrada de fibra, o furo de Reset e a etiqueta SSID/senha.</p>
       <p class="vazio">Ao clicar numa <b>porta</b>, a ficha do cabo respectivo aparece em 3D ao lado do equipamento.</p>
-      <div class="caixa campo"><b>Nota prática — rede em baixo?</b>No F8748 o modo Eco pode deitar a rede toda abaixo. Numa rede em baixo, verificar cedo o LED/botão Eco (frente).</div>`,
+      <div class="caixa campo"><b>Nota prática — rede em baixo?</b>No F8748 o modo Eco (poupança de energia) pode deitar a rede toda abaixo. Numa rede em baixo, verificar cedo o círculo 'eco' da frente, com o LED de poupança de energia no centro (função de botão não confirmada).</div>`,
   htmlDetalhe, htmlFicha, cabo, construir,
   vistas: {
     'tres-quartos': { pos: [2.7, 1.5, 3.6], alvo: [0, 0, 0] },
@@ -7582,6 +7578,7 @@ function criarGenerico(slug, S) {
     const juntar = (v) => { if (Array.isArray(v)) v.forEach((x) => todasFontes.add(x)); };
     for (const e of Object.values(EL)) { juntar(e.fonte); if (e.conector) juntar(e.conector.fonte); }
     juntar(D.reset && D.reset.fonte); juntar(D.acesso_webui && D.acesso_webui.fonte);
+    juntar(S.fontesExtra);   // fontes usadas só na descrição/notas (sem elemento próprio), declaradas no ESPEC
     let h = `<h2>${esc(D.modelo.replace(/\s*\(Digi\).*$/, ''))}</h2>`;
     if (F.secoesTopo) h += typeof F.secoesTopo === 'function' ? F.secoesTopo(D) : F.secoesTopo;
     if (F.designacao) h += `<p style="color:var(--txt2);margin-top:0">${F.designacao}</p>`;
@@ -7596,7 +7593,7 @@ function criarGenerico(slug, S) {
     </table>`;
     for (const d of F.destaques || []) h += typeof d === 'function' ? d(D) : d;
     if (F.indicadores !== undefined || S.fichaIndicadores) {
-      // Secção de indicadores (ronda 2): sempre preenchida nos equipamentos novos
+      // Secção de indicadores: sempre preenchida nos equipamentos novos
       h += `<h3>${esc(F.tituloIndicadores || 'Indicadores (LEDs)')}</h3>`;
       if (F.indicadores) h += typeof F.indicadores === 'function' ? F.indicadores(D) : F.indicadores;
       for (const l of D.leds) {
@@ -7671,6 +7668,7 @@ function criarGenerico(slug, S) {
 // Posições: notas de posição de cada equipamento (ordem/face/lado). Medidas: ilustrativas salvo indicação.
 // ===========================================================================
 const ROT_DIGI = 'manual do equipamento disponível em www.digi.pt';
+const ROT_DIGI_F = 'Manual do equipamento disponível em www.digi.pt';   // forma usada nos campos 'fonte' (igual à de sanear.py)
 const linhaLeds = (face, itens, a0, a1, b, opt = {}) => {
   // itens: [chave|null, rótulo] ; null = espaço (intervalo maior)
   const n = itens.length, out = [];
@@ -7948,7 +7946,7 @@ ESPEC.g5ts = {
   ],
   ficha: {
     tipo: 'Router 5G (Net Fixa 5G: Internet em casa pela rede móvel 4G/5G) — não é fibra',
-    webui: tabWeb([['Portal web', '<code>http://192.168.0.1</code>'], ['Utilizador', '<span class="vazio">o ecrã de login só pede a palavra-passe</span>'], ['Senha', 'indicada na etiqueta da base (única para cada equipamento)']], 'Fonte: manual do equipamento disponível em www.digi.pt.'),
+    webui: tabWeb([['Portal web', '<code>http://192.168.0.1</code>'], ['Utilizador', '<span class="vazio">o ecrã de início de sessão só pede a palavra-passe</span>'], ['Senha', 'indicada na etiqueta da base (única para cada equipamento)']], 'Fonte: manual do equipamento disponível em www.digi.pt.'),
     destaques: [
       `<div class="caixa aviso"><b>Porta PHONE (RJ11) não activa</b>A porta existe fisicamente, mas o serviço de telefone fixo não é disponibilizado neste equipamento.</div>`,
       `<div class="caixa info"><b>Antena externa</b>Ligações TS9 (antena 1 e 2) na traseira. A antena externa não vem na embalagem — é instalada por técnico, apenas se necessário.</div>`,
@@ -8004,7 +8002,7 @@ ESPEC.ex520v = {
 
 
 // ===========================================================================
-// RONDA 2 — geometria procedural: comando (acessório), telefone DECT, torre; especificações dos equipamentos novos
+// Geometria procedural: comando (acessório), telefone DECT, torre; especificações dos equipamentos novos
 // e dos três equipamentos com dados reestruturados (HG8147X6-10, F601C, HG8245X6-8N).
 // ===========================================================================
 const COR = { vermelho: 0xd1121b, verde: 0x2f9e44, amarelo: 0xf2c400, azul: 0x1f5fd6, azulDigi: 0x002bff, cinza: 0x3a3f46, claro: 0xd9dde2, branco: 0xeceff2 };
@@ -8052,8 +8050,8 @@ ESPEC.r1a = {
   fichaIndicadores: true,
   estados: {
     'b:reset': { estado: 'ilu', motivo: 'Face (base) indicada por uma fotografia de uma unidade real; o canto exacto do orifício é ilustrativo (a fotografia não tem referência de orientação frente/trás).' },
-    'p:usb1': { estado: 'parcial', selo: 'Ordem USB1/USB2 ao longo da lateral a confirmar', curto: 'ordem a confirmar', motivo: 'Lateral esquerda confirmada; a ordem ao longo da lateral vem de diagramas e render, sem fotografia real da lateral.' },
-    'p:usb2': { estado: 'parcial', selo: 'Ordem USB1/USB2 ao longo da lateral a confirmar', curto: 'ordem a confirmar', motivo: 'Lateral esquerda confirmada; a ordem ao longo da lateral vem de diagramas e render, sem fotografia real da lateral.' },
+    'p:usb1': { estado: 'parcial', selo: 'Ordem USB1/USB2 ao longo da lateral a confirmar', curto: 'ordem a confirmar', motivo: 'Lateral esquerda confirmada; a ordem ao longo da lateral vem de diagramas e de imagens do fabricante, sem fotografia real da lateral.' },
+    'p:usb2': { estado: 'parcial', selo: 'Ordem USB1/USB2 ao longo da lateral a confirmar', curto: 'ordem a confirmar', motivo: 'Lateral esquerda confirmada; a ordem ao longo da lateral vem de diagramas e de imagens do fabricante, sem fotografia real da lateral.' },
     'l:led-indicador-luminoso-do-comando': { estado: 'ok' },
   },
   cabos: {
@@ -8116,7 +8114,7 @@ ESPEC.r1a = {
     notaWebui: 'Box Android TV: não tem página de configuração web. Configura-se no ecrã da TV com o comando.',
     destaques: [
       (D) => caixaNotas('Serviço e acesso DIGI TV', notaQue(D, /^(Tipo de equipamento|Conectividade|Configura|Comando:)/)),
-      `<div class="caixa info"><b>Entrar na aplicação DIGI TV</b>Login por PIN/código QR ou com as credenciais enviadas por e-mail na contratação do pacote.</div>`,
+      `<div class="caixa info"><b>Entrar na aplicação DIGI TV</b>Início de sessão por PIN/código QR ou com as credenciais enviadas por e-mail na contratação do pacote.</div>`,
     ],
   },
 };
@@ -8198,7 +8196,7 @@ ESPEC.r2a = {
     destaques: [
       `<div class="caixa aviso"><b>Reset</b>Sem botão físico de reset — a reposição de fábrica é feita por software (ver Reset).</div>`,
       (D) => caixaNotas('Serviço e acesso DIGI TV', notaQue(D, /^(Interface|Configurações iniciais|Comando:)/)),
-      `<div class="caixa info"><b>Entrar na aplicação DIGI TV</b>Login por PIN/código QR ou com as credenciais enviadas por e-mail na contratação do pacote.</div>`,
+      `<div class="caixa info"><b>Entrar na aplicação DIGI TV</b>Início de sessão por PIN/código QR ou com as credenciais enviadas por e-mail na contratação do pacote.</div>`,
     ],
   },
 };
@@ -8207,6 +8205,8 @@ ESPEC.r2a = {
 ESPEC.jc22 = {
   nomeCurto: 'JC22', titulo: 'DIGI TV Box JC22', subtitulo: 'Dados verificados nas fontes públicas (manual do equipamento em www.digi.pt e guia oficial Digi Roménia)',
   rotuloFontes: ROT_DIGI,
+  // fabricante, janela frontal e CAS Irdeto vêm da especificação Jiuzhou (citada na descrição/notas, sem elemento próprio)
+  fontesExtra: ['Especificação do fabricante (Jiuzhou)'],
   rodape: 'Proporções aproximadas (dimensões não confirmadas nas fontes públicas). Comando (acessório) desenhado ao lado da box. Ordem e faces dos elementos: manual do equipamento disponível em www.digi.pt.',
   dicaFaces: 'Topo: CH+, CH− e ⏻ junto à aresta direita. Traseira: CABLE IN, Ethernet, S/PDIF, HDMI, AV e DC IN. Lateral esquerda: USB. Sem LED nem visor.',
   fichaIndicadores: true,
@@ -8278,7 +8278,7 @@ ESPEC.jc22 = {
     tipo: 'Box de TV por cabo (receptor DVB-C) — recebe o sinal de TV pela rede de cabo coaxial (CABLE IN)',
     designacao: 'Designação Digi: "DIGI TV Box JC22"; fabricante (etiqueta): Jiuzhou.',
     semLeds: 'Sem indicação de LED/visor nas fontes',
-    botoesResumo: 'Box: CH+, CH− e ⏻ (Standby/Ligar) no topo. Comando: mute, ⏻, teclado numérico, TV/RADIO, TXT, MENU, navegação + OK, i, EXIT, BACK, V+/V−, GUIDE, DIGI, MEDIA, P^/Pv, FAV/SORT/FIND/MSG, gravar, pausa, parar, AUD, recuar, play, avançar, SUB-T.',
+    botoesResumo: 'Box: CH+, CH− e ⏻ (Standby/Ligar) no topo. Comando: Silêncio, ⏻, teclado numérico, TV/RADIO, TXT, MENU, navegação + OK, i, EXIT, BACK, V+/V−, GUIDE, DIGI, MEDIA, P^/Pv, FAV/SORT/FIND/MSG, gravar, pausa, parar, AUD, recuar, reproduzir, avançar, SUB-T.',
     tituloIndicadores: 'Indicadores (LED / visor)',
     indicadores: (D) => `<div class="caixa aviso"><b>Sem indicação de LED/visor nas fontes</b>Nenhuma fonte documenta LED ou visor de dígitos nesta box; as fotografias reais não mostram visor.</div>` + caixaNotas('Nota', notaQue(D, /^Janela retangular/), 'info'),
     notaWebui: 'A JC22 não tem página de configuração web: opera-se pelo menu no ecrã da TV e pelo comando.',
@@ -8298,11 +8298,11 @@ ESPEC.c1001cb = {
   fichaIndicadores: true,
   extras: (D) => ({
     'e:auscultador': { id: 'auscultador', nome: 'A — Auscultador', face: 'terminal — frente, em cima', posicao: 'Topo do terminal, ao centro (círculo com o logótipo Motorola).',
-                       funcao: 'Auscultador (ouvido) do terminal. ' + (notaQue(D, /^Sem mãos-livres/)[0] || ''), fonte: [ROT_DIGI, 'Especificação do fabricante (Motorola)'], confirmado: true },
+                       funcao: 'Auscultador (ouvido) do terminal. ' + (notaQue(D, /^Sem mãos-livres/)[0] || ''), fonte: [ROT_DIGI_F, 'Especificação do fabricante (Motorola)'], confirmado: true },
     'e:visor': { id: 'visor', nome: 'B — Visor LCD', face: 'terminal — frente', posicao: 'Abaixo do auscultador, ao centro.',
-                 funcao: 'Visor do terminal. Ícones e indicações: ver o separador Ficha → Indicadores (visor LCD).', fonte: [ROT_DIGI, 'Especificação do fabricante (Motorola)'], confirmado: true },
+                 funcao: 'Visor do terminal. Ícones e indicações: ver o separador Ficha → Indicadores (visor LCD).', fonte: [ROT_DIGI_F, 'Especificação do fabricante (Motorola)'], confirmado: true },
     'e:microfone': { id: 'microfone', nome: 'N — Microfone', face: 'terminal — frente, em baixo', posicao: 'Ao centro, abaixo da última fila de teclas (orifício).',
-                     funcao: 'Microfone do terminal. A tecla D (Menu/OK) silencia/activa o microfone durante uma chamada.', fonte: [ROT_DIGI, 'Especificação do fabricante (Motorola)'], confirmado: true },
+                     funcao: 'Microfone do terminal. A tecla D (Menu/OK) silencia/activa o microfone durante uma chamada.', fonte: [ROT_DIGI_F, 'Especificação do fabricante (Motorola)'], confirmado: true },
   }),
   cabos: {
     'p:linha-telefonica': { nome: 'Cabo telefónico RJ11', funcao: 'Telefone fixo (VoIP).', nota: 'Liga a tomada de linha da base à porta Phone1 do router Digi (usar só o cabo fornecido).' },
@@ -8395,7 +8395,7 @@ ESPEC.c1001cb = {
 };
 
 // ---------------------------------------------------------------------------
-// Huawei OptiXstar HG8147X6-10 — caixa horizontal, 2 antenas nos cantos traseiros (dados reestruturados na ronda 2)
+// Huawei OptiXstar HG8147X6-10 — caixa horizontal, 2 antenas nos cantos traseiros (dados reestruturados)
 ESPEC.hg8147x6 = {
   nomeCurto: 'HG8147X6-10', titulo: 'ONT+Router Huawei HG8147X6-10', subtitulo: 'Dados verificados nas fontes públicas (manual do equipamento em www.digi.pt e especificação do fabricante)',
   rotuloFontes: ROT_DIGI + '; especificação do fabricante (Huawei)',
@@ -8450,7 +8450,7 @@ ESPEC.hg8147x6 = {
   },
 };
 
-// ZTE ZXHN F601C — caixa horizontal sem antenas; entrada de fibra numa baia da base (dados reestruturados na ronda 2)
+// ZTE ZXHN F601C — caixa horizontal sem antenas; entrada de fibra numa baia da base (dados reestruturados)
 ESPEC.f601c = {
   nomeCurto: 'F601C', titulo: 'ONT ZTE ZXHN F601C', subtitulo: 'Dados verificados nas fontes públicas (manual do equipamento em www.digi.pt)',
   rotuloFontes: ROT_DIGI,
