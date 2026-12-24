@@ -3512,7 +3512,7 @@
     "Traseira: coluna única de conectores centrada na largura, de cima para baixo — antena 1, antena 2, WPS, PHONE, LAN, LAN, LAN, WAN/LAN, POWER.",
     "Base: ranhuras de ventilação a toda a volta, símbolo de parafuso (⊕) num canto e zona oval central rebaixada com a etiqueta e as interfaces USB-C, ranhura nano-SIM e RESET.",
     "POSICÃO ILUSTRATIVA: nenhum desenho/foto relaciona a orientação da base com a frente/traseira, pelo que a posição relativa (esq.→dir.) de USB-C, ranhura SIM e RESET na base é ilustrativa.",
-    "POSIÇÃO ILUSTRATIVA: as posições dos LEDs (metade superior/inferior da barra) vêm dos desenhos; não há texto explícito a dizer se a barra é fisicamente dois LEDs separados ou uma só barra com duas zonas.",
+    "POSIÇÃO PARCIAL: são dois LEDs — confirmado pelo datasheet do fabricante (ZTE, Product Description G5TS: «Wi-Fi: 1 LED (White); Network: 1 LED (White/Blue/Red)»), numa faixa única contínua na frente. A posição de cada metade (LED 1 rede móvel em cima, LED 2 Wi-Fi em baixo) e o ponto de separação entre os segmentos vêm dos desenhos (guia Digi/QSG ZTE) e das fotos/vídeo.",
     "O manual do equipamento p. 7 refere 'o LED na parte superior' — pode referir-se ao segmento superior da barra (interpretação, não afirmado explicitamente).",
     "Estados LED confirmados pela tabela específica deste modelo no manual do equipamento, que inclui 'Branco intermitente: software a ser atualizado' e 'Vermelho intermitente: limite de dados/tempo atingido'.",
     "A tabela genérica de estados de ONT (POWER/LOS/PON) NÃO se aplica a este router.",
@@ -3534,7 +3534,7 @@
     "Instalação: colocar junto a uma janela, numa divisão central da casa, longe de obstáculos, afastado de equipamentos elétricos e sem exposição a luz solar direta. Passos do manual do equipamento: 1 Preparar o SIM; 2 Inserir o nano-SIM; 3 Ligar o dispositivo (adaptador na porta POWER e depois à tomada); 4 Configurar manualmente (APN/MTU); 5 Aceder à internet (Wi-Fi ou cabo RJ45 nas LAN); 6 Alterar configurações.",
     "Serviço Net Fixa 5G: internet em casa via rede móvel 4G/5G; SIM só neste equipamento e só na morada de contratação.",
     "Fabricante (comunicado ZTE): '5th-generation entry-level 5G Indoor FWA ZTE G5TS, equipped with a high-performance 5G chipset, dual-band Wi-Fi 6 technology, and 4 GE ports for versatile wired connections.'",
-    "NÃO CONFIRMADO: dimensões, peso e proporções exactas (a página de produto ZTE devolve 404) — qualquer medida no modelo 3D é ilustrativa; proporções só aproximadas dos desenhos esquemáticos (frente ≈ 1:3,6 largura:altura do corpo sem plinto; base oval ≈ 1:2,9).",
+    "Dimensões e peso confirmados pelo datasheet do fabricante (ZTE, Product Description G5TS): 200 × 150 × 52 mm; cerca de 476 g. O modelo 3D usa estas proporções (altura 200 × profundidade 150 × largura da frente 52).",
     "NÃO CONFIRMADO: bandas 4G/5G, chipset concreto, velocidades Wi-Fi (AXxxxx), número de antenas internas, potência (o excerto de pesquisa da página ZTE — 11 antenas, TS-9, Wi-Fi 6 5 GHz / Wi-Fi 4 2,4 GHz, 32 utilizadores/banda — não foi verificável).",
     "NÃO CONFIRMADO: significado/conteúdo do pequeno elemento vermelho no topo, junto à extremidade traseira (visível na fotografia de uma unidade real); se existe na unidade Digi.",
     "NÃO CONFIRMADO: cor/material além de 'branco' nas fotos; montagem na parede (nenhuma fonte menciona); botões ou portas nas laterais ou no topo (nenhuma fonte mostra).",
@@ -7816,7 +7816,7 @@ function criarGenerico(slug, S) {
     distFoco: S.distFoco, vistas: S.vistas,
     rodape: S.rodape || 'Proporções, dimensões e distâncias do modelo são ilustrativas (dimensões não confirmadas nas fontes públicas). Ordem e faces dos elementos: ' + S.rotuloFontes + '.',
     rotuloLeds: 'LEDs acesos (ilustrativo — ver estados no detalhe)', ledsAcesos: false,
-    corLedAceso: 0xeaf6ff, emissivoLed: 0xbfe3ff,
+    corLedAceso: S.corLedAceso ?? 0xeaf6ff, emissivoLed: S.emissivoLed ?? 0xbfe3ff,   // por equipamento (ESPEC), defeito inalterado
   };
 }
 
@@ -8043,7 +8043,7 @@ ESPEC.ex3501 = {
 
 // ZTE G5TS — torre vertical de secção oval ("estádio"), plinto e placa base; coluna de conectores atrás
 ESPEC.g5ts = {
-  nomeCurto: 'G5TS', titulo: 'Router 5G ZTE G5TS (Net Fixa 5G)', subtitulo: 'Dados verificados nas fontes públicas (manual do equipamento em www.digi.pt)',
+  nomeCurto: 'G5TS', titulo: 'Router 5G ZTE G5TS (Net Fixa 5G)', subtitulo: 'Dados verificados nas fontes públicas (manual do equipamento em www.digi.pt e especificação do fabricante)',
   rotuloFontes: ROT_DIGI,
   dicaFaces: 'Na base estão o USB-C, a ranhura nano-SIM e o Reset (posição relativa ilustrativa).',
   inicioExtra: `<div class="caixa campo"><b>Nota prática</b>A porta PHONE (RJ11) existe mas não está activa. A antena externa não vem na embalagem — é instalada por técnico, só se necessário.</div>`,
@@ -8051,8 +8051,8 @@ ESPEC.g5ts = {
     'p:usb-c': { estado: 'ilu', motivo: 'A orientação da base em relação à frente/traseira não é dada por nenhuma fonte; a posição relativa de USB-C, nano-SIM e Reset é ilustrativa.' },
     'p:nano-sim': { estado: 'ilu', motivo: 'A orientação da base em relação à frente/traseira não é dada por nenhuma fonte; a posição relativa de USB-C, nano-SIM e Reset é ilustrativa.' },
     'b:reset': { estado: 'ilu', motivo: 'A orientação da base em relação à frente/traseira não é dada por nenhuma fonte; a posição relativa de USB-C, nano-SIM e Reset é ilustrativa.' },
-    'l:led-1': { estado: 'parcial', selo: 'Barra única ou dois LEDs — a confirmar', curto: 'separação a confirmar', motivo: 'Posição (metade superior da barra) pelos desenhos; não há texto a dizer se a barra é fisicamente dois LEDs separados ou uma só barra com duas zonas.' },
-    'l:led-2': { estado: 'parcial', selo: 'Barra única ou dois LEDs — a confirmar', curto: 'separação a confirmar', motivo: 'Posição (metade inferior da barra) pelos desenhos; não há texto a dizer se a barra é fisicamente dois LEDs separados ou uma só barra com duas zonas.' },
+    'l:led-1': { estado: 'parcial', selo: 'Fronteira entre segmentos a confirmar', curto: 'fronteira a confirmar', motivo: 'Dois LEDs confirmados pelo datasheet do fabricante (ZTE: «Wi-Fi: 1 LED (White); Network: 1 LED (White/Blue/Red)»). A posição deste LED (metade superior da faixa) e o ponto de separação entre os dois segmentos vêm dos desenhos (guia/QSG) e das fotos/vídeo.' },
+    'l:led-2': { estado: 'parcial', selo: 'Fronteira entre segmentos a confirmar', curto: 'fronteira a confirmar', motivo: 'Dois LEDs confirmados pelo datasheet do fabricante (ZTE: «Wi-Fi: 1 LED (White); Network: 1 LED (White/Blue/Red)»). A posição deste LED (metade inferior da faixa) e o ponto de separação entre os dois segmentos vêm dos desenhos (guia/QSG) e das fotos/vídeo.' },
   },
   cabos: {
     'p:usb-c': { funcao: 'Neste equipamento a porta USB-C é utilizada apenas pelo fabricante (não é para o cliente).' },
@@ -8060,8 +8060,12 @@ ESPEC.g5ts = {
   },
   distFoco: 1.4,
   resetDoBloco: 'base',
+  // LEDs só em branco/azul/vermelho (datasheet ZTE): a camada de recurso «LEDs acesos» nunca pinta este equipamento de verde
+  corLedAceso: 0xf4f8ff, emissivoLed: 0xdde8ff,
+  rodape: 'Dimensões gerais (200 × 150 × 52 mm; ≈476 g): datasheet do fabricante (ZTE, Product Description G5TS). Posições exactas aproximadas. Ordem e faces dos elementos: manual do equipamento disponível em www.digi.pt.',
   geo: {
-    W: 0.62, H: 2.0, D: 1.5, r: 0.22, y0: 0.16, bt: 0.06,
+    // datasheet ZTE: 200 × 150 × 52 mm → H 2,0 · D 1,5 · W 0,52 (escala 1 unidade = 100 mm)
+    W: 0.52, H: 2.0, D: 1.5, r: 0.19, y0: 0.16, bt: 0.06,
     corpo(g, G, M, api) {
       corpoCaixa(g, G, M, api);
       // plinto estreito + placa base mais larga (oval)
@@ -8076,7 +8080,7 @@ ESPEC.g5ts = {
       const w = ancora(g, G, 'frente', 0.5, 0.085); w.add(planoIcone(ICONES.wifi, 0.06));
       for (const lado of ['esq', 'dir']) { const v = ancora(g, G, lado, 0.5, 0.5); ranhuras(v, 13, G.H * 0.9, 0.01, 0.09, M.pe, true); }
       const t = new THREE.Mesh(new THREE.SphereGeometry(0.018, 12, 8), M.vermelho); t.position.set(0, G.y0 + G.H + 0.002, -G.D / 2 + 0.2); g.add(t);
-      const ov = ancora(g, G, 'base', 0.5, 0.68, 0.002); const sh = new THREE.Mesh(new THREE.ShapeGeometry(caminhoRR(THREE.Shape, 0.4, 0.62, 0.18)), M.compart); sh.rotation.z = Math.PI / 2; sh.position.z = 0.0005; ov.add(sh);
+      const ov = ancora(g, G, 'base', 0.5, 0.68, 0.002); const sh = new THREE.Mesh(new THREE.ShapeGeometry(caminhoRR(THREE.Shape, 0.4, G.W, 0.18)), M.compart); sh.rotation.z = Math.PI / 2; sh.position.z = 0.0005; ov.add(sh);
       const pa = ancora(g, G, 'base', 0.5, 0.2); pa.add(planoTexto('⊕', 0.06, 0.06, { cor: '#80868e' }));
       const e = ancora(g, G, 'base', 0.5, 0.48, 0.002); e.add(etiquetaPlano(0.36, 0.18, 'ZTE'));
     },
@@ -8090,8 +8094,9 @@ ESPEC.g5ts = {
       { k: 'p:lan-3', face: 'tras', a: 0.5, b: 0.265, t: 'rj45', rot: 'LAN', rotPos: 'lado', lw: 0.06, lh: 0.024 },
       { k: 'p:wan-lan', face: 'tras', a: 0.5, b: 0.21, t: 'rj45', rot: 'WAN/LAN', rotPos: 'lado', lw: 0.1, lh: 0.024 },
       { k: 'p:power', face: 'tras', a: 0.5, b: 0.12, t: 'dc', redondo: true, rot: 'POWER', rotPos: 'lado', lw: 0.08, lh: 0.024 },
-      { k: 'l:led-1', face: 'frente', a: 0.5, b: 0.225, t: 'led', barra: 0.07 },
-      { k: 'l:led-2', face: 'frente', a: 0.5, b: 0.15, t: 'led', barra: 0.07 },
+      // faixa única contínua: duas metades contíguas de 0,12 (total 0,24 = 12% de H), centrada em b 0,1875
+      { k: 'l:led-1', face: 'frente', a: 0.5, b: 0.2175, t: 'led', barra: 0.12, hh: 0.095 },
+      { k: 'l:led-2', face: 'frente', a: 0.5, b: 0.1575, t: 'led', barra: 0.12, hh: 0.095 },
       { k: 'p:usb-c', face: 'base', a: 0.5, b: 0.56, t: 'usbC', rotZ: Math.PI / 2, rot: 'USB-C', rotPos: 'baixo', lw: 0.09, lh: 0.024 },
       { k: 'p:nano-sim', face: 'base', a: 0.5, b: 0.68, t: 'sim', w: 0.1, rotZ: Math.PI / 2 },
       { k: 'b:reset', face: 'base', a: 0.5, b: 0.8, t: 'furo', rot: 'RESET', rotPos: 'cima', lw: 0.09, lh: 0.024 },
@@ -8104,6 +8109,7 @@ ESPEC.g5ts = {
   ],
   ficha: {
     tipo: 'Router 5G (Net Fixa 5G: Internet em casa pela rede móvel 4G/5G) — não é fibra',
+    dimensoes: '200 × 150 × 52 mm; ≈476 g (datasheet do fabricante — ZTE, Product Description G5TS). O modelo 3D usa estas proporções (altura 200 × profundidade 150 × largura da frente 52).',
     webui: tabWeb([['Portal web', '<code>http://192.168.0.1</code>'], ['Utilizador', '<span class="vazio">o ecrã de início de sessão só pede a palavra-passe</span>'], ['Senha', 'indicada na etiqueta da base (única para cada equipamento)']], 'Fonte: manual do equipamento disponível em www.digi.pt.'),
     destaques: [
       `<div class="caixa aviso"><b>Porta PHONE (RJ11) não activa</b>A porta existe fisicamente, mas o serviço de telefone fixo não é disponibilizado neste equipamento.</div>`,
@@ -8743,7 +8749,7 @@ for (const e of EQUIPAMENTOS) if (!e.criar) e.criar = () => criarGenerico(e.slug
 // Cenários de LEDs (só nos 10 equipamentos de rede; «Dying Gasp» só nos 6 de fibra — o conjunto de botões é por equipamento) — especificação: matriz de cenários derivada das tabelas de LEDs
 // de cada modelo. Cada LED do modelo 3D é endereçado pelo id do elemento (mesh.userData.led, posto em API.led / construir).
 // Modos: fixo · apagado · piscar (actividade irregular) · piscar-lento (~1× a cada 2 s).
-// Composição (por esta ordem): base (interruptor «LEDs…») → delta Normal (auditado, só fibra) → delta do cenário → serviços (interruptores Internet/Telefone)
+// Composição (por esta ordem): base (interruptor «LEDs…») → delta Normal (auditado: equipamentos de fibra e router 5G G5TS) → delta do cenário → serviços (interruptores Internet/Telefone)
 // → LEDs só-manuais (Eco do F8748: só o interruptor «LEDs…» os acende; nenhum cenário lhes toca).
 // A cadência das intermitências vem das animações CSS das amostras (keyframes desiguais + atraso/duração por LED): o LED 3D lê a opacidade calculada
 // da sua amostra em cada fotograma — a do painel quando o LED está listado, senão a do «relógio» (amostras invisíveis, nunca display:none).
@@ -8865,6 +8871,9 @@ const MATRIZ_CENARIOS = {
                    notas: ['A tabela do modelo não documenta intermitência por tráfego Wi-Fi.'] },
   },
   g5ts: {
+    // Normal = estado nominal do serviço «Net Fixa 5G» (guia Digi p. 7: «branco: ligado à rede 5G»; arranque «o LED fique branco ou azul»).
+    // O azul fixo (4G/3G) continua documentado na tabela da ficha. Em LOS o vermelho do LED 1 vence; o LED 2 (Wi-Fi) mantém-se branco.
+    normal: { leds: [['l:led-1', 'branco', 'fixo', 'branco fixo — ligado à rede móvel 5G'], ['l:led-2', 'branco', 'fixo', 'branco fixo — Wi-Fi a funcionar normalmente']] },
     los: { leds: [['l:led-1', 'vermelho', 'fixo', 'vermelho fixo — sem rede']], notas: ['Equipamento móvel — não tem LED LOS; a ausência de rede vê-se no LED 1 (rede móvel) a vermelho.'] },
     'traf-eth': { leds: [], notas: ['Sem indicadores de actividade Ethernet documentados neste modelo.'] },
     'traf-wifi': { leds: [['l:led-2', 'branco', 'fixo', 'branco fixo — Wi-Fi a funcionar normalmente']],
@@ -8875,7 +8884,8 @@ const MATRIZ_CENARIOS = {
 // Serviços por equipamento: net.off = Internet desligada (estados grounded; aux = LEDs da entrada que não são «o LED de serviço» listado no painel);
 // net.on = Internet ligada explícita (só nos routers ex3301/ex3501/ex520v, cujo Normal não tem delta: verde fixo documentado na tabela do modelo;
 //   não substitui um estado que o cenário activo defina para o mesmo LED — ex.: o verde a piscar do Tráfego Ethernet. O g5ts fica sem net.on:
-//   o LED 1 tem dois estados «ligado» documentados, azul 4G e branco 5G, e não se escolhe um);
+//   o estado ligado já é coberto pelo delta Normal da MATRIZ_CENARIOS (LED 1 branco fixo = 5G, o estado nominal do serviço Net Fixa 5G;
+//   o azul 4G/3G fica documentado na tabela da ficha); em LOS / Internet desligada o vermelho documentado do LED 1 vence o Normal);
 // tel.on / tel.off = Telefone ligado/desligado (apagado + texto do estado apagado da tabela do próprio modelo).
 // semNet/semTel = nota de capacidade (equipamento sem esse LED/serviço → sem interruptor).
 const SERVICOS = {
@@ -9397,7 +9407,12 @@ renderer.setAnimationLoop((t) => {
 window.__equip = { carregar, selecionar, irPara, abrirFichaCabo, get dev() { return dev; }, get REG() { return REG; }, get FC() { return FC; }, EQUIPAMENTOS, CATEGORIAS, CABO,
   get cenario() { return cenarioAtivo; }, escolherCenario, ledEstados, focar, CENARIOS: CENARIOS.map((c) => c[0]), get cenariosEquip() { return Object.keys(MATRIZ_CENARIOS); }, get matrizCenarios() { return MATRIZ_CENARIOS; },
   ledAceso: (id) => LEDS.filter((m) => m.userData.led === id).map((m) => m.material.emissiveIntensity > 0),
-  ledsAcesos: () => LEDS.map((m) => m.material.emissiveIntensity > 0), cenariosDe: (slug) => cenariosDe(slug).map((c) => c[0]),
+  ledsAcesos: () => LEDS.map((m) => m.material.emissiveIntensity > 0),
+  // caixas (mundo) dos meshes de um LED e do corpo do modelo + cor do material — para provar geometria/cor nos testes
+  geoLed: (id) => { const ms = LEDS.filter((m) => m.userData.led === id); if (!ms.length) return null; let raiz = ms[0]; while (raiz.parent && !raiz.parent.isScene) raiz = raiz.parent;
+    raiz.updateMatrixWorld(true); const cx = (o) => { const b = new THREE.Box3().setFromObject(o); return { min: b.min.toArray(), max: b.max.toArray() }; }, corpo = raiz.getObjectByName('corpo');
+    return { leds: ms.map((m) => ({ ...cx(m), cor: m.material.color.getHexString(), emissivo: m.material.emissive.getHexString() })), corpo: corpo ? cx(corpo) : null }; },
+  cenariosDe: (slug) => cenariosDe(slug).map((c) => c[0]),
   servicos: () => { const s = estadoServicos(); return { net: s.net, tel: s.tel, forcado: s.forcado, user: s.user }; }, get servicosEquip() { return SERVICOS; }, get ledsSoManuais() { return LEDS_SO_MANUAIS; } };
 window.__f8748 = { get DADOS() { return dev && dev.slug === 'f8748' ? lerJSON('f8748-dados') : null; }, selecionar, irPara };
 
