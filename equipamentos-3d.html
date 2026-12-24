@@ -6881,6 +6881,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   if (mov > 6) return;
   const id = escolher(e);
   if (id) selecionar(id, false);
+  if (id && dev && dev.slug === 'f8748' && (id === 'eco' || id === 'led-eco')) { ecoManual = !ecoManual; pintarLeds(); }
 });
 renderer.domElement.addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse') return;
@@ -8836,7 +8837,7 @@ const MATRIZ_CENARIOS = {
     normal: { leds: [F8748_NET_ON, F8748_TEL_ON, ['led-wifi', 'verde', 'piscar', 'verde intermitente rápido — Wi-Fi activo com transmissão de dados']] },
     los: { leds: [['led-internet', 'vermelho', 'piscar-lento', 'vermelho intermitente — fibra não ligada ou sem sinal óptico']],
            notas: ['Este equipamento não tem LED LOS — a falha de fibra reflecte-se no LED Internet.'] },
-    'traf-eth': { leds: [['led-internet', 'verde', 'piscar', 'verde intermitente rápido — dados a passar pelo enlace de internet']],
+    'traf-eth': { leds: [['led-internet', 'verde', 'piscar', 'verde intermitente rápido — dados a passar pelo enlace de internet'], ['led-wifi', 'verde', 'fixo', 'verde fixo — Wi-Fi activo']],
                   notas: ['Este equipamento não tem LEDs de porta Ethernet: sem indicadores de actividade Ethernet (o tráfego de dados vê-se no LED Internet).'] },
     'traf-wifi': { leds: [['led-wifi', 'verde', 'piscar', 'verde intermitente rápido — Wi-Fi activo com transmissão de dados']] },
     'dying-gasp': DYING_GASP,
