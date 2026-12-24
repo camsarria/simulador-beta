@@ -7585,8 +7585,9 @@ function peca(o, tipo, M, opt = {}) {
       w = 0.12; h = 0.12;
       add(new THREE.BoxGeometry(0.16, 0.14, 0.004), M.furo, 0, 0, 0.001);
       add(new THREE.BoxGeometry(0.09, 0.09, 0.004), M.compart, 0, 0, 0.004);
-      add(new THREE.BoxGeometry(0.05, 0.05, 0.06), M.verde, 0, 0, 0.03);
-      cil(0.014, 0.08, M.verde, 0, 0, 0.1, 16); cil(0.006, 0.004, M.claro, 0, 0, 0.142, 16); break;
+      // ficha encaixada rente à baia (saliência total ≤ 0,04 a partir da face, ao nível dos pés): corpo verde 0,006..0,024 + manga 0,024..0,036 + ponta 0,036..0,039
+      add(new THREE.BoxGeometry(0.05, 0.05, 0.018), M.verde, 0, 0, 0.015);
+      cil(0.014, 0.012, M.verde, 0, 0, 0.03, 16); cil(0.006, 0.003, M.claro, 0, 0, 0.0375, 16); break;
     }
     case 'scTampa': {                             // porta óptica no fundo da face, sob uma tampa; o conector SC/APC aponta para BAIXO (fibra sai para baixo)
       w = 0.16; h = 0.2;
@@ -8656,16 +8657,17 @@ ESPEC.f601c = {
       const p = ancora(g, G, 'tras', 0.5, 0.5);
       const aro = new THREE.Mesh(new THREE.PlaneGeometry(G.W * 0.94, G.H * 0.78), M.painel); aro.position.z = 0.0005; p.add(aro);
       // entalhe "PON" na aresta inferior traseira (por onde sai o cabo da fibra) + rótulo
-      const en = ancora(g, G, 'tras', 0.12, 0.1, 0.001); en.add(new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.07), M.furo));
-      const er = ancora(g, G, 'tras', 0.06, 0.12, 0.001); er.add(planoTexto('PON', 0.06, 0.024, { cor: '#6b7179' }));
-      // cabo de fibra: da baia na base até ao entalhe traseiro
-      const x = G.W / 2 - 0.12 * G.W;
-      const curva = new THREE.CatmullRomCurve3([new THREE.Vector3(x, -0.03, -G.D / 2 + 0.16 * G.D), new THREE.Vector3(x, -0.03, -G.D / 2 + 0.02), new THREE.Vector3(x, -0.25, -G.D / 2 - 0.15)]);
+      const en = ancora(g, G, 'tras', 0.15, 0.1, 0.001); en.add(new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.07), M.furo));
+      const er = ancora(g, G, 'tras', 0.09, 0.12, 0.001); er.add(planoTexto('PON', 0.06, 0.024, { cor: '#6b7179' }));
+      // cabo de fibra contínuo: ponta da ficha (baia da base, a=0,85/b=0,81) → sob a base → entalhe traseiro → para baixo/trás
+      const x = G.W / 2 - 0.15 * G.W, zT = G.D / 2 - 0.81 * G.D;
+      const curva = new THREE.CatmullRomCurve3([new THREE.Vector3(x, -0.04, zT), new THREE.Vector3(x, -0.02, zT - 0.08), new THREE.Vector3(x, -0.02, -G.D / 2),
+                                                new THREE.Vector3(x, -0.25, -G.D / 2 - 0.15)]);
       g.add(new THREE.Mesh(new THREE.TubeGeometry(curva, 24, 0.008, 8), M.amarelo));
       pes4(g, G, M, 0.12);
     },
     els: [
-      { k: 'p:pon', face: 'base', a: 0.88, b: 0.84, t: 'scBaia' },
+      { k: 'p:pon', face: 'base', a: 0.85, b: 0.81, t: 'scBaia' },
       { k: 'p:lan', face: 'tras', a: 0.23, b: 0.5, t: 'rj45', rot: 'LAN' },
       { k: 'b:reset', face: 'tras', a: 0.58, b: 0.5, t: 'furo', rot: 'Reset' },
       { k: 'p:catv', face: 'tras', a: 0.67, b: 0.5, t: 'coaxF', rot: 'CATV' },
@@ -8874,6 +8876,8 @@ const MATRIZ_CENARIOS = {
     'dying-gasp': DYING_GASP,
   },
   ex3301: {
+    // Power: «Verde — aceso: o equipamento está a receber alimentação e pronto a usar» (Zyxel UG pp. 43-44; ex3301.json). Sem dying-gasp (router sem fibra).
+    normal: { leds: [['l:power', 'verde', 'fixo', 'verde aceso — o equipamento está a receber alimentação e pronto a usar']] },
     los: { leds: [['l:internet', 'vermelho', 'fixo', 'vermelho aceso — tentou fazer uma ligação IP mas falhou'], ['l:ethernet_wan', 'verde', 'fixo', 'verde aceso — ligação WAN activa']], notas: [NOTA_SEM_LOS_ONT] },
     'traf-eth': { leds: [['l:lan', 'verde', 'piscar', 'verde intermitente — dados da/para a LAN'], ['l:internet', 'verde', 'piscar', 'verde intermitente — tráfego IP']] },
     'traf-wifi': { leds: todos(['l:wlan_24g', 'l:wlan_5g'], 'verde', 'piscar', 'verde intermitente — a comunicar com clientes Wi-Fi') },
