@@ -137,24 +137,41 @@
   .modal-btns { display: flex; justify-content: flex-end; margin-top: 4px; }
   .modal-btns .btn[disabled] { opacity: .6; cursor: wait; }
 
-  /* Cenários de LEDs (só equipamentos de rede): controlos segmentados junto ao visualizador + notas do cenário */
-  #cenario { position: absolute; top: 52px; left: 10px; z-index: 2; display: flex; flex-direction: column; gap: 6px; max-width: min(560px, calc(100% - 20px)); }
+  /* Cenários de LEDs (só equipamentos de rede): secção discreta no topo do painel lateral (acima dos separadores), recolhível; o palco fica livre */
+  #cenario { flex: none; position: relative; border-bottom: 1px solid var(--borda); padding: 6px 12px 8px; font-size: 12.5px; background: var(--card); }
   #cenario[hidden] { display: none; }
-  #cenario .cen-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; background: color-mix(in srgb, var(--card) 88%, transparent);
-                       padding: 5px 8px; border-radius: 8px; box-shadow: var(--sombra); }
-  #cenario .cen-rot { font-size: 12px; font-weight: 700; color: var(--txt2); text-transform: uppercase; letter-spacing: .04em; }
-  #cenario .seg { display: flex; flex-wrap: wrap; }
-  #cenario .seg .btn { border-radius: 0; margin-left: -1px; padding: 4px 9px; font-size: 13px; }
-  #cenario .seg .btn:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
-  #cenario .seg .btn:last-child { border-radius: 0 8px 8px 0; }
-  #cenario-info { background: color-mix(in srgb, var(--card) 92%, transparent); border-left: 4px solid var(--digi-ciano); padding: 6px 10px; border-radius: 8px;
-                  box-shadow: var(--sombra); font-size: 12.5px; max-width: 400px; }
+  #cenario .cen-cab { display: flex; align-items: center; gap: 8px; }
+  #cenario .cen-rot { font-size: 11.5px; font-weight: 700; color: var(--txt2); text-transform: uppercase; letter-spacing: .04em; }
+  #cenario-recolher { margin-left: auto; border: 0; background: none; color: var(--txt2); font-size: 12px; padding: 2px 4px; border-radius: 6px; }
+  #cenario-recolher:hover, #cenario-recolher:focus-visible { color: var(--acento); }
+  #cenario-recolher .seta { display: inline-block; transition: transform .15s; }
+  #cenario.recolhido #cenario-recolher .seta { transform: rotate(-90deg); }
+  #cenario-corpo { display: flex; flex-direction: column; gap: 6px; margin-top: 5px; }
+  /* recolhido SEM display:none: visibility + altura 0 — as animações das amostras continuam a correr (os LEDs 3D lêem a opacidade delas) */
+  #cenario.recolhido #cenario-corpo { visibility: hidden; height: 0; margin: 0; overflow: hidden; }
+  #cenario .seg { display: flex; flex-wrap: wrap; gap: 4px; }
+  #cenario .seg .btn { border-radius: 7px; padding: 3px 8px; font-size: 12px; }
+  .cen-serv { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .interruptor { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; font-size: 12.5px; }
+  .interruptor[hidden] { display: none; }
+  .interruptor input { appearance: none; -webkit-appearance: none; flex: none; width: 28px; height: 16px; margin: 0; border-radius: 8px; position: relative; cursor: pointer;
+                       background: color-mix(in srgb, var(--txt2) 45%, transparent); transition: background .15s; }
+  .interruptor input::before { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff;
+                               box-shadow: 0 1px 2px rgba(0,0,0,.35); transition: transform .15s; }
+  .interruptor input:checked { background: var(--acento); }
+  .interruptor input:checked::before { transform: translateX(12px); }
+  .interruptor input:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  .interruptor .sw-estado { font-weight: 600; color: var(--txt2); }
+  .interruptor.desactivado { opacity: .55; cursor: not-allowed; }
+  .interruptor.desactivado input { cursor: not-allowed; }
+  #cenario-info { background: var(--info-bg); border-left: 3px solid var(--digi-ciano); padding: 5px 9px; border-radius: 6px; max-height: 34vh; overflow: auto; }
   #cenario-info[hidden] { display: none; }
   #cenario-nota p { margin: 2px 0 4px; }
-  #cenario-nota p.selo { display: block; }
   #cenario-leds { list-style: none; margin: 0; padding: 0; }
   #cenario-leds li { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
   #cenario-leds li b { white-space: nowrap; }
+  /* relógio das intermitências de LEDs não listados no painel (ex.: actividade no Normal): invisível, nunca display:none */
+  #cenario-relogio { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
   .led-amostra { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--cor); box-shadow: 0 0 5px var(--cor); border: 1px solid rgba(16,25,33,.35); }
   .led-amostra.m-apagado { background: #2a2f35; box-shadow: none; }
   /* actividade irregular: impulsos de duração desigual; duração e atraso diferentes por LED (definidos em linha) */
@@ -166,7 +183,7 @@
     68.01%, 84% { opacity: 1; } 84.01%, 100% { opacity: .15; }
   }
   @keyframes led-piscar-lento { 0%, 30% { opacity: 1; } 30.01%, 100% { opacity: .15; } }
-  @media (max-width: 820px) { #cenario { top: 50px; } #cenario-info { max-width: 100%; } }
+  @media (max-width: 820px) { #cenario-info { max-height: none; } }
 
 </style>
 <script type="importmap">
@@ -209,11 +226,6 @@
       <button class="btn" data-vista="tras" type="button">Trás</button>
       <button class="btn" data-vista="base" type="button">Base</button>
     </div>
-    <div id="cenario" hidden>
-      <div class="cen-topo"><span class="cen-rot" id="cenario-rot">Cenário dos LEDs</span>
-        <div id="cenario-seg" class="seg" role="radiogroup" aria-labelledby="cenario-rot"></div></div>
-      <div id="cenario-info" hidden aria-live="polite"><div id="cenario-nota"></div><ul id="cenario-leds"></ul></div>
-    </div>
     <div id="legenda"></div>
     <div id="opcoes">
       <label><input type="checkbox" id="chk-hotspots" checked> Mostrar marcadores</label>
@@ -233,6 +245,19 @@
     </div>
   </section>
   <aside>
+    <section id="cenario" hidden aria-labelledby="cenario-rot">
+      <div class="cen-cab"><span class="cen-rot" id="cenario-rot">Cenário dos LEDs</span>
+        <button type="button" id="cenario-recolher" aria-expanded="true" aria-controls="cenario-corpo"><span class="seta" aria-hidden="true">▾</span> <span class="cen-acao">Recolher</span></button></div>
+      <div id="cenario-corpo">
+        <div id="cenario-seg" class="seg" role="radiogroup" aria-labelledby="cenario-rot"></div>
+        <div class="cen-serv" role="group" aria-label="Serviços">
+          <label class="interruptor"><input type="checkbox" role="switch" id="sw-net" checked> Internet <b class="sw-estado">ligada</b></label>
+          <label class="interruptor"><input type="checkbox" role="switch" id="sw-tel" checked> Telefone <b class="sw-estado">ligado</b></label>
+        </div>
+        <div id="cenario-info" hidden aria-live="polite"><div id="cenario-nota"></div><ul id="cenario-leds"></ul></div>
+        <div id="cenario-relogio" aria-hidden="true"></div>
+      </div>
+    </section>
     <nav class="separadores" role="tablist">
       <button class="ativo" data-sep="detalhe" type="button" role="tab">Detalhe</button>
       <button data-sep="elementos" type="button" role="tab">Elementos</button>
@@ -6868,7 +6893,8 @@ renderer.domElement.addEventListener('pointermove', (e) => {
 });
 renderer.domElement.addEventListener('pointerleave', () => { hoverId = null; dica.style.display = 'none'; atualizarOpacidades(); });
 $('chk-hotspots').addEventListener('change', (e) => { mostrarHotspots = e.target.checked; atualizarOpacidades(); });
-$('chk-leds').addEventListener('change', (e) => definirLeds(e.target.checked));
+// alteração do utilizador: base + camada manual dos LEDs só-manuais (Eco do F8748) — a inicialização em carregar() NÃO acende o Eco
+$('chk-leds').addEventListener('change', (e) => { ecoManual = e.target.checked; definirLeds(e.target.checked); });
 
 // ===========================================================================
 // Painéis laterais
@@ -6979,6 +7005,7 @@ function carregar(slug) {
   $('rodape').textContent = dev.rodape;
   $('lbl-leds').textContent = dev.rotuloLeds;
   $('chk-leds').checked = dev.ledsAcesos;
+  ecoManual = false;   // LEDs só-manuais apagados por omissão ao carregar
   prepararCenarios();
   definirLeds(dev.ledsAcesos);
   $('sel-equip').value = def.slug;
@@ -8716,11 +8743,13 @@ for (const e of EQUIPAMENTOS) if (!e.criar) e.criar = () => criarGenerico(e.slug
 // Cenários de LEDs (só nos 10 equipamentos de rede; «Dying Gasp» só nos 6 de fibra — o conjunto de botões é por equipamento) — especificação: matriz de cenários derivada das tabelas de LEDs
 // de cada modelo. Cada LED do modelo 3D é endereçado pelo id do elemento (mesh.userData.led, posto em API.led / construir).
 // Modos: fixo · apagado · piscar (actividade irregular) · piscar-lento (~1× a cada 2 s).
-// A cadência das intermitências vem das animações CSS das amostras do painel (keyframes desiguais + atraso/duração por LED):
-// o LED 3D lê a opacidade calculada da sua amostra em cada fotograma — uma só fonte de tempo para o painel e para o modelo.
+// Composição (por esta ordem): base (interruptor «LEDs…») → delta Normal (auditado, só fibra) → delta do cenário → serviços (interruptores Internet/Telefone)
+// → LEDs só-manuais (Eco do F8748: só o interruptor «LEDs…» os acende; nenhum cenário lhes toca).
+// A cadência das intermitências vem das animações CSS das amostras (keyframes desiguais + atraso/duração por LED): o LED 3D lê a opacidade calculada
+// da sua amostra em cada fotograma — a do painel quando o LED está listado, senão a do «relógio» (amostras invisíveis, nunca display:none).
 // ===========================================================================
 const CENARIOS = [
-  ['normal', 'Normal'], ['los', 'LOS'], ['sem-net', 'Sem Internet (telefone ligado)'], ['traf-eth', 'Tráfego Ethernet'], ['traf-wifi', 'Tráfego Wi-Fi'], ['dying-gasp', 'Dying Gasp (sem energia)'],
+  ['normal', 'Normal'], ['los', 'LOS'], ['traf-eth', 'Tráfego Ethernet'], ['traf-wifi', 'Tráfego Wi-Fi'], ['dying-gasp', 'Dying Gasp (sem energia)'],
 ];
 // Cores documentadas dos estados ('neutro' = aceso com cor não indicada nas fontes do modelo → branco ilustrativo)
 const COR_LED = {
@@ -8733,7 +8762,7 @@ const COR_LED = {
 const MODO_TXT = { fixo: 'fixo', apagado: 'apagado', piscar: 'intermitente (actividade)', 'piscar-lento': 'intermitente lento (1× a cada 2 s)' };
 const NOTA_SEM_LOS_ONT = 'Este equipamento não tem LED LOS — o LOS está na ONT separada; aqui a falha reflecte-se no LED Internet.';
 const NOTA_COR_IMG = 'Cor deste estado não indicada na tabela do modelo (diz só «aceso») — representada a verde, como na imagem do manual com os 11 LEDs acesos.';
-// Dying Gasp: só ONTs e ONT+Router integrados; TODOS os LEDs apagados (incl. Power). Texto da nota: especificação do cenário.
+// Dying Gasp: só ONTs e ONT+Router integrados; todos os LEDs apagados (incl. Power), excepto os só-manuais (Eco). Texto da nota: especificação do cenário.
 const NOTA_DYING_GASP = 'Sem energia: todos os LEDs apagados. Ao perder a alimentação, a ONT envia o alarme "dying gasp" para o OLT. LEDs todos apagados + dying gasp no OLT = falta de energia no local (tomada/disjuntor/fonte), não é corte de fibra — contrasta com o LOS, em que há energia e luz vermelha.';
 const DYING_GASP = { todosApagados: true, leds: [], notas: [NOTA_DYING_GASP] };
 const NOTA_SEM_TEL = 'Este equipamento não tem LED de telefone.';
@@ -8744,68 +8773,92 @@ const NOTA_COR_ND = 'Cor deste estado não indicada nas fontes públicas do mode
 const LANS = (pre, n) => Array.from({ length: n }, (_, i) => pre + (i + 1));
 const todos = (ids, cor, modo, txt) => ids.map((k) => [k, cor, modo, txt]);
 
+// LEDs só-manuais (fora de todos os cenários e dos serviços): só o interruptor «LEDs…» os acende, por acção do utilizador; apagados ao carregar.
+// Varrimento dos 10 equipamentos de rede: só o F8748 tem indicador de poupança de energia (LED Eco, «Ahorro de energía» na tabela do manual).
+const LEDS_SO_MANUAIS = { f8748: ['led-eco'] };
+
+// Estados de serviço (Internet/Telefone) — textos das tabelas de cada modelo. Reutilizados no delta Normal para a mesma via dar o mesmo estado.
+const F8748_NET_ON = ['led-internet', 'verde', 'fixo', 'verde fixo — ligação à internet estabelecida'];
+const F8748_TEL_ON = ['led-phone', 'verde', 'fixo', 'verde fixo — voz activa e registada no IMS'];
+const F6600R_NET_ON = ['l:internet', 'verde', 'fixo', 'verde fixo — ligação IP estabelecida'];
+const F6600R_TEL_ON = ['l:phone', 'verde', 'fixo', 'verde fixo — registado no soft switch/IMS'];
+const F601C_NET_ON = ['l:led-internet', 'verde', 'fixo', 'verde fixo — ligação IP estabelecida'];
+const HG6019A_NET_ON = ['l:internet', 'verde', 'fixo', 'verde ligado — o acesso à internet está normal'];
+const HG8147_TEL_ON = ['l:led-tel', 'neutro', 'fixo', 'aceso fixo — registada no softswitch'];
+const HG8245_TEL_ON = todos(['l:led-tel1', 'l:led-tel2'], 'neutro', 'fixo', 'fixo — registada no softswitch');
+
 // [id do LED, cor, modo, texto opcional do estado]
+// normal: delta do estado Normal (auditoria das tabelas — só o que a tabela do próprio modelo documenta: Power, PON fixo, actividade LAN/WLAN, CATV;
+// e os LEDs de serviço no estado ligado/registado). O painel continua escondido em Normal.
 const MATRIZ_CENARIOS = {
-  f8748: {
+  f8748: {   // sem Power/PON/LOS/CATV; Eco fora (só manual)
+    normal: { leds: [F8748_NET_ON, F8748_TEL_ON, ['led-wifi', 'verde', 'piscar', 'verde intermitente rápido — Wi-Fi activo com transmissão de dados']] },
     los: { leds: [['led-internet', 'vermelho', 'piscar-lento', 'vermelho intermitente — fibra não ligada ou sem sinal óptico']],
            notas: ['Este equipamento não tem LED LOS — a falha de fibra reflecte-se no LED Internet.'] },
-    'sem-net': { leds: [['led-internet', 'vermelho', 'fixo', 'vermelho fixo — a ONT não se ligou correctamente'], ['led-phone', 'verde', 'fixo', 'verde fixo — voz activa e registada']] },
     'traf-eth': { leds: [['led-internet', 'verde', 'piscar', 'verde intermitente rápido — dados a passar pelo enlace de internet']],
                   notas: ['Este equipamento não tem LEDs de porta Ethernet: sem indicadores de actividade Ethernet (o tráfego de dados vê-se no LED Internet).'] },
     'traf-wifi': { leds: [['led-wifi', 'verde', 'piscar', 'verde intermitente rápido — Wi-Fi activo com transmissão de dados']] },
     'dying-gasp': DYING_GASP,
   },
   f6600r: {
+    normal: { leds: [['l:power', 'neutro', 'fixo', 'ligado — equipamento ligado'], ['l:pon', 'verde', 'fixo', 'verde fixo — registo concluído com sucesso'], F6600R_NET_ON,
+                     ...todos(LANS('l:lan', 4), 'verde', 'piscar', 'verde intermitente — tráfego de dados via Ethernet'),
+                     ...todos(['l:wifi-24g', 'l:wifi-5g'], 'verde', 'piscar', 'verde intermitente — dados transmitidos ou recebidos'),
+                     ['l:catv', 'verde', 'fixo', 'verde fixo — sinal CATV entre -6 dB e 0 dB'], F6600R_TEL_ON] },
     los: { leds: [['l:los', 'vermelho', 'fixo', 'vermelho fixo — sinal óptico desligado'], ['l:pon', null, 'apagado'], ['l:internet', null, 'apagado']] },
-    'sem-net': { leds: [['l:internet', null, 'apagado', 'desligado — sem ligação WAN com IP configurado'], ['l:phone', 'verde', 'fixo', 'verde fixo — registado no soft switch/IMS'], ['l:pon', 'verde', 'fixo']] },
     'traf-eth': { leds: [...todos(LANS('l:lan', 4), 'verde', 'piscar', 'verde intermitente — tráfego de dados via Ethernet'), ['l:internet', 'verde', 'piscar', 'verde intermitente — tráfego IP activo']] },
     'traf-wifi': { leds: todos(['l:wifi-24g', 'l:wifi-5g'], 'verde', 'piscar', 'verde intermitente — dados transmitidos ou recebidos') },
     'dying-gasp': DYING_GASP,
   },
   f601c: {
+    normal: { leds: [['l:led-power', 'neutro', 'fixo', 'ligado — equipamento ligado (cor não indicada na tabela do guia)'], ['l:led-pon', 'verde', 'fixo', 'verde fixo — registo concluído com sucesso'],
+                     F601C_NET_ON, ['l:led-lan', 'verde', 'piscar', 'verde intermitente — tráfego de dados via Ethernet'],
+                     ['l:led-catv', 'verde', 'fixo', 'verde fixo — sinal CATV igual ou maior a -10 dBm']] },
     los: { leds: [['l:led-los', 'vermelho', 'fixo', 'vermelho fixo — sinal óptico desligado'], ['l:led-pon', null, 'apagado'], ['l:led-internet', null, 'apagado']] },
-    'sem-net': { leds: [['l:led-internet', null, 'apagado', 'desligado — sem ligação WAN com IP configurado']], notas: [NOTA_SEM_TEL] },
     'traf-eth': { leds: [['l:led-lan', 'verde', 'piscar', 'verde intermitente — tráfego de dados via Ethernet']] },
     'traf-wifi': { leds: [], notas: [NOTA_SEM_WIFI] },
     'dying-gasp': DYING_GASP,
   },
   hg6019a: {
+    normal: { leds: [['l:power', 'verde', 'fixo', 'verde ligado — o equipamento está ligado'], ['l:pon', 'verde', 'fixo', 'verde ligado — o equipamento está ativado'], HG6019A_NET_ON,
+                     ['l:lan', 'verde', 'piscar', 'verde intermitente — a entrada está a receber/transmitir dados'],
+                     ['l:catv', 'verde', 'fixo', 'verde ligado — o CATV está habilitado e o sinal pode ser recebido normalmente']] },
     los: { leds: [['l:los', 'vermelho', 'piscar-lento', 'vermelho intermitente — nenhum sinal óptico é recebido'], ['l:pon', null, 'apagado'], ['l:internet', null, 'apagado'], ['l:power', 'verde', 'fixo', 'verde ligado']] },
-    'sem-net': { leds: [['l:internet', null, 'apagado', 'desligado — sem acesso à internet']], notas: [NOTA_SEM_TEL] },
     'traf-eth': { leds: [['l:lan', 'verde', 'piscar', 'verde intermitente — a receber/transmitir dados'], ['l:internet', 'verde', 'piscar', 'verde intermitente — acesso normal com transmissão de dados']] },
     'traf-wifi': { leds: [], notas: [NOTA_SEM_WIFI] },
     'dying-gasp': DYING_GASP,
   },
-  hg8147x6: {
+  hg8147x6: {   // sem LED Internet
+    normal: { leds: [['l:led-power', 'verde', 'fixo', 'verde fixo — a ONT está ligada'], ['l:led-pon', 'neutro', 'fixo', 'aceso fixo (com LOS apagado) — ligação estabelecida'],
+                     ...todos(LANS('l:led-lan', 4), 'verde', 'piscar', 'verde a piscar — dados na porta Ethernet'), ['l:led-wlan', 'neutro', 'piscar', 'a piscar — dados na porta WLAN'],
+                     ['l:led-catv', 'neutro', 'fixo', 'aceso fixo — função CATV activada e a receber sinais CATV'], HG8147_TEL_ON] },
     los: { leds: [['l:led-los', 'neutro', 'piscar-lento', 'a piscar 1× a cada 2 s (com PON apagado) — não recebe sinais ópticos'], ['l:led-pon', null, 'apagado'], ['l:led-power', 'verde', 'fixo']] },
-    'sem-net': { leds: [['l:led-tel', 'neutro', 'fixo', 'aceso fixo — registada no softswitch'], ['l:led-pon', 'neutro', 'fixo', 'aceso fixo — ligação estabelecida']], notas: [NOTA_HUAWEI_INTERNET('TEL')] },
     'traf-eth': { leds: todos(LANS('l:led-lan', 4), 'verde', 'piscar', 'verde a piscar — dados na porta Ethernet') },
     'traf-wifi': { leds: [['l:led-wlan', 'neutro', 'piscar', 'a piscar — dados na porta WLAN']] },
     'dying-gasp': DYING_GASP,
   },
-  hg8245x6: {
+  hg8245x6: {   // sem LED Internet; sem LED CATV
+    normal: { leds: [['l:led-power', 'neutro', 'fixo', 'fixo — a ONT está alimentada'], ['l:led-pon', 'neutro', 'fixo', 'fixo (com LOS apagado) — ligação estabelecida'],
+                     ...todos(LANS('l:led-lan', 4), 'neutro', 'piscar', 'a piscar — dados pela porta Ethernet'), ['l:led-wlan', 'neutro', 'piscar', 'a piscar — dados pela porta WLAN'],
+                     ...HG8245_TEL_ON] },
     los: { leds: [['l:led-los', 'neutro', 'piscar-lento', 'a piscar 1× a cada 2 s (com PON apagado) — não recebe sinal óptico'], ['l:led-pon', null, 'apagado'], ['l:led-power', 'neutro', 'fixo']] },
-    'sem-net': { leds: [...todos(['l:led-tel1', 'l:led-tel2'], 'neutro', 'fixo', 'fixo — registada no softswitch'), ['l:led-pon', 'neutro', 'fixo', 'fixo — ligação estabelecida']], notas: [NOTA_HUAWEI_INTERNET('TEL1/TEL2')] },
     'traf-eth': { leds: todos(LANS('l:led-lan', 4), 'neutro', 'piscar', 'a piscar — dados pela porta Ethernet') },
     'traf-wifi': { leds: [['l:led-wlan', 'neutro', 'piscar', 'a piscar — dados pela porta WLAN']] },
     'dying-gasp': DYING_GASP,
   },
   ex3301: {
     los: { leds: [['l:internet', 'vermelho', 'fixo', 'vermelho aceso — tentou fazer uma ligação IP mas falhou'], ['l:ethernet_wan', 'verde', 'fixo', 'verde aceso — ligação WAN activa']], notas: [NOTA_SEM_LOS_ONT] },
-    'sem-net': { leds: [['l:internet', 'vermelho', 'fixo', 'vermelho aceso — ligação IP falhou'], ['l:phone', 'verde', 'fixo', 'verde aceso — conta SIP registada']] },
     'traf-eth': { leds: [['l:lan', 'verde', 'piscar', 'verde intermitente — dados da/para a LAN'], ['l:internet', 'verde', 'piscar', 'verde intermitente — tráfego IP']] },
     'traf-wifi': { leds: todos(['l:wlan_24g', 'l:wlan_5g'], 'verde', 'piscar', 'verde intermitente — a comunicar com clientes Wi-Fi') },
   },
   ex3501: {
     los: { leds: [['l:led-internet', 'vermelho', 'fixo', 'vermelho aceso — tentou obter um IP WAN e falhou'], ['l:led-wan', 'verde', 'fixo', 'verde aceso — link up']], notas: [NOTA_SEM_LOS_ONT] },
-    'sem-net': { leds: [['l:led-internet', 'vermelho', 'fixo', 'vermelho aceso — falhou a obtenção de IP WAN'], ['l:led-phone', 'verde', 'fixo', 'verde aceso — SIP registado']] },
     'traf-eth': { leds: [...todos(LANS('l:led-lan', 3), 'verde', 'piscar', 'verde intermitente — dados da porta LAN'), ['l:led-internet', 'verde', 'piscar', 'verde intermitente — dados de Internet']] },
     'traf-wifi': { leds: todos(['l:led-24g', 'l:led-5g'], 'verde', 'piscar', 'verde intermitente — dados de clientes Wi-Fi') },
   },
   ex520v: {   // tabela completa da edição Digi (manual de utilizador Digi Espanha, Tabla 1-1): Internet verde/laranja; restantes «aceso» sem cor
     los: { leds: [['l:led-internet', 'laranja', 'fixo', 'laranja fixo — porta WAN ligada, mas o serviço de Internet não está disponível'], ['l:led-wan', 'aceso-img', 'fixo', 'aceso — porta WAN ligada']],
            notas: ['Este equipamento não tem LED LOS — o LOS está na ONT separada.'] },
-    'sem-net': { leds: [['l:led-internet', 'laranja', 'fixo', 'laranja fixo — porta WAN ligada, mas o serviço de Internet não está disponível'], ['l:led-phone', 'aceso-img', 'fixo', 'aceso — linha de telefone activa']] },
     'traf-eth': { leds: todos(LANS('l:led-lan', 3), 'verde', 'fixo', 'verde aceso — pelo menos um dispositivo ligado à porta LAN (único estado documentado; verde segundo o guia rápido)'),
                   notas: ['A tabela do modelo não documenta intermitência por tráfego Ethernet.'] },
     'traf-wifi': { leds: [['l:led-24g', 'aceso-img', 'fixo', 'aceso — banda de 2,4 GHz activada'], ['l:led-5g', 'aceso-img', 'fixo', 'aceso — banda de 5 GHz activada']],
@@ -8813,21 +8866,53 @@ const MATRIZ_CENARIOS = {
   },
   g5ts: {
     los: { leds: [['l:led-1', 'vermelho', 'fixo', 'vermelho fixo — sem rede']], notas: ['Equipamento móvel — não tem LED LOS; a ausência de rede vê-se no LED 1 (rede móvel) a vermelho.'] },
-    'sem-net': { leds: [['l:led-1', 'vermelho', 'fixo', 'vermelho fixo — sem rede / serviço de dados não ligado']],
-                 notas: ['Sem serviço de telefone neste equipamento (porta PHONE inactiva).', 'Sem rede: verificar a cobertura e a configuração do APN (APN Digi: internet).'] },
     'traf-eth': { leds: [], notas: ['Sem indicadores de actividade Ethernet documentados neste modelo.'] },
     'traf-wifi': { leds: [['l:led-2', 'branco', 'fixo', 'branco fixo — Wi-Fi a funcionar normalmente']],
                    notas: ['O LED Wi-Fi deste modelo não documenta intermitência por tráfego (o intermitente é WPS/mesh).'] },
   },
 };
 
+// Serviços por equipamento: net.off = Internet desligada (estados grounded; aux = LEDs da entrada que não são «o LED de serviço» listado no painel);
+// net.on = Internet ligada explícita (só nos routers ex3301/ex3501/ex520v, cujo Normal não tem delta: verde fixo documentado na tabela do modelo;
+//   não substitui um estado que o cenário activo defina para o mesmo LED — ex.: o verde a piscar do Tráfego Ethernet. O g5ts fica sem net.on:
+//   o LED 1 tem dois estados «ligado» documentados, azul 4G e branco 5G, e não se escolhe um);
+// tel.on / tel.off = Telefone ligado/desligado (apagado + texto do estado apagado da tabela do próprio modelo).
+// semNet/semTel = nota de capacidade (equipamento sem esse LED/serviço → sem interruptor).
+const SERVICOS = {
+  f8748: { net: { off: [['led-internet', 'vermelho', 'fixo', 'vermelho fixo — a ONT não se ligou correctamente']] },
+           tel: { on: [F8748_TEL_ON], off: [['led-phone', null, 'apagado', 'desligado — serviço de voz não activo; ou a ONT não consegue registar-se no softswitch/IMS']] } },
+  f6600r: { net: { off: [['l:internet', null, 'apagado', 'desligado — sem ligação WAN com IP configurado'], ['l:pon', 'verde', 'fixo', 'verde fixo — registo concluído com sucesso (fibra ok, sem WAN)']], aux: ['l:pon'] },
+            tel: { on: [F6600R_TEL_ON], off: [['l:phone', null, 'apagado', 'desligado — sem serviço de voz registado no soft switch/IMS']] } },
+  f601c: { net: { off: [['l:led-internet', null, 'apagado', 'desligado — sem ligação WAN com IP configurado']] }, semTel: NOTA_SEM_TEL },
+  hg6019a: { net: { off: [['l:internet', null, 'apagado', 'desligado — sem acesso à internet']] }, semTel: NOTA_SEM_TEL },
+  hg8147x6: { semNet: NOTA_HUAWEI_INTERNET('TEL'),
+              tel: { on: [HG8147_TEL_ON], off: [['l:led-tel', null, 'apagado', 'apagado — a porta POTS está desactivada']] } },
+  hg8245x6: { semNet: NOTA_HUAWEI_INTERNET('TEL1/TEL2'),
+              tel: { on: HG8245_TEL_ON, off: todos(['l:led-tel1', 'l:led-tel2'], null, 'apagado', 'apagado — a porta POTS está desactivada') } },
+  ex3301: { net: { on: [['l:internet', 'verde', 'fixo', 'verde aceso — ligação IP sem tráfego: tem endereço IP WAN (estático ou por DHCP), a negociação PPP terminou com sucesso (se usada) e a ligação está activa']],
+                   off: [['l:internet', 'vermelho', 'fixo', 'vermelho aceso — ligação IP falhou']] },
+            tel: { on: [['l:phone', 'verde', 'fixo', 'verde aceso — conta SIP registada']], off: [['l:phone', null, 'apagado', 'apagado — VoIP não activado ou porta telefónica sem conta SIP registada']] } },
+  ex3501: { net: { on: [['l:led-internet', 'verde', 'fixo', 'verde aceso — tem endereço IP WAN (estático ou por DHCP) e a ligação à Internet está activa']],
+                   off: [['l:led-internet', 'vermelho', 'fixo', 'vermelho aceso — falhou a obtenção de IP WAN']] },
+            tel: { on: [['l:led-phone', 'verde', 'fixo', 'verde aceso — SIP registado']], off: [['l:led-phone', null, 'apagado', 'apagado — VoIP desactivado ou sem conta SIP registada para a porta']] } },
+  ex520v: { net: { on: [['l:led-internet', 'verde', 'fixo', 'verde aceso — o serviço de Internet está disponível']],
+                   off: [['l:led-internet', 'laranja', 'fixo', 'laranja fixo — porta WAN ligada, mas o serviço de Internet não está disponível']] },
+            tel: { on: [['l:led-phone', 'aceso-img', 'fixo', 'aceso — linha de telefone activa']], off: [['l:led-phone', null, 'apagado', 'apagado — linha de telefone desactivada']] } },
+  g5ts: { net: { off: [['l:led-1', 'vermelho', 'fixo', 'vermelho fixo — sem rede / serviço de dados não ligado']],
+                 notas: ['Sem rede: verificar a cobertura e a configuração do APN (APN Digi: internet).'] },
+          semTel: 'Sem serviço de telefone neste equipamento (porta PHONE inactiva).' },
+};
+
 let cenarioAtivo = 'normal';
 let ledsBaseAcesos = false;
+let ecoManual = false;                     // camada manual dos LEDs só-manuais (reposta a false em cada carregar())
+const servUser = { net: true, tel: true };   // valores do utilizador (persistem ao trocar de equipamento; LOS/Dying Gasp não os destroem)
 let ledsAnimados = [];          // { m, amostra, hex, aceso }
 
 // Hash estável (atraso/duração da intermitência diferentes por LED)
 const hashTxt = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const nomeLed = (k) => { const el = dev.elementos[k]; return String(el ? el.nome : k).split(' — ')[0].replace(/\s*\(.*$/, ''); };
+const soManual = (k) => !!dev && (LEDS_SO_MANUAIS[dev.slug] || []).includes(k);
 
 // Cenários disponíveis no equipamento: Normal + os que têm entrada na matriz (o Dying Gasp só existe nos 6 de fibra)
 const cenariosDe = (slug) => { const m = MATRIZ_CENARIOS[slug]; return m ? CENARIOS.filter(([id]) => id === 'normal' || m[id]) : []; };
@@ -8837,7 +8922,7 @@ function montarSelector() {
   seg.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => escolherCenario(b.dataset.cenario)));
 }
 
-// Chamado em carregar(): mostra/esconde o selector; mantém o cenário se o novo equipamento for de rede
+// Chamado em carregar(): mostra/esconde o bloco; mantém o cenário se o novo equipamento for de rede
 function prepararCenarios() {
   const tem = !!MATRIZ_CENARIOS[dev.slug];
   $('cenario').hidden = !tem;
@@ -8857,20 +8942,42 @@ function escolherCenario(id) {
 function cenarioDef() {
   const m = MATRIZ_CENARIOS[dev.slug], c = m && cenarioAtivo !== 'normal' ? m[cenarioAtivo] : null;
   if (!c || !c.todosApagados) return c;
-  // Dying Gasp: todos os LEDs do modelo (incl. Power) apagados — a lista é a dos LEDs com id deste modelo
-  const ids = [...new Set(LEDS.map((x) => x.userData.led).filter(Boolean))];
+  // Dying Gasp: todos os LEDs do modelo (incl. Power) apagados, excepto os só-manuais (Eco) — a lista é a dos LEDs com id deste modelo
+  const ids = [...new Set(LEDS.map((x) => x.userData.led).filter((k) => k && !soManual(k)))];
   return { ...c, leds: ids.map((k) => [k, null, 'apagado', 'apagado — sem alimentação']) };
 }
 
-// Estado aplicado a cada LED com id: { cor, hex, modo, txt }
+// Serviços efectivos: null = o equipamento não tem esse serviço/LED; LOS força desligado; Dying Gasp desactiva (o cenário manda em tudo)
+function estadoServicos() {
+  const S = (dev && SERVICOS[dev.slug]) || {};
+  const forcado = cenarioAtivo === 'los' ? 'los' : cenarioAtivo === 'dying-gasp' ? 'dying-gasp' : null;
+  const val = (k) => (!S[k] ? null : forcado === 'los' ? false : servUser[k]);
+  return { net: val('net'), tel: val('tel'), forcado, user: { ...servUser } };
+}
+
+// Estado aplicado a cada LED com id: { cor, hex, modo, txt, base, camada }
 function ledEstados() {
-  const c = cenarioDef(), mapa = {};
+  const m = MATRIZ_CENARIOS[dev.slug], c = cenarioDef(), S = SERVICOS[dev.slug] || {}, sv = estadoServicos(), mapa = {};
   const corBase = dev.corLedAceso != null ? 'neutro' : 'verde';
-  for (const m of LEDS) {
-    const k = m.userData.led; if (!k) continue;
-    mapa[k] = ledsBaseAcesos ? { cor: corBase, hex: COR_LED[corBase].hex, modo: 'fixo', base: true } : { cor: null, hex: null, modo: 'apagado', base: true };
+  for (const x of LEDS) {
+    const k = x.userData.led; if (!k) continue;
+    if (soManual(k)) mapa[k] = ecoManual ? { cor: 'verde', hex: COR_LED.verde.hex, modo: 'fixo', base: true, manual: true } : { cor: null, hex: null, modo: 'apagado', base: true, manual: true };
+    else mapa[k] = ledsBaseAcesos ? { cor: corBase, hex: COR_LED[corBase].hex, modo: 'fixo', base: true } : { cor: null, hex: null, modo: 'apagado', base: true };
   }
-  if (c) for (const [k, cor, modo, txt] of c.leds) if (mapa[k]) mapa[k] = { cor, hex: cor ? COR_LED[cor].hex : null, modo, txt: txt || null, base: false };
+  const aplicar = (lista, camada, saltar) => {
+    for (const [k, cor, modo, txt] of lista || []) if (mapa[k] && !soManual(k) && !(saltar && saltar.has(k))) mapa[k] = { cor, hex: cor ? COR_LED[cor].hex : null, modo, txt: txt || null, base: false, camada };
+  };
+  if (!(c && c.todosApagados)) aplicar(m && m.normal && m.normal.leds, 'normal');
+  if (c) aplicar(c.leds, 'cenario');
+  if (!sv.forcado || sv.forcado === 'los') {
+    // no LOS, os LEDs que a própria entrada LOS define (Internet, PON…) mantêm o estado documentado do LOS
+    const saltar = sv.forcado === 'los' ? new Set(c.leds.map((x) => x[0])) : null;
+    if (sv.net === false) aplicar(S.net.off, 'servico', saltar);
+    // Internet ligada explícita: o estado documentado do cenário (ex.: tráfego a piscar) vence o fixo do serviço
+    if (sv.net === true && S.net.on) aplicar(S.net.on, 'servico', c ? new Set(c.leds.map((x) => x[0])) : null);
+    if (sv.tel === true) aplicar(S.tel.on, 'servico', saltar);
+    if (sv.tel === false) aplicar(S.tel.off, 'servico', saltar);
+  }
   return mapa;
 }
 
@@ -8878,45 +8985,93 @@ function pintarMesh(m, hex) {
   if (hex) { m.material.color.set(hex); m.material.emissive.set(hex); m.material.emissiveIntensity = 1.2; }
   else { m.material.color.set(0x2a2f35); m.material.emissive.set(0x000000); m.material.emissiveIntensity = 0; }
 }
-
-// Pinta todos os LEDs: base (interruptor "LEDs acesos") + estados do cenário activo; actualiza o painel de notas
-function pintarLeds() {
+// Aspecto do interruptor «LEDs…» (aceso = cor do modelo; o Eco aceso manualmente fica com a mesma cor verde de sempre)
+function pintarBase(m, aceso) {
   const cor = dev && dev.corLedAceso != null ? dev.corLedAceso : 0x5be35b;
   const emi = dev && dev.emissivoLed != null ? dev.emissivoLed : 0x34d134;
-  for (const m of LEDS) {
-    m.material.color.set(ledsBaseAcesos ? cor : 0x2a2f35);
-    m.material.emissive.set(ledsBaseAcesos ? emi : 0x000000);
-    m.material.emissiveIntensity = ledsBaseAcesos ? 1.4 : 0;
+  m.material.color.set(aceso ? cor : 0x2a2f35);
+  m.material.emissive.set(aceso ? emi : 0x000000);
+  m.material.emissiveIntensity = aceso ? 1.4 : 0;
+}
+
+const estiloAmostra = (k, e) => {
+  const h = hashTxt(dev.slug + k);
+  let estilo = `--cor:${e.hex || '#2a2f35'}`;
+  if (e.modo === 'piscar') estilo += `;animation-duration:${(0.85 + (h % 9) * 0.07).toFixed(2)}s;animation-delay:-${((h >>> 4) % 1000 / 1000).toFixed(3)}s`;
+  return estilo;
+};
+
+// Interruptores Internet/Telefone: só os serviços que o equipamento tem; LOS → desligados e desactivados; Dying Gasp → desactivados (valores do utilizador)
+// Tooltip do LOS conforme o equipamento: fibra (mesmo conjunto do Dying Gasp) vs router com ONT separada vs móvel; «voz» só se tem telefone
+function tituloLos(slug) {
+  const S = SERVICOS[slug] || {}, fibra = !!(MATRIZ_CENARIOS[slug] && MATRIZ_CENARIOS[slug]['dying-gasp']);
+  if (fibra) return S.tel ? 'Forçado a desligado pelo LOS: sem fibra não há Internet nem voz.' : 'Forçado a desligado pelo LOS: sem fibra não há Internet.';
+  return S.tel ? 'Forçado a desligado pelo LOS: sem ligação à ONT não há Internet nem voz.' : 'Forçado a desligado: sem rede móvel não há Internet.';
+}
+function atualizarInterruptores() {
+  const S = (dev && SERVICOS[dev.slug]) || {}, sv = estadoServicos();
+  for (const [k, id, on, off] of [['net', 'sw-net', 'ligada', 'desligada'], ['tel', 'sw-tel', 'ligado', 'desligado']]) {
+    const inp = $(id), lab = inp.closest('label');
+    lab.hidden = !S[k];
+    inp.checked = sv[k] === null ? servUser[k] : sv[k];
+    inp.disabled = !!sv.forcado;
+    lab.classList.toggle('desactivado', !!sv.forcado);
+    lab.querySelector('.sw-estado').textContent = inp.checked ? on : off;
+    lab.title = sv.forcado === 'los' ? tituloLos(dev.slug) : sv.forcado ? 'Sem efeito durante o Dying Gasp (sem energia).' : '';
   }
+}
+
+// Pinta todos os LEDs segundo a composição; actualiza interruptores, painel de notas e relógio das intermitências
+function pintarLeds() {
   ledsAnimados = [];
-  const c = cenarioDef(), info = $('cenario-info');
-  if (!c) { info.hidden = true; $('cenario-nota').innerHTML = ''; $('cenario-leds').innerHTML = ''; return; }
-  const est = ledEstados(), porId = {};
-  for (const m of LEDS) if (m.userData.led) (porId[m.userData.led] = porId[m.userData.led] || []).push(m);
-  let lista = '';
-  for (const [k] of c.leds) {
-    const e = est[k]; if (!e || !porId[k]) continue;
-    const h = hashTxt(dev.slug + k);
-    let estilo = `--cor:${e.hex || '#2a2f35'}`;
-    if (e.modo === 'piscar') estilo += `;animation-duration:${(0.85 + (h % 9) * 0.07).toFixed(2)}s;animation-delay:-${((h >>> 4) % 1000 / 1000).toFixed(3)}s`;
-    const txt = e.txt || (e.modo === 'apagado' ? 'apagado' : `${COR_LED[e.cor].txt} ${MODO_TXT[e.modo]}`);
-    lista += `<li data-led="${escH(k)}"><i class="led-amostra m-${e.modo}" style="${estilo}"></i><b>${esc(nomeLed(k))}</b> ${esc(txt)}</li>`;
+  const est = dev ? ledEstados() : {};
+  for (const m of LEDS) {
+    const k = m.userData.led, e = k && est[k];
+    if (!e || e.base) pintarBase(m, e && e.manual ? ecoManual : ledsBaseAcesos);
+    else pintarMesh(m, e.modo === 'apagado' ? null : e.hex);
   }
-  const notas = [...(c.notas || [])];
-  if (c.leds.some(([, cor]) => cor === 'neutro')) notas.push(NOTA_COR_ND);
-  if (!c.leds.length && !c.todosApagados) notas.push('Nenhum LED deste modelo muda neste cenário.');
-  if (c.leds.some(([, cor]) => cor === 'aceso-img')) notas.push(NOTA_COR_IMG);
-  $('cenario-nota').innerHTML = notas.map((n) => `<p>${esc(n)}</p>`).join('');
+  const info = $('cenario-info'), relogio = $('cenario-relogio');
+  if (!dev || !MATRIZ_CENARIOS[dev.slug]) { info.hidden = true; $('cenario-nota').innerHTML = ''; $('cenario-leds').innerHTML = ''; relogio.innerHTML = ''; return; }
+  atualizarInterruptores();
+  const c = cenarioDef(), S = SERVICOS[dev.slug] || {}, sv = estadoServicos();
+  const algumOff = sv.net === false || sv.tel === false;
+  const mostrar = cenarioAtivo !== 'normal' || algumOff;
+  const porId = {};
+  for (const m of LEDS) if (m.userData.led) (porId[m.userData.led] = porId[m.userData.led] || []).push(m);
+  // lista do painel: LEDs do cenário + (com algum serviço desligado) os LEDs de serviço do equipamento, o desligado e o ligado
+  const listados = [];
+  const junta = (k) => { if (!listados.includes(k) && est[k] && porId[k]) listados.push(k); };
+  if (c) for (const [k] of c.leds) junta(k);
+  if (algumOff) {
+    if (S.net) for (const [k] of S.net.off) if (!(S.net.aux || []).includes(k)) junta(k);
+    if (S.tel) for (const [k] of S.tel.on) junta(k);
+  }
+  let lista = '';
+  if (mostrar) for (const k of listados) {
+    const e = est[k];
+    const txt = e.base ? `${e.modo === 'apagado' ? 'apagado' : 'aceso (ilustrativo)'} — o estado Normal deste equipamento não define este LED`
+      : e.txt || (e.modo === 'apagado' ? 'apagado' : `${COR_LED[e.cor].txt} ${MODO_TXT[e.modo]}`);
+    lista += `<li data-led="${escH(k)}"><i class="led-amostra m-${e.modo}" style="${estiloAmostra(k, e)}"></i><b>${esc(nomeLed(k))}</b> ${esc(txt)}</li>`;
+  }
+  const notas = [...((c && c.notas) || [])];
+  if (sv.net === false && S.net && S.net.notas) notas.push(...S.net.notas);
+  if (S.semNet) notas.push(S.semNet);
+  if (S.semTel) notas.push(S.semTel);
+  if (c && !c.leds.length && !c.todosApagados) notas.push('Nenhum LED deste modelo muda neste cenário.');
+  const coresListadas = mostrar ? listados.map((k) => est[k].cor) : [];
+  if (coresListadas.includes('neutro')) notas.push(NOTA_COR_ND);
+  if (coresListadas.includes('aceso-img')) notas.push(NOTA_COR_IMG);
+  $('cenario-nota').innerHTML = mostrar ? notas.map((n) => `<p>${esc(n)}</p>`).join('') : '';
   $('cenario-leds').innerHTML = lista;
-  info.hidden = false;
-  if (c.todosApagados) for (const m of LEDS) pintarMesh(m, null);
-  for (const [k] of c.leds) {
-    const e = est[k]; if (!e || !porId[k]) continue;
-    const amostra = $('cenario-leds').querySelector(`li[data-led="${CSS.escape(k)}"] .led-amostra`);
-    for (const m of porId[k]) {
-      pintarMesh(m, e.modo === 'apagado' ? null : e.hex);
-      if (e.modo === 'piscar' || e.modo === 'piscar-lento') ledsAnimados.push({ m, amostra, hex: e.hex, aceso: true });
-    }
+  info.hidden = !mostrar;
+  // intermitências: amostra do painel se o LED está listado; senão uma amostra do relógio (invisível, mas com a animação a correr)
+  const animados = Object.keys(est).filter((k) => porId[k] && !est[k].base && (est[k].modo === 'piscar' || est[k].modo === 'piscar-lento'));
+  relogio.innerHTML = animados.filter((k) => !(mostrar && listados.includes(k)))
+    .map((k) => `<i class="led-amostra m-${est[k].modo}" data-led="${escH(k)}" style="${estiloAmostra(k, est[k])}"></i>`).join('');
+  for (const k of animados) {
+    const amostra = (mostrar && listados.includes(k) ? $('cenario-leds').querySelector(`li[data-led="${CSS.escape(k)}"] .led-amostra`) : null)
+      || relogio.querySelector(`[data-led="${CSS.escape(k)}"]`);
+    for (const m of porId[k]) ledsAnimados.push({ m, amostra, hex: est[k].hex, aceso: true });
   }
 }
 
@@ -8927,6 +9082,18 @@ function animarLeds() {
     if (on !== a.aceso) { a.aceso = on; pintarMesh(a.m, on ? a.hex : null); }
   }
 }
+
+// Interruptores de serviço (eventos do utilizador) e recolher/expandir o bloco
+for (const [k, id] of [['net', 'sw-net'], ['tel', 'sw-tel']]) {
+  $(id).addEventListener('change', (e) => { if (estadoServicos().forcado) { atualizarInterruptores(); return; } servUser[k] = e.target.checked; pintarLeds(); });
+}
+$('cenario-recolher').addEventListener('click', () => {
+  const b = $('cenario-recolher'), recolher = b.getAttribute('aria-expanded') === 'true';
+  // recolhe SEM display:none (visibility + altura 0): as animações das amostras continuam a correr e os LEDs 3D a piscar
+  $('cenario').classList.toggle('recolhido', recolher);
+  b.setAttribute('aria-expanded', String(!recolher));
+  b.querySelector('.cen-acao').textContent = recolher ? 'Expandir' : 'Recolher';
+});
 
 
 // ===========================================================================
@@ -9230,7 +9397,8 @@ renderer.setAnimationLoop((t) => {
 window.__equip = { carregar, selecionar, irPara, abrirFichaCabo, get dev() { return dev; }, get REG() { return REG; }, get FC() { return FC; }, EQUIPAMENTOS, CATEGORIAS, CABO,
   get cenario() { return cenarioAtivo; }, escolherCenario, ledEstados, focar, CENARIOS: CENARIOS.map((c) => c[0]), get cenariosEquip() { return Object.keys(MATRIZ_CENARIOS); }, get matrizCenarios() { return MATRIZ_CENARIOS; },
   ledAceso: (id) => LEDS.filter((m) => m.userData.led === id).map((m) => m.material.emissiveIntensity > 0),
-  ledsAcesos: () => LEDS.map((m) => m.material.emissiveIntensity > 0), cenariosDe: (slug) => cenariosDe(slug).map((c) => c[0]) };
+  ledsAcesos: () => LEDS.map((m) => m.material.emissiveIntensity > 0), cenariosDe: (slug) => cenariosDe(slug).map((c) => c[0]),
+  servicos: () => { const s = estadoServicos(); return { net: s.net, tel: s.tel, forcado: s.forcado, user: s.user }; }, get servicosEquip() { return SERVICOS; }, get ledsSoManuais() { return LEDS_SO_MANUAIS; } };
 window.__f8748 = { get DADOS() { return dev && dev.slug === 'f8748' ? lerJSON('f8748-dados') : null; }, selecionar, irPara };
 
 
