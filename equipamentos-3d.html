@@ -2243,7 +2243,7 @@
     "Solução Digi: FTTH 500 MB / 1 GB não integrada (ONT + router separados; routers Zyxel EX3301-T0 / EX3501). A ONT deve estar diretamente ligada ao router (não através de caixa ATI) e o cabo Ethernet da ONT vai para a porta WAN do router.",
     "Portas: só CATV, LAN (1× RJ-45) e Power na face traseira, mais a tomada óptica na base. Sem portas TEL, USB, antenas ou Wi-Fi nos desenhos do manual do equipamento e na fotografia de uma unidade real; o Wi-Fi não é mencionado em nenhuma fonte (o diagrama de aplicação do fabricante põe o Wi-Fi num AP separado).",
     "Botão On/Off: não existe nos desenhos do manual do equipamento — não representado.",
-    "LEDs: a faixa tem 11 pontos no diagrama; só 6 estão rotulados (Power, PON, LOS, Internet, LAN, CATV = pontos 2, 3, 4, 5, 6 e 9). Os pontos 1, 7, 8, 10 e 11 não têm rótulo nem função em nenhuma fonte (podem ser posições vazias do molde).",
+    "LEDs: 6 indicadores (Power, PON, LOS, Internet, LAN, CATV), os únicos definidos na tabela de indicadores do manual do equipamento. O diagrama do manual desenha 11 pontos na faixa, mas os pontos 1, 7, 8, 10 e 11 não têm rótulo nem função em nenhuma fonte (posições vazias do molde) — o modelo mostra só os 6 indicadores.",
     "Face dos LEDs: 'topo, junto à aresta frontal' confirmado pela fotografia real de uma unidade (única foto do equipamento); o manual do equipamento desenha só a faixa, sem indicar a face.",
     "Gralha no diagrama do manual do equipamento: o número por baixo de 'Power' está impresso '4' (na tabela de estados é 1).",
     "Estados LED: usados só da tabela específica do HG6019A (manual do equipamento). A tabela genérica de estados de ONT (POWER/LOS/PON) não foi usada como estados deste modelo.",
@@ -7947,7 +7947,7 @@ ESPEC.hg6019a = {
       { k: 'p:power', face: 'tras', a: 0.78, b: 0.5, t: 'dc', rot: 'Power' },
       { k: 'b:reset', face: 'esq', a: 0.33, b: 0.5, t: 'furo', rot: 'Reset', rotPos: 'cima' },
       { k: 'p:fibra', face: 'base', a: 0.48, b: 0.6, t: 'sc' },
-      ...linhaLeds('topo', [[false, ''], ['l:power', 'Power'], ['l:pon', 'PON'], ['l:los', 'LOS'], ['l:internet', 'Internet'], ['l:lan', 'LAN'], [false, ''], [false, ''], ['l:catv', 'CATV'], [false, ''], [false, '']], 0.16, 0.84, 0.08),
+      ...linhaLeds('topo', [[null], ['l:power', 'Power'], ['l:pon', 'PON'], ['l:los', 'LOS'], ['l:internet', 'Internet'], ['l:lan', 'LAN'], [null], [null], ['l:catv', 'CATV'], [null], [null]], 0.16, 0.84, 0.08),
     ],
   },
   grupos: [
@@ -7959,7 +7959,7 @@ ESPEC.hg6019a = {
   ficha: {
     tipo: 'ONT GPON (solução não integrada: ONT + router separados); CATV, 1 LAN, Power; sem antenas, sem On/Off',
     webui: tabWeb([['Portal web', '<span class="vazio">não indicado nas fontes públicas</span>'], ['Utilizador / senha', '<span class="vazio">não indicados nas fontes públicas</span>']], 'Nenhuma fonte pública dá IP, utilizador ou senha para este modelo.'),
-    destaques: [`<p style="font-size:13px;color:var(--txt2)">Na faixa de indicadores há 11 pontos; só 6 têm rótulo (Power, PON, LOS, Internet, LAN, CATV). Os restantes aparecem no modelo como pontos sem marcador (função não indicada nas fontes públicas).</p>`],
+    destaques: [`<p style="font-size:13px;color:var(--txt2)">A faixa tem 6 indicadores: Power, PON, LOS, Internet, LAN e CATV — os únicos definidos na tabela de indicadores do manual do equipamento. O diagrama do manual desenha pontos extra na faixa, sem rótulo nem função; não são indicadores e não aparecem no modelo.</p>`],
   },
 };
 
