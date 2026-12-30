@@ -9259,15 +9259,15 @@ const FICHAS = {
     fCabo(fCil(g, 1.5, 1.5, 22, M.amarelo, 0, 0, -25.5));        // cabo monomodo
     return [{ txt: 'ponta angulada', p: [0, 1.3, 16.1], n: [1, 0.15, 0.3], vistas: ['cima', 'lado', 'frente'] }];
   },
-  // USB Type-A (USB 2.0): carcaça metálica 12 × 4,5 mm com lingueta de plástico
+  // USB Type-A (USB 2.0): carcaça metálica 12 × 4,5 mm; patilha em relevo à boca, em baixo, com os 4 contactos por cima
   'USB-A'(g, M) {
     fBox(g, 12, 4.5, 12, M.metal, 0, 0, 6);
     fBox(g, 11, 3.6, 0.3, M.escuro, 0, 0, 12.05);
-    fBox(g, 11, 1.8, 10.5, M.branco, 0, 0.7, 6.6);
-    for (let i = 0; i < 4; i++) fBox(g, 1.0, 0.2, 5, M.ouro, -3.75 + i * 2.5, -0.25, 9);
+    fBox(g, 11, 1.8, 0.5, M.branco, 0, -0.85, 12.35);
+    for (let i = 0; i < 4; i++) fBox(g, 1.0, 0.5, 0.15, M.ouro, -3.75 + i * 2.5, -0.35, 12.65);
     fArred(g, 15.5, 8, 2, 22, M.preto, -22);
     fCabo(fCil(g, 2.2, 2.2, 18, M.preto, 0, 0, -31));
-    return [];
+    return [{ txt: 'patilha', p: [0, -0.85, 12.6], n: [0, 0, 1], vistas: ['frente', 'lado'] }];
   },
   // USB Type-C: carcaça oval 8,25 × 2,4 mm
   'USB-C'(g, M) {
