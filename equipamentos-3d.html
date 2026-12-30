@@ -6710,6 +6710,7 @@ function novosMateriais() {
     preto: mat(0x1b1e22, { roughness: 0.6 }),
     bege: mat(0xcbb89a),
     azulUsb: mat(0x1f6fff, { roughness: 0.4 }),
+    ouro: mat(0xd8a93b, { roughness: 0.3, metalness: 0.9 }),
     vermelho: mat(0xd1121b, { roughness: 0.35 }),
     botao: mat(0x2b2f34, { roughness: 0.5 }),
     compart: mat(0xc9ced4),
@@ -7536,7 +7537,8 @@ function peca(o, tipo, M, opt = {}) {
       const g2 = new THREE.Group(); o.add(g2); if (opt.vertical) { g2.rotation.z = Math.PI / 2; [w, h] = [h, w]; }
       const k1 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.034, 0.012), M.metal); k1.position.z = 0.006; g2.add(k1);
       const k2 = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.024, 0.004), M.furo); k2.position.z = 0.0125; g2.add(k2);
-      const k3 = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.009, 0.006), opt.corLingueta || M.claro); k3.position.set(0, 0.005, 0.013); g2.add(k3);
+      const k3 = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.009, 0.006), opt.corLingueta || M.claro); k3.position.set(0, -0.007, 0.013); g2.add(k3);
+      for (let i = 0; i < 4; i++) { const ct = new THREE.Mesh(new THREE.BoxGeometry(0.009, 0.0016, 0.0045), M.ouro); ct.position.set(-0.03 + i * 0.02, -0.0017, 0.0135); g2.add(ct); }
       break;
     }
     case 'usbC': {
